@@ -1,3 +1,868 @@
+#!/usr/bin/perl
+
+# This file is part of the ADCIRC Surge Guidance System (ASGS).
+#
+# The ASGS is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# ASGS is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with the ASGS.  If not, see <http://www.gnu.org/licenses/>.
+#----------------------------------------------------------------
+
+# NOTE: this is meant to run using any perl that is available
+# on a system, it should only rely on core Perl modules
+
+use strict;
+use warnings;
+use Getopt::Long qw(GetOptionsFromArray);
+use Cwd qw(getcwd);
+use File::Copy qw(copy);
+
+package local::asgs_brew;
+
+use constant EXIT_SUCCESS => 0;
+use constant EXIT_DIE     => 255;
+
+# do not run if inside of asgsh
+if ( defined $ENV{_ASGSH_PID} ) {
+    print qq/\nOops!\nPlease run outside of the asgsh environment.\n`exit` from asgsh (pid: $ENV{_ASGSH_PID}) and run again\n/;
+    exit EXIT_DIE;
+}
+
+# copy existing environment
+local %ENV = %ENV;
+
+our $AFFECTED_ENV_VARS = {};    # list of envars that were updated across all steps
+our $SKIP_STEPS_LIST   = {};    # for debugging only, forces a step's "skip_if" to be true
+
+exit __PACKAGE__->run( \@ARGV // [] ) if not caller;
+
+# basic constructor, just for testing at this time
+sub new {
+    my $pkg  = shift;
+    my $self = {};
+    bless $self, $pkg;
+    return $self;
+}
+
+sub _get_help {
+    return qq{
+Usage:
+
+    $0 --machinename <MachineName> --compiler <CompilerFamily> --asgs-profile <ProfileName> [ --install-path some/path --home /path/other/than/user/\$HOME --force --clean [ --list-steps | --skip-steps | --run-steps ] ]
+
+Required Flags:
+
+    --compiler, --machinename, --asgs-profile
+
+Reset asgsh with clean environment:
+
+    $0 --machinename <MachineName> --compiler <CompilerFamily> --asgs-profile <ASGSProfileName> --run-steps setup-env
+
+More Help and Information:
+
+    \$ perldoc $0 
+
+Note:
+
+    --install-path if not specified defaults to \$HOME/opt (respects the '--home' flag)
+
+};
+}
+
+sub run {
+    my ( $self, $args_ref ) = @_;
+
+    # initial defaults (more are set dynamically after Getopts, in _munge_option_defaults)
+    my $opts_ref = {
+
+        # note: 'adcirc-dir' is finalized in _parse_options after ASGS_HOME is determined
+        'adcirc-git-branch' => q{v53release},
+        'adcirc-git-url'    => q{git@github.com:adcirc},
+        'adcirc-git-repo'   => q{adcirc-cg},
+        brewflags           => join( q{ }, @$args_ref ),
+        compiler            => q{gfortran},
+        'make-jobs'         => 1,
+        scriptdir           => Cwd::getcwd(),              # fixed throughout, no option to changes this
+    };
+
+    $self->_parse_options( $args_ref, $opts_ref );         # exits with 255 if error with options
+    $self->_prerun_steps($opts_ref);                       # do things before steps are run
+    $self->_run_steps($opts_ref);                          # bulk of time spent running the 'run steps'
+    $self->_install_asgs_shell($opts_ref);                 # finalizes installation by installing/updating asgsh
+
+    return EXIT_SUCCESS;
+}
+
+sub _parse_options {
+    my ( $self, $args_ref, $opts_ref ) = @_;
+
+    my @flags = (
+        qw/
+          adcirc-dir=s
+          adcirc-git-branch=s
+          adcirc-git-url=s
+          adcirc-git-repo=s
+          build-adcirc
+          clean
+          compiler=s
+          debug
+          force
+          home
+          install-path=s
+          list-steps
+          machinename=s
+          make-jobs=i
+          asgs-profile=s
+          replace-home
+          run-steps=s
+          skip-steps=s
+          update-shell
+          /
+    );
+
+    local $@;
+    my $ret = Getopt::Long::GetOptionsFromArray( $args_ref, $opts_ref, @flags );
+
+    my $errmsg;
+    if ( not $ret ) {
+        $errmsg = qq{An unrecognized option was passed\n};
+    }
+    elsif ( not $opts_ref->{compiler} or not $opts_ref->{machinename} ) {
+        $errmsg = qq{--compiler and --machinename flags are required};
+    }
+    elsif ( not $opts_ref->{'asgs-profile'} ) {
+        $errmsg = qq{--asgs-profile is not set, this is required to differentiate among different ASGS installations.\n\nNote: ASGS Shell looks for a profile called 'default' to load automatically on start.};
+    }
+    elsif ( $opts_ref->{'skip-steps'} and $opts_ref->{'run-steps'} ) {
+        $errmsg = qq{--skip-steps can't be used with --run-steps};
+    }
+
+    $self->_munge_option_defaults($opts_ref);    # final chance to set defaults
+
+    if ($errmsg) {
+        print qq{\n$errmsg\n};
+        print $self->_get_help();
+        exit EXIT_DIE;                           # die's exit code
+    }
+
+    return;
+}
+
+sub _munge_option_defaults {
+    my ( $self, $opts_ref ) = @_;
+
+    # default to effective user's $HOME
+    if ( not $opts_ref->{home} ) {
+        $opts_ref->{home} = ( getpwuid $> )[7];
+    }
+
+    # otherwise, force $HOME in the process' environment to use
+    # a custom value of for $HOME
+    else {
+        # sanity check, anything defined by --home must already exist
+        die qq/$opts_ref->{home} must exist to proceed. Please create it manually.\n/ if not -d $opts_ref->{home};
+
+        # set this is $HOME in the current environment (catch-all) if --replace-home is used (experimental)
+        $ENV{HOME} = $opts_ref->{home} if $opts_ref->{'replace-home'};
+    }
+
+    # post Getopt defaults, in case user has set a new 'home' with --home
+    my $asgs_home       = $opts_ref->{home};
+    my $adcirc_git_repo = $opts_ref->{'adcirc-git-repo'};
+    $opts_ref->{'adcirc-dir'}   = $opts_ref->{'adcirc-dir'}   // qq{$asgs_home/$adcirc_git_repo};    # 'adcirc-cg' is the upstream repo name
+    $opts_ref->{'install-path'} = $opts_ref->{'install-path'} // qq{$asgs_home/opt};
+    $opts_ref->{'install-path'} = sprintf( "%s/%s", $opts_ref->{'install-path'}, $opts_ref->{'asgs-profile'} );
+    return;
+}
+
+sub _prerun_steps {
+    my ( $self, $opts_ref ) = @_;
+
+    # determine run steps
+    if ( $opts_ref->{'skip-steps'} ) {
+        for my $step ( split ',', $opts_ref->{'skip-steps'} ) {
+            ++$SKIP_STEPS_LIST->{$step};
+        }
+    }
+    elsif ( $opts_ref->{'run-steps'} ) {
+        foreach my $step_ref ( @{ $self->get_steps($opts_ref) } ) {
+            ++$SKIP_STEPS_LIST->{ $step_ref->{key} };
+        }
+        for my $step ( split ',', $opts_ref->{'run-steps'} ) {
+            delete $SKIP_STEPS_LIST->{$step};
+        }
+    }
+    return;
+}
+
+sub _run_steps {
+    my ( $self, $opts_ref ) = @_;
+    my $start_dir = $opts_ref->{scriptdir};
+
+  LIST_STEPS:
+    if ( $opts_ref->{'list-steps'} ) {
+        foreach my $op ( @{ $self->get_steps($opts_ref) } ) {
+            die q{Steps require a 'key' and a 'description' field for --list-steps to work properly} if not $op->{key} or not $op->{description};
+            print sprintf( "% 20s - %s\n", $op->{key}, $op->{description} );
+        }
+
+        # proceeds no further if --list-steps is used
+        return 0;
+    }
+  RUN_STEPS:
+    foreach my $op ( @{ $self->get_steps($opts_ref) } ) {
+        print $op->{name} . qq{\n} if defined $opts_ref->{debug};
+
+        # start in known location (step pwd can be relative)
+        chdir $start_dir;
+
+        # move to specified directory
+        chdir $op->{pwd};
+
+        # augment ENV based on $op->{export_ENV}
+        $self->_setup_ENV( $op, $opts_ref );
+        next RUN_STEPS if $opts_ref->{'update-shell'};
+
+        # check for skip condition for run step, unless --force is used
+        # if op is contained in --skip-steps list then the step is skipped unconditionally (--force is ignored)
+        if ( defined $SKIP_STEPS_LIST->{ $op->{key} } or ( ref $op->{skip_if} eq q{CODE} and $op->{skip_if}->( $op, $opts_ref ) and not $opts_ref->{force} ) ) {
+            print qq{Skipping $op->{name} because 'skip_if' condition has been met.\n} if defined $opts_ref->{debug};
+            next RUN_STEPS;
+        }
+
+        # precondition checking needs to be more robust and more clearly
+        # defined (i.e., what to do on failure for subsequent runs
+        # check is skipped if --clean is passed
+        if ( not $self->_run_precondition_check ) {
+            die qq{pre condition for "$op->{name}" FAILED, stopping. Please fix and rerun.\n};
+        }
+
+        # run command or clean (looks for --clean)
+        my $exit_code = $self->_run_command( $op, $opts_ref );
+
+        # always expects a clean exit code (value of 0) from the command, a command that doesn't return one
+        # is probably faulty in some way
+        die qq{command for "$op->{name}" exited with an error code of $exit_code, stopping. Please fix and rerun.\n} if !defined $exit_code or $exit_code > 0;
+
+        # verify step completed successfully
+        # check is skipped if --clean is passed
+        if ( $self->_run_postcondition_check( $op, $opts_ref ) ) {
+            print qq{"$op->{name}" was completed successfully\n} if defined $opts_ref->{debug};
+        }
+        else {
+            die qq{post condition for "$op->{name}" FAILED, stopping. Please fix and rerun.\n};
+        }
+    }
+    return 1;
+}
+
+sub _run_precondition_check {
+    my ( $self, $op, $opts_ref ) = @_;    # skips check if --clean or precondition check doesn't exist in step's definition as a CODE ref
+    return 1
+      if $opts_ref->{clean}
+      or not ref $op->{precondition_check} eq q{CODE}
+      or $op->{precondition_check}->( $op, $opts_ref );
+    return undef;
+}
+
+sub _run_postcondition_check {
+    my ( $self, $op, $opts_ref ) = @_;
+
+    # skips check if --clean or postcondition check doesn't exist in step's definition as a CODE ref
+    return 1
+      if $opts_ref->{clean}
+      or not ref $op->{postcondition_check} eq q{CODE}
+      or $op->{postcondition_check}->( $op, $opts_ref );
+    return undef;
+}
+
+# if this thing grows any larger, it'll have to be broken out into a separate
+# file...
+sub _install_asgs_shell {
+    my ( $self, $opts_ref ) = @_;
+
+    return 1 if $opts_ref->{'list-steps'} or $opts_ref->{clean};    # do not show
+
+    my $asgs_install_path = $opts_ref->{'install-path'};
+    my $asgs_home         = $opts_ref->{home};
+    my $asgs_machine_name = $opts_ref->{machinename};
+    my $asgs_compiler     = $opts_ref->{compiler};
+    my $scriptdir         = $opts_ref->{scriptdir};
+    my $profile           = $opts_ref->{'asgs-profile'};
+    my $env_summary       = $self->_get_env_summary($opts_ref);
+    my $asgs_meta_dir     = $ENV{ASGS_META_DIR};
+
+    # create the registry for ASGS profiles if it doesn't
+    # already exist
+    if ( !-e qq{$asgs_meta_dir} ) {
+        mkdir qq{$asgs_meta_dir};
+    }
+
+    # dump the full environment into a named profile
+    # NOTE: overwrites anything that is there of the name
+    open my $fh, q{>}, qq{$asgs_meta_dir/$profile} || die $!;
+    print $fh $env_summary;
+    close $fh;
+
+    # this file supplies the functionality of asgsh
+    my $rcfile_src = q{./cloud/general/DOT-asgs-brew.sh};
+    my $rcfile     = qq{$asgs_home/.asgs-brew.sh};
+    if ( -e $rcfile_src ) {
+        File::Copy::copy( $rcfile_src, $rcfile );
+    }
+
+    # create/update $asgs_home/bin/asgsh
+    my $asgs_home_bin = qq{$asgs_home/bin};
+    if ( !-e qq{$asgs_home_bin} ) {
+        mkdir qq{$asgs_home_bin};
+    }
+    my $file = qq{$asgs_home_bin/asgsh};
+    open $fh, q{>}, $file or die qq{failed to create $file: $!};
+    print $fh $self->_get_asgsh( $opts_ref, $rcfile );
+    chmod 0750, $file;
+    close $fh;
+
+    # prints to STDOUT after asgs-brew.pl successfully completes
+    print qq{
+The ASGS shell has been updated.
+
+Quick Start:
+
+   $file
+
+Recommended Start:
+
+Adding the following line to your $asgs_home/.bash_profile file to preserve
+the change on subsequent logins:
+
+   export PATH=\$PATH:$asgs_home_bin
+
+Source it:
+
+   . $asgs_home/.bash_profile
+
+Then run the shell:
+
+   asgsh
+
+If you didn't optionally build ADCIRC, the you can do so using the guided
+utility available under asgsh, 'initadcirc'
+
+NOTE:
+Once this is run, you may assume the above environment is available. This
+can be tested by making sure the exected binaries are in your path, for
+example, `which ncdump` should find the utility in $asgs_install_path/bin
+
+To report bugs or request enhancements, please file them at
+
+   https://github.com/jasonfleming/asgs/milestone/19
+
+Happy ASGS'ing.
+
+};
+    return 1;
+}
+
+sub _get_asgsh {
+    my ( $self, $opts_ref, $rcfile ) = @_;
+    my $asgs_install_path   = $opts_ref->{'install-path'};
+    my $asgs_home           = $opts_ref->{home};
+    my $asgs_machine_name   = $opts_ref->{machinename};
+    my $asgs_compiler       = $opts_ref->{compiler};
+    my $scriptdir           = $opts_ref->{scriptdir};
+    my $env_summary         = $self->_get_env_summary($opts_ref);
+    my $_asgs_exported_vars = join( q{ }, keys %$AFFECTED_ENV_VARS );
+
+    return qq{#!/usr/bin/env bash
+# xxx THIS FILE IS GENERATED BY asgs-brew.pl                                           xxx
+# xxx DO NOT CUSTOMIZE THIS FILE, IT WILL BE OVERWRITTEN NEXT TIME asgs-brew.pl IS RUN xxx
+# 
+# Update shell by adding "--update-shell" flag to the asgs-brew.pl command used to build this
+# environment:
+#     ./asgs-brew.pl --compiler-$asgs_compiler --machinename=$asgs_machine_name --install-path=$asgs_install_path --update-shell
+
+if [ -n "\$_ASGSH_PID" ]; then
+  echo
+  echo "Do not nest asgsh. To restart asgsh, type 'exit' then 'asgsh'."
+  echo
+  exit 1
+fi
+
+# process options passed directly to `asgsh`
+options=\$(getopt -u -o "hp:" -- "\$@")
+eval set -- "\$options"
+while true
+  do
+    case \$1 in
+      -h)
+        echo "\nInteractive ASGS Shell Environment\n\nUsage:\n\tasgsh [-h] | [-p PROFILE-NAME]\n"
+        exit 1
+        ;;
+      -p) 
+        shift
+        export profile=\$1
+        ;;
+      --)
+        shift
+        break;;
+    esac
+    shift
+done
+
+clear
+echo
+echo "               AAA                 SSSSSSSSSSSSSSS         GGGGGGGGGGGGG   SSSSSSSSSSSSSSS "
+echo "              A:::A              SS:::::::::::::::S     GGG::::::::::::G SS:::::::::::::::S"
+echo "             A:::::A            S:::::SSSSSS::::::S   GG:::::::::::::::GS:::::SSSSSS::::::S"
+echo "            A:::::::A           S:::::S     SSSSSSS  G:::::GGGGGGGG::::GS:::::S     SSSSSSS"
+echo "           A:::::::::A          S:::::S             G:::::G       GGGGGGS:::::S            "
+echo "          A:::::A:::::A         S:::::S            G:::::G              S:::::S            "
+echo "         A:::::A A:::::A         S::::SSSS         G:::::G               S::::SSSS         "
+echo "        A:::::A   A:::::A         SS::::::SSSSS    G:::::G    GGGGGGGGGG  SS::::::SSSSS    "
+echo "       A:::::A     A:::::A          SSS::::::::SS  G:::::G    G::::::::G    SSS::::::::SS  "
+echo "      A:::::AAAAAAAAA:::::A            SSSSSS::::S G:::::G    GGGGG::::G       SSSSSS::::S "
+echo "     A:::::::::::::::::::::A                S:::::SG:::::G        G::::G            S:::::S"
+echo "    A:::::AAAAAAAAAAAAA:::::A               S:::::S G:::::G       G::::G            S:::::S"
+echo "   A:::::A             A:::::A  SSSSSSS     S:::::S  G:::::GGGGGGGG::::GSSSSSSS     S:::::S"
+echo "  A:::::A               A:::::A S::::::SSSSSS:::::S   GG:::::::::::::::GS::::::SSSSSS:::::S"
+echo " A:::::A                 A:::::AS:::::::::::::::SS      GGG::::::GGG:::GS:::::::::::::::SS"
+echo "AAAAAAA                   AAAAAAASSSSSSSSSSSSSSS           GGGGGG   GGGG SSSSSSSSSSSSSSS"
+echo
+echo "    d888b  d88  d888b  d88  d888b  d88  d888b  d88  d888b  d88  d888b  d88  d888b  d88"
+echo "    d888b  d88  d888b  d88  d888b  d88  d888b  d88  d888b  d88  d888b  d88  d888b  d88"
+echo "   d888888888P d888888888P d888888888P d888888888P d888888888P d888888888P d888888888P"
+echo "   88P  Y888P  88P  Y888P  88P  Y888P  88P  Y888P  88P  Y888P  88P  Y888P  88P  Y888P"
+echo
+if [ "\${1-x}" = "--no-platform" ]; then
+  echo "skipping the loading platform.sh and properties.sh ..." 
+else
+  echo initializing...
+  # loading support for reading of run.properties file
+  if [ -e "$scriptdir/properties.sh" ]; then
+    echo "found properties.sh"
+    . $scriptdir/properties.sh
+  else
+    echo "warning: could not find $scriptdir/properties.sh"
+  fi
+  # initializing ASGS environment and platform, based on $asgs_machine_name
+  if [ -e "$scriptdir/monitoring/logging.sh" ]; then
+    echo "found logging.sh"
+    . $scriptdir/monitoring/logging.sh 
+    if [ -e "$scriptdir/platforms.sh" ]; then
+      echo "found platforms.sh"
+      . $scriptdir/platforms.sh
+      env_dispatch $asgs_machine_name
+    else
+      echo "warning: could not find $scriptdir/platforms.sh"
+    fi
+  else
+    echo "warning: could not find $scriptdir/monitoring/logging.sh"
+  fi
+fi
+
+# xxx THIS FILE IS GENERATED BY asgs-brew.pl                                           xxx
+# xxx DO NOT CUSTOMIZE THIS FILE, IT WILL BE OVERWRITTEN NEXT TIME asgs-brew.pl IS RUN xxx
+ 
+# denotes we're in an active asgsh session
+export _ASGSH_PID=\$\$
+
+# denotes which environmental variables we care about when saving a profile - includes variables that
+# are meaningful to ASGS Shell, but not set in asgs-brew.pl
+export _ASGS_EXPORTED_VARS="$_asgs_exported_vars _ASGS_EXPORTED_VARS WORK SCRATCH EDITOR PROPERTIESFILE INSTANCENAME RUNDIR SYSLOG ASGS_CONFIG ADCIRC_MAKE_CMD"
+$env_summary
+
+# export opts for processing in $rcfile
+export _ASGS_OPTS="\$@"
+
+# starts up bash with the environment created by asgs-brew.pl, sets the to "asgs> " so we know
+# we're in the ASGS environment
+exec bash --rcfile "$rcfile"
+
+# xxx THIS FILE IS GENERATED BY asgs-brew.pl                                           xxx
+# xxx DO NOT CUSTOMIZE THIS FILE, IT WILL BE OVERWRITTEN NEXT TIME asgs-brew.pl IS RUN xxx
+};
+}
+
+sub _run_command {
+    my ( $self, $op, $opts_ref ) = @_;
+    my $asgs_compiler     = $opts_ref->{compiler};
+    my $asgs_install_path = $opts_ref->{'install-path'};
+
+    # choose command to run
+    my $command = ( not $opts_ref->{clean} ) ? $op->{command} : $op->{clean};
+
+    # short circuit if command is not defined
+    return 0 if not defined $command;
+
+    # choose how to run it
+    my $type = ref $command;
+
+    # supports both string commands (run via system) and anonymous subroutines
+    my $exit_code = 0;
+    if ( q{CODE} eq $type ) {
+        local $@;
+        my $ret = eval { $command->( $op, $opts_ref ); 1 };
+        $exit_code = !defined $ret;    # expecting POSIX style code where 0 is success, non-zero is an error
+    }
+    elsif ( q{} eq $type ) {
+        local $| = 1;
+        local $?;
+        print qq{\n$command\n};
+        system("$command 2>&1");
+        $exit_code = ( $? >> 8 );      # captures child process exit code
+    }
+
+    return $exit_code;
+}
+
+sub _get_env_summary {
+    my ( $self, $opts_ref ) = @_;
+
+    return undef if $opts_ref->{clean};
+
+    my $summary = q{};
+    foreach my $envar ( keys %$AFFECTED_ENV_VARS ) {
+        $summary .= sprintf( qq{export %s=%s\n}, $envar, $ENV{$envar} );
+    }
+
+    return $summary;
+}
+
+sub _setup_ENV {
+    my ( $self, $op, $opts_ref ) = @_;
+    my $asgs_install_path = $opts_ref->{'install-path'};
+  SETUP_ENV:
+    foreach my $envar ( keys %{ $op->{export_ENV} } ) {
+        ++$AFFECTED_ENV_VARS->{$envar};    # track all environmental variables that are touched
+
+        # default "how" mode is to prepend if the envar is already defined
+        if ( not defined $op->{export_ENV}->{$envar}->{how} or $op->{export_ENV}->{$envar}->{how} eq q{prepend} ) {
+            $ENV{$envar} = sprintf( "%s%s", $op->{export_ENV}->{$envar}->{value}, ( $ENV{$envar} ) ? q{:} . $ENV{$envar} : q{} );
+        }
+        elsif ( $op->{export_ENV}->{$envar}->{how} eq q{append} ) {
+            $ENV{$envar} = sprintf( "%s%s", ( $ENV{$envar} ) ? $ENV{$envar} . q{:} : q{}, $op->{export_ENV}->{$envar}->{value} );
+        }
+        elsif ( $op->{export_ENV}->{$envar}->{how} eq q{replace} ) {
+            $ENV{$envar} = $op->{export_ENV}->{$envar}->{value};
+        }
+    }
+    return 1;
+}
+
+# Note, user's environment is available via %ENV
+# TODO - add in preconditions, need per step validation of required options/params
+sub get_steps {
+    my ( $self, $opts_ref ) = @_;
+
+    my $scriptdir         = $opts_ref->{scriptdir};
+    my $asgs_install_path = $opts_ref->{'install-path'};
+    my $asgs_compiler     = $opts_ref->{compiler};
+    my $asgs_home         = $opts_ref->{home};
+    my $asgs_machine_name = $opts_ref->{machinename};
+    my $makejobs          = $opts_ref->{'make-jobs'};
+    my $brewflags         = $opts_ref->{brewflags};
+    my $adcircdir         = $opts_ref->{'adcirc-dir'};
+    my $adcirc_git_url    = $opts_ref->{'adcirc-git-url'};
+    my $adcirc_git_branch = $opts_ref->{'adcirc-git-branch'};
+    my $adcirc_git_repo   = $opts_ref->{'adcirc-git-repo'};
+    my $pythonversion     = q{2.7.18};
+    my $pythonpath        = qq{$asgs_install_path/python27/asgs/build/python-$pythonversion};
+
+    my $steps = [
+        {
+            key         => q{setup-env},
+            name        => q{Initializes common environmental variables needed for subsequent steps in asgs-brew.pl.},
+            description => q{Updates current environment with variables needed for subsequent steps. It only affects the environment within the asgs-brew.pl environment.},
+            pwd         => q{./},
+            command     => sub { 1 },
+            clean       => qq{rm -vf $asgs_install_path/bin/asgsh # removes asgs shell wrapper},
+
+            # augment existing %ENV (cumulative)
+            export_ENV => {
+                PATH              => { value => qq{$asgs_install_path/bin:$scriptdir/cloud/general}, how => q{prepend} },    # prefer ASGS binaries and tools
+                LIBRARY_PATH      => { value => qq{$asgs_install_path/lib},                          how => q{prepend} },    # for use by linkers
+                LD_LIBRARY_PATH   => { value => qq{$asgs_install_path/lib},                          how => q{prepend} },    # for use by linkers
+                LD_RUN_PATH       => { value => qq{$asgs_install_path/lib},                          how => q{prepend} },    # for use by binaries
+                LD_INCLUDE_PATH   => { value => qq{$asgs_install_path/include},                      how => q{prepend} },    # for use by compilers
+                SCRIPTDIR         => { value => qq{$scriptdir},                                      how => q{replace} },    # base ASGS dir, used by asgs_main.sh
+                PERL5LIB          => { value => qq{$scriptdir/PERL},                                 how => q{append} },     # place for distributed Perl libraries
+                ADCIRC_META_DIR   => { value => qq{$asgs_home/.adcirc-meta},                         how => q{replace} },    # where to track ASGS profiles (always)
+                ASGS_META_DIR     => { value => qq{$asgs_home/.asgs},                                how => q{replace} },    # where to track ADCIRC installs build information (always)
+                ASGS_BREW_FLAGS   => { value => qq{'$brewflags'},                                    how => q{replace} },    # make brew flags available for later use
+                ASGS_HOME         => { value => qq{$asgs_home},                                      how => q{replace} },    # used in preference of $HOME in most cases
+                ASGS_MACHINE_NAME => { value => qq{$asgs_machine_name},                              how => q{replace} },    # machine referred to as in platforms.sh & cmplrflags.mk
+                ASGS_COMPILER     => { value => qq{$asgs_compiler},                                  how => q{replace} },    # compiler family designated during asgs-brew.pl build
+                ASGS_INSTALL_PATH => { value => qq{$asgs_install_path},                              how => q{replace} },    # where asgs-brew.pl installs supporting bins & libs
+                ASGS_MAKEJOBS     => { value => qq{$makejobs},                                       how => q{replace} },    # passed to make commands where Makefile supports
+            },
+        },
+        {
+            key         => q{openmpi},
+            name        => q{Step for OpenMPI 1.8.1 for gfortran},
+            description => q{Downloads and builds OpenMPI on all platforms for ASGS. Note: gfortran is required, so any compiler option causes this step to be skipped.},
+            pwd         => q{./cloud/general},
+            command     => qq{bash init-openmpi.sh $asgs_install_path $asgs_compiler $makejobs},
+            clean       => qq{bash init-openmpi.sh $asgs_install_path clean},
+
+            # augment existing %ENV (cumulative)
+            export_ENV => {
+                PATH => { value => qq{$asgs_install_path/$asgs_compiler/bin}, how => q{prepend} },
+            },
+
+            # skip this step if the compiler is not set to gfortran
+            skip_if            => sub { return ( ( $asgs_compiler ne q{gfortran} ) ) ? 1 : 0 },
+            precondition_check => sub { 1 },
+            postcondition_check => sub {
+                my ( $op, $opts_ref ) = @_;
+                my $bin          = qq{$opts_ref->{'install-path'}/$asgs_compiler/bin};
+                my $ok           = 1;
+                my @mpi_binaries = (qw/mpiCC mpic++ mpicc mpicxx mpiexec mpif77 mpif90 mpifort mpirun ompi-clean ompi-ps ompi-server ompi-top ompi_info opal_wrapper orte-clean orte-info orte-ps orte-server orte-top ortecc orted orterun/);
+                map { $ok = -e qq[$bin/$_] && $ok } @mpi_binaries;
+                return $ok;
+            },
+        },
+        {
+            key         => q{hdf5},
+            name        => q{Step for HDF5 libraries and utilities},
+            description => q{Downloads and builds the version of HDF5 that has been tested to work on all platforms for ASGS.},
+            pwd         => q{./cloud/general},
+            command     => qq{bash init-hdf5.sh $asgs_install_path $asgs_compiler $makejobs},
+            clean       => qq{bash init-hdf5.sh $asgs_install_path clean},
+
+            # augment existing %ENV (cumulative)
+            export_ENV => {
+                CPPFLAGS    => { value => qq{-I$asgs_install_path/include}, how => q{append} },
+                LDFLAGS     => { value => qq{-L$asgs_install_path/lib},     how => q{append} },
+                HDF5_DIR    => { value => qq{$asgs_install_path},           how => q{replace} },    # needed for netCDF4 python module
+                HDF5_LIBDIR => { value => qq{$asgs_install_path/lib},       how => q{replace} },    # needed for netCDF4 python module
+                HDF5_INCDIR => { value => qq{$asgs_install_path/include},   how => q{replace} },    # needed for netCDF4 python module
+            },
+            skip_if            => sub { 0 },                                                        # if true and --force is not used, unilaterally skips the run step
+            precondition_check => sub { 1 },                                                        # just a "1" indicates no checking is done
+            postcondition_check => sub {
+                my ( $op, $opts_ref ) = @_;
+                my $bin = qq{$opts_ref->{'install-path'}/bin};
+                my $ok  = 1;
+                map { $ok = -e qq[$bin/$_] && $ok } (qw/gif2h5 h5cc h5debug h5dump h5import h5ls h5perf_serial h5repack h5stat h52gif h5copy h5diff h5fc h5jam h5mkgrp h5redeploy h5repart h5unjam/);
+                return $ok;
+            },
+        },
+        {
+            key         => q{netcdf4},
+            name        => q{Step for NetCDF4 libraries and utilities},
+            description => q{Downloads and builds the versions of NetCDF and NetCFD-Fortran that have been tested to work on all platforms for ASGS.},
+            pwd         => q{./cloud/general},
+            command     => qq{bash init-netcdf4.sh $asgs_install_path $asgs_compiler $makejobs},
+            clean       => qq{bash init-netcdf4.sh $asgs_install_path clean},
+
+            # Note: uses environment set by setup-env step above
+            # augment existing %ENV (cumulative)
+            export_ENV => {
+                NETCDFHOME     => { value => qq{$asgs_install_path},         how => q{replace} },
+                NETCDFROOT     => { value => qq{$asgs_install_path},         how => q{replace} },    # used by SWAN's
+                NETCDF4_DIR    => { value => qq{$asgs_install_path},         how => q{replace} },    # needed for netCDF4 python module
+                NETCDF4_LIBDIR => { value => qq{$asgs_install_path/lib},     how => q{replace} },    # needed for netCDF4 python module
+                NETCDF4_INCDIR => { value => qq{$asgs_install_path/include}, how => q{replace} },    # needed for netCDF4 python module
+            },
+            skip_if            => sub { 0 },                                                         # if true and --force is not used, unilaterally skips the run step
+            precondition_check => sub {                                                              # requires HDF5, so the precondition here is the same as the post condition of the hdf5 step above
+                my ( $op, $opts_ref ) = @_;
+                my $bin = qq{$opts_ref->{'install-path'}/bin};
+                my $ok  = 1;
+                map { $ok = -e qq[$bin/$_] && $ok } (qw/gif2h5 h5cc h5debug h5dump h5import h5ls h5perf_serial h5repack h5stat h52gif h5copy h5diff h5fc h5jam h5mkgrp h5redeploy h5repart h5unjam/);
+                return $ok;
+            },
+            postcondition_check => sub {
+                my ( $op, $opts_ref ) = @_;
+                my $bin = qq{$opts_ref->{'install-path'}/bin};
+                my $ok  = 1;
+                map { $ok = -e qq[$bin/$_] && $ok } (qw/nc-config ncdump ncgen3 nccopy ncgen nf-config/);
+                return $ok;
+            },
+        },
+        {
+            key         => q{wgrib2},
+            name        => q{Step for wgrib2},
+            description => q{Downloads and builds wgrib2 on all platforms for ASGS. Note: gfortran is required, so any compiler option passed is overridden.},
+            pwd         => q{./},
+
+            # -j > 1 breaks this makefile
+            command             => qq{make -j 1 NETCDFPATH=$asgs_install_path NETCDF=enable NETCDF4=enable NETCDF4_COMPRESSION=enable MACHINE_NAME=$asgs_machine_name compiler=gfortran},
+            clean               => q{make clean},
+            skip_if             => sub { 0 },
+            precondition_check  => sub { 1 },
+            postcondition_check => sub { my ( $op, $opts_ref ) = @_; return -e qq{./wgrib2}; },
+        },
+        {
+            key                 => q{cpra-postproc},
+            name                => q{Step for in output/cpra_postproc},
+            description         => q{Runs the makefile and builds associated utilities in the output/cpra_postproc directory},
+            pwd                 => q{./output/cpra_postproc},
+            command             => qq{make -j $makejobs NETCDF_CAN_DEFLATE=enable NETCDFPATH=$asgs_install_path NETCDF=enable NETCDF4=enable NETCDF4_COMPRESSION=enable MACHINE_NAME=$asgs_machine_name compiler=$asgs_compiler},
+            clean               => q{make clean},
+            skip_if             => sub { 0 },
+            precondition_check  => sub { 1 },
+            postcondition_check => sub { my ( $op, $opts_ref ) = @_; return -e qq{./FigureGen}; },
+        },
+        {
+            key         => q{output},
+            name        => q{Step for in output/},
+            description => q{Runs the makefile and builds associated utilities in the util/ directory.},
+            pwd         => q{./output},
+
+            # -j > 1 breaks this makefile
+            command             => qq{make -j 1 NETCDFPATH=$asgs_install_path NETCDF=enable NETCDF4=enable NETCDF4_COMPRESSION=enable MACHINE_NAME=$asgs_machine_name compiler=$asgs_compiler},
+            clean               => q{make clean},
+            skip_if             => sub { 0 },
+            precondition_check  => sub { 1 },
+            postcondition_check => sub {
+                my ( $op, $opts_ref ) = @_;
+                return -e qq{./netcdf2adcirc.x};
+            },
+        },
+        {
+            key                 => q{util},
+            name                => q{Step for in util/},
+            description         => q{Runs the makefile and builds all associated utilities in the util/ directory.},
+            pwd                 => q{./util},
+            command             => qq{make -j $makejobs NETCDFPATH=$asgs_install_path NETCDF=enable NETCDF4=enable NETCDF4_COMPRESSION=enable MACHINE_NAME=$asgs_machine_name compiler=$asgs_compiler},
+            clean               => q{make clean},
+            skip_if             => sub { 0 },
+            precondition_check  => sub { 1 },
+            postcondition_check => sub { my ( $op, $opts_ref ) = @_; return -e qq{./makeMax.x}; },
+        },
+        {
+            key                 => q{input-mesh},
+            name                => q{Step for in util/input/mesh},
+            description         => q{Runs the makefile and builds all associated util/input/mesh in the util/ directory.},
+            pwd                 => qq{./util/input/mesh},
+            command             => qq{make -j $makejobs NETCDFPATH=$asgs_install_path NETCDF=enable NETCDF4=enable NETCDF4_COMPRESSION=enable MACHINE_NAME=$asgs_machine_name compiler=$asgs_compiler},
+            clean               => q{make clean},
+            skip_if             => sub { 0 },
+            precondition_check  => sub { 1 },
+            postcondition_check => sub {
+                my ( $op, $opts_ref ) = @_;
+                return -e qq{./boundaryFinder.x};
+            },
+        },
+        {
+            key         => q{input-nodalattr},
+            name        => q{Step for in util/input/nodalattr},
+            description => q{Runs the makefile and builds associated utilities in the util/input/nodalattr directory.},
+            pwd         => q{./util/input/nodalattr},
+
+            # -j > 1 breaks this makefile
+            command             => qq{make -j 1 NETCDFPATH=$asgs_install_path NETCDF=enable NETCDF4=enable NETCDF4_COMPRESSION=enable MACHINE_NAME=$asgs_machine_name compiler=$asgs_compiler},
+            clean               => q{make clean},
+            skip_if             => sub { 0 },
+            precondition_check  => sub { 1 },
+            postcondition_check => sub { my ( $op, $opts_ref ) = @_; return -e qq{./convertna.x}; },
+        },
+        {
+            key         => q{perl},
+            name        => q{Step for perlbrew and perl for ASGS using perlbrew},
+            description => q{Installs local Perl version used for ASGS.},
+            pwd         => q{./},
+            command     => q{bash ./cloud/general/init-perlbrew.sh},
+            clean       => q{bash ./cloud/general/init-perlbrew.sh clean},
+
+            # augment existing %ENV (cumulative) - this assumes that perlbrew is installed in $HOME and we're
+            # using perl-5.28.2
+            export_ENV => {
+                PATH             => { value => qq{$asgs_home/perl5/perlbrew/bin:$asgs_home/perl5/perlbrew/perls/perl-5.28.2/bin}, how => q{prepend} },
+                PERLBREW_PERL    => { value => q{perl-5.28.2},                                                                    how => q{replace} },
+                PERLBREW_MANPATH => { value => qq{$asgs_home/perl5/perlbrew/perls/perl-5.28.2/man},                               how => q{prepend} },
+                PERLBREW_PATH    => { value => qq{$asgs_home/perl5/perlbrew/bin:$asgs_home/perl5/perlbrew/perls/perl-5.28.2/bin}, how => q{prepend} },
+                PERLBREW_HOME    => { value => qq{$asgs_home/.perlbrew},                                                          how => q{replace} },
+                PERLBREW_ROOT    => { value => qq{$asgs_home/perl5/perlbrew},                                                     how => q{replace} },
+                PERL5LIB         => { value => qq{$asgs_home/perl5/perlbrew/perls/perl-5.28.2/lib/site_perl/5.28.2/},             how => q{prepend} },
+            },
+            skip_if             => sub { 0 },
+            postcondition_check => sub {
+                my ( $op, $opts_ref ) = @_;
+                return -e qq{$asgs_home/perl5/perlbrew/etc/bashrc};
+            },
+        },
+        {
+            key                 => q{perl-modules},
+            name                => q{Step for installing required Perl modules},
+            description         => q{Installs Perl modules used for ASGS.},
+            pwd                 => q{./},
+            command             => q{bash ./cloud/general/init-perl-modules.sh},
+            clean               => sub { my $op = shift; print qq{No explicit clean step for, $op->{name}\n} },
+            precondition_check  => sub { return ( -e qq{$asgs_home/perl5/perlbrew/perls/perl-5.28.2/bin/perl} ) ? 1 : 0 },
+            postcondition_check => sub {
+                local $?;
+                system(qq{prove ./cloud/general/t/verify-perl-modules.t 2>&1});
+
+                # look for zero exit code on success
+                my $exit_code = ( $? >> 8 );
+                return ( defined $exit_code and $exit_code == 0 ) ? 1 : 0;
+            },
+        },
+        {
+            # Note: updating the Python 2 version support must be done here and in the
+            # ./cloud/general/init-python.sh script
+            # Note: this installs Python 2, Python 3 is currently not supported (needs a new step entry)
+            key         => q{python},
+            name        => q{Step for installing Python 2.7.18 and required modules},
+            description => q{Install Python 2.7.18 locally and install required modules},
+            pwd         => q{./},
+            export_ENV  => {
+
+                # putting this in $HOME/python27/asgs/build reflects what perlbrew's default
+                # behavior is doing by putting perl into $HOME/perl5/perlbrew/build/perl-$version
+                PYTHONPATH => { value => $pythonpath,                               how => q{replace} },
+                PATH       => { value => qq{$pythonpath/bin:$asgs_home/.local/bin}, how => q{prepend} },
+            },
+            command             => qq{bash ./cloud/general/init-python.sh install $pythonpath $pythonversion},
+            clean               => qq{bash ./cloud/general/init-python.sh clean   $pythonpath $pythonversion},
+            skip_if             => sub { 0 },
+            precondition_check  => sub { 1 },                                                                    # for now, assuming success; should have a simple python script that attempts to load all of these modules
+            postcondition_check => sub {
+                local $?;
+                system(qq{./cloud/general/t/verify-python-modules.py 2>&1});
+
+                # look for zero exit code on success
+                my $exit_code = ( $? >> 8 );
+                return ( defined $exit_code and $exit_code == 0 ) ? 1 : 0;
+            },
+        },
+        {
+            key         => q{adcirc},
+            name        => q{Build ADCIRC and SWAN},
+            description => q{Builds ADCIRC and SWAN if $HOME/adcirc-cg exists.},
+            pwd         => qq{./},
+            export_ENV  => {
+                ADCIRCBASE          => { value => qq{$adcircdir-$adcirc_git_branch},      how => q{replace} },
+                ADCIRCDIR           => { value => qq{$adcircdir-$adcirc_git_branch/work}, how => q{replace} },
+                SWANDIR             => { value => qq{$adcircdir-$adcirc_git_branch/swan}, how => q{replace} },
+                ADCIRC_GIT_BRANCH   => { value => qq{$adcirc_git_branch},                 how => q{replace} },
+                ADCIRC_GIT_URL      => { value => qq{$adcirc_git_url},                    how => q{replace} },
+                ADCIRC_GIT_REPO     => { value => qq{$adcirc_git_repo},                   how => q{replace} },
+                ADCIRC_COMPILER     => { value => qq{$asgs_compiler},                     how => q{replace} },
+                ADCIRC_PROFILE_NAME => { value => qq{$adcirc_git_branch-$asgs_compiler},  how => q{replace} },
+            },
+            command => q{bash cloud/general/init-adcirc.sh},                   #Note: parameters input via environmental variables
+            clean   => q{bash cloud/general/init-adcirc.sh clean},
+            skip_if => sub { ( $opts_ref->{'build-adcirc'} ) ? undef : 1 },    # builds only if --build-adcirc is passed to asgs-brew.pl
+        },
+    ];
+    return $steps;
+}
+
+1;
+
+__END__
+
 =head1 NAME
 
 asgs-brew.pl
@@ -44,6 +909,8 @@ added so far.
 Not including any of these options when calling C<asgs-brew.pl> will cause
 termination of the script before any processing is done.
 
+=over 3
+
 =item C<--asgs-profile> ProfileName
 
 Provides a globally unique name to the environment created by C<asgs-brew.pl>
@@ -71,6 +938,8 @@ is in the ASGS C<platforms.sh> file and ADCIRC's C<cmplrmk.flags> file,
 otherwise you will see weird issues.
 
 This value is set in the environment as C<ASGS_MACHINE_NAME>.
+
+=back
 
 =head2 Additional Options
 
@@ -180,7 +1049,7 @@ any of the steps.
 
 Flags are provided to query the current set of run steps and to run selected
 steps, either by defining which steps to not run (C<--skip-steps>) or by defining
-only the steps to run (C<--run-steps). Both cases are useful almost entirely
+only the steps to run (C<--run-steps>). Both cases are useful almost entirely
 for debugging purposes and are not generally recommends for operators installing
 ASGS on well supported systems.
 
