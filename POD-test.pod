@@ -1,0 +1,17 @@
+=head1 TEST
+
+=head2 test test
+
+=over 3
+
+=item oh this
+
+=item is C<cool>!
+
+=back
+
+=head1 FINAL TEST
+
+  verbatim text
+  as code block
+  BOOYAH!
