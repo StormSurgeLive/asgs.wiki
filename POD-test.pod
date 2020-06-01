@@ -1,5 +1,8 @@
 =head1 TEST
 
+This is a test of the support for POD formatting syntax, which
+is Perl's native internal documentation format.
+
 =head2 test test
 
 =over 3
@@ -15,3 +18,7 @@
   verbatim text
   as code block
   BOOYAH!
+
+=head1 AUTHORS
+
+C<Email Test> <L<email@email.address>>
