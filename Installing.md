@@ -133,26 +133,10 @@ If there are issues in the installation, it is not necessary to go through the i
 
 **A:** it is stored in the `${HOME}/bin/update-asgsh` script and can be cut-and-pasted from there. It can also be accessed directly by typing `~/bin/update-asgsh “ “` 
 
-# Configuration 
-
-After installing ASGS, additional steps are required to fully enable it as well as make its usage more streamlined and convenient
-
-## Git
-
-The ASGS uses GitHub for development as well as coordination and communication among Operators during real time events. For example, simple code changes or updates, and particularly ASGS configuration files are pushed and pulled from the repository to keep all Operators on the same page. As a result, pre-configuring GitHub credentials on the machine where ASGS will be run contributes to smooth operation. The specifics are as follows:  
-
-1. Add git username and email address 
- a. `git config --global user.name "John Doe"`
- b. `git config --global user.email johndoe@example.com`
-2. Tell git client to store your credentials the next time they are used: `git config --global credential.helper store`
-3. Turn off graphical git password popup that some HPC systems tend to use when a git password is needed : `unset SSH_ASKPASS # in ~/.bash_profile to prevent git from trying to pop up a window to ask for your password`
-
-## ADCIRC
-
-ADCIRC branches v53 and v55 can be built and installed automatically by ASGS. The process is controlled from within the ASGS Shell. This is how the `asgsh` startup looks (this example is running in a docker container):
+This is how the `asgsh` startup looks (this example is running in a docker container):
 
 ```
-		asgsuser@83981a007d57:/work/asgs$ asgsh
+asgsuser@83981a007d57:/work/asgs$ asgsh
 
 
                AAA                 SSSSSSSSSSSSSSS         GGGGGGGGGGGGG   SSSSSSSSSSSSSSS 
@@ -204,7 +188,25 @@ SCRATCH is not defined as anything. Try, 'define scratch /path/to/scratch' first
 /work/asgs
 
 asgs (default)>
-```																																					
+```				
+
+# Configuration 
+
+After installing ASGS, additional steps are required to fully enable it as well as make its usage more streamlined and convenient
+
+## Git
+
+The ASGS uses GitHub for development as well as coordination and communication among Operators during real time events. For example, simple code changes or updates, and particularly ASGS configuration files are pushed and pulled from the repository to keep all Operators on the same page. As a result, pre-configuring GitHub credentials on the machine where ASGS will be run contributes to smooth operation. The specifics are as follows:  
+
+1. Add git username and email address 
+ a. `git config --global user.name "John Doe"`
+ b. `git config --global user.email johndoe@example.com`
+2. Tell git client to store your credentials the next time they are used: `git config --global credential.helper store`
+3. Turn off graphical git password popup that some HPC systems tend to use when a git password is needed : `unset SSH_ASKPASS # in ~/.bash_profile to prevent git from trying to pop up a window to ask for your password`
+
+## ADCIRC
+
+ADCIRC branches v53 and v55 can be built and installed automatically by ASGS. The process is controlled from within the ASGS Shell. 																																	
 																																								
 
 build/install adcirc
