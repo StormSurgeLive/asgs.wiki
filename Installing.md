@@ -1,21 +1,21 @@
 # Executive Summary
 
-Installation of ASGS consists of three phases: satisfying prerequisites in the host environment, running ASGS Brew to download and build all the components, and configuration of subsystem permissions and artifacts including ssh and email notifications.
+Installation of ASGS consists of three phases: satisfying prerequisites in the host environment, running ASGS Brew to download and build all the components, and configuration of subsystem permissions and artifacts including ssh and email notification.
 
 # Host Environment
 
-The recommended host environment is now a Docker container running Ubuntu 18.04. However, the ASGS is still most commonly run on bare operating systems, including Ubuntu 18.04 as well as the operating systems commonly found on HPC systems. 
+The recommended host environment going forward will be a Docker container running Ubuntu 18.04. However, the ASGS is still most commonly run on bare operating systems, including Ubuntu 18.04 as well as the operating systems commonly found on HPC systems. 
 
-In either case, the Operator will need to make a decision about how to organize the files produced by the ASGS. Two environment variables are relevant: $WORK (where the ASGS and its dependencies as well as ADCIRC will be built and installed) and $SCRATCH (where the application input data are stored and output data are generated). The Operator's home directory is not recommended as a place to install ASGS because filesystem quotas can be restrictive (often only 5GB) and the software to be installed can easily exceed this. 
+In either case, the Operator will need to make a decision about how to organize the files produced by the ASGS. Two environment variables are relevant: $WORK (where the ASGS and its dependencies as well as ADCIRC will be built and installed) and $SCRATCH (where the application input data are stored and output data are generated). The Operator's home directory on an HPC system is not recommended as a place to install ASGS because filesystem quotas can be restrictive (often only 5GB) and the software to be installed can easily exceed this. 
 
 After these decisions are made, set the values of these environment variables for ASGS Brew to find, e.g.:
 ```
-WORK=/srv/work
-SCRATCH=/srv/scratch
+export WORK=/srv/work
+export SCRATCH=/srv/scratch
 ```
 ## Bare Operating System
 
-The best way to see the host OS requirements is to look at the packages installed by the Dockerfiles in cloud/Dockerfiles, including Dockerfile.xenial for example. Here is a list of Ubuntu 18.04 packages installed to support ASGS installation: 
+The best way to see the host OS requirements is to look at the packages installed by the Dockerfiles in `cloud/Dockerfiles`, including `Dockerfile.xenial` for example. Here is a list of Ubuntu 18.04 packages installed in that container to support ASGS installation: 
 
 ```
 apt-get update
@@ -24,17 +24,19 @@ apt-get install -y zlib1g-dev libssl-dev libexpat1-dev
 apt-get install -y gfortran wget curl vim screen htop tmux git sudo
 apt-get install -y zip
 ```
-The exact package list varies from one linux distribution to another. Many of the issues encountered in ASGS Brew are the result of unresolved dependencies on the host environment.
+The exact package list varies from one linux distribution to another. Many of the issues that may be encountered in ASGS Brew are the result of unresolved dependencies on the host environment.
 
 On HPC machines, where an Operator will not be able to install packages, the satisfaction of prerequisites is accomplished by specifying the required modules to load. We try to keep the use of modules to a minimum to avoid platform idiosyncrasies. 
 
+## Docker
 
+There are currently (20210323) two Dockerfiles for building Docker images for ASGS in `cloud/Dockerfiles`: `Dockerfile.dev` to be used as a development environment (along with generalized ASGS Shell and utility usage) and `Dockerfile.xenial` as a deployment environment. The deployment of ASGS images from Dockerhub is planned but has not been implemented yet. Further documentation for the setup of the `Dockerfile.dev` image and its containers is described in the comments inside `Dockerfile.dev`.
 
 # ASGS Brew
 
-Installation consists of cloning the ASGS repository, running the installation wizard `init-asgs.sh` to answer a few questions (with reasonable defaults), and then watching for any issues as the `asgs-brew.pl` Perl script downloads, builds, and installs each component. 
+Briefly, the installation stage consists of cloning the ASGS repository, running the installation wizard `init-asgs.sh` to answer a few questions (with reasonable defaults provided to the Operator), and then watching for any issues as the `asgs-brew.pl` Perl script downloads, builds, and installs each component. 
 
-Here are the step-by-step instructions:
+## Step by Step
 
 Get ASGS from Github: `git clone https://github.com/jasonfleming/asgs.git # public clone remote URL`
 
@@ -66,7 +68,9 @@ vagrant        - vagrant/virtual box (local workstation)
 
 Which platform environment would you like to use for ASGS bootstrapping? desktop
 ```
-On low-resource machines (e.g., a desktop, laptop, container, or cloud server) without a queueing system like SLURM or PBS, I normally type in `desktop` as I have above. When running, the ASGS will run MPI jobs with mpiexec rather than submitting them as jobs to a queueing system. The desktop-serial option runs all application code in serial rather than using MPI. The `init-asgs.sh` script will then echo the platform name and the paths associated with SCRATCH and WORK:
+On low-resource machines (e.g., a desktop, laptop, container, dedicated hosted server, or cloud server) without a queueing system like SLURM or PBS, I normally type in `desktop` as I have above. When running in the `desktop` host environment, the ASGS will run MPI jobs with mpiexec rather than submitting them as jobs to a queueing system. The `desktop-serial` host option causes ASGS to run all application code in serial rather than using MPI. 
+
+In any case, the `init-asgs.sh` script will then echo the platform name and the paths associated with SCRATCH and WORK and then ask for confirmation:
 ```
 Platform name: desktop
 WORK         : /srv/work
@@ -74,11 +78,11 @@ SCRATCH      : /srv/scratch
 
 Does the above system information look correct? [Y] Y
 ```
-The value in square brackets (Y in this case) is the recommended default, and will be used if the Operator just hits Enter without typing anything.  
+The value in square brackets (Y in this case) is the recommended default, and will be used if the Operator just hits Enter without typing anything. Then it asks which branch of ASGS to run:
 ```
 Which asgs branch would you like to checkout from Github ('.' to skip checkout)? [master] .
 ```
-We have already cloned a fresh copy of the ASGS repository in a previous step and it has checked out the latest master branch by default, so I just typed `.`.
+We have already cloned a fresh copy of the ASGS repository in a previous step and it has checked out the latest master branch by default, so I just typed `.` to skip checkout. The next questions are choice of compiler and location to store newly built libraries:
 ```
 leaving git repo in current state
 
@@ -91,7 +95,9 @@ Unless you are running on HPC or have paid for the Intel compilers, gfortran is 
 ```
 warning - '/srv/work/opt' exists. To prevent overwriting existing files, would you like to quit and do the needful? [y] n
 ```
-The above is a warning because I was running `init-asgs.sh` on a machine where it is already installed. If you are re-running an unfinished installation, it won't hurt anything to leave `work/opt` and the files associated with it in place. It will also help `asgs-brew.pl` avoid repeating successful stages in the installation process. 
+The above is a warning issued by `init-asgs.sh` because I was running `init-asgs.sh` on a machine where it is already installed. If you are re-trying an unfinished installation, it won't hurt anything to leave `work/opt` and the files associated with it in place. It will also help `asgs-brew.pl` avoid repeating successful stages in the installation process. 
+
+The next question is about the name of the basic configuration setup profile: 
 ```
 What is a short name you'd like to use to name the asgsh profile associated with this installation? ["default"] 
 ```
@@ -104,25 +110,104 @@ Run command above, y/N? [N]
 ```
 If there are issues in the installation, it is not necessary to go through the interactive `init-asgs.sh` again. The perl command line above is available in the ~/bin/update-asgsh script and can be re-executed with `~/bin/update-asgsh " "`.
 
+## Troubleshooting ASGS Brew
 
+* Netcdf4 build failed due to missing compression library; this was resolved by apt install zlib1g-dev
+* When init-asgs.sh asks whether the WORK and SCRATCH variables are set correctly, it requires that the Operator answer with a capital Y  
+* Build of Perl module Net::SSLeay failed; resolved this by installing libssl-dev Debian package
+* Linking of ImageMagick failed with the error message cannot find -lperl
+  * This was resolved by installing the Debian package libperl-dev
+  * Brett created ASGS issue #417 for libperl-dev on Debian host
+  * this can’t be fixed with the host package manager reliably so it really should be provided by the ASGS perl build
+* Installation of pip failed:  command not found  
+  * Went into init-python.sh to replace wget url with the one copied from the error message
+  * Brett filed this as issue #418 
 
+## Frequently Asked Questions
 
+**Q:** When using init-asgs.sh, how to change location of `WORK` and `SCRATCH` from their default values as the Operator’s home directory? 
 
+**A:** Manually set the environment variables to the desired values prior to running `init-asgs.sh`.
 
+**Q:** How to repeat the perl (`asgs-brew.pl`) command line that `init-asgs.sh` produces to actually install ASGS? 
 
-
-
-
-
+**A:** it is stored in the `${HOME}/bin/update-asgsh` script and can be cut-and-pasted from there. It can also be accessed directly by typing `~/bin/update-asgsh “ “` 
 
 # Configuration 
 
-git credentials
-build/install adcirc
+After installing ASGS, additional steps are required to fully enable it as well as make its usage more streamlined and convenient
 
-Store git credentials, turn off graphical password popup, install custom git client (queenbee2)																																								
-		git config --global credential.helper store																																						
-		unset SSH_ASKPASS # in ~/.bash_profile to prevent git from trying to pop up a window to ask for your password																																						
+## Git
+
+The ASGS uses GitHub for development as well as coordination and communication among Operators during real time events. For example, simple code changes or updates, and particularly ASGS configuration files are pushed and pulled from the repository to keep all Operators on the same page. As a result, pre-configuring GitHub credentials on the machine where ASGS will be run contributes to smooth operation. The specifics are as follows:  
+
+1. Add git username and email address 
+ a. `git config --global user.name "John Doe"`
+ b. `git config --global user.email johndoe@example.com`
+2. Tell git client to store your credentials the next time they are used: `git config --global credential.helper store`
+3. Turn off graphical git password popup that some HPC systems tend to use when a git password is needed : `unset SSH_ASKPASS # in ~/.bash_profile to prevent git from trying to pop up a window to ask for your password`
+
+## ADCIRC
+
+ADCIRC branches v53 and v55 can be built and installed automatically by ASGS. The process is controlled from within the ASGS Shell. This is how the `asgsh` startup looks (this example is running in a docker container):
+
+```
+		asgsuser@83981a007d57:/work/asgs$ asgsh
+
+
+               AAA                 SSSSSSSSSSSSSSS         GGGGGGGGGGGGG   SSSSSSSSSSSSSSS 
+              A:::A              SS:::::::::::::::S     GGG::::::::::::G SS:::::::::::::::S
+             A:::::A            S:::::SSSSSS::::::S   GG:::::::::::::::GS:::::SSSSSS::::::S
+            A:::::::A           S:::::S     SSSSSSS  G:::::GGGGGGGG::::GS:::::S     SSSSSSS
+           A:::::::::A          S:::::S             G:::::G       GGGGGGS:::::S            
+          A:::::A:::::A         S:::::S            G:::::G              S:::::S            
+         A:::::A A:::::A         S::::SSSS         G:::::G               S::::SSSS         
+        A:::::A   A:::::A         SS::::::SSSSS    G:::::G    GGGGGGGGGG  SS::::::SSSSS    
+       A:::::A     A:::::A          SSS::::::::SS  G:::::G    G::::::::G    SSS::::::::SS  
+      A:::::AAAAAAAAA:::::A            SSSSSS::::S G:::::G    GGGGG::::G       SSSSSS::::S 
+     A:::::::::::::::::::::A                S:::::SG:::::G        G::::G            S:::::S
+    A:::::AAAAAAAAAAAAA:::::A               S:::::S G:::::G       G::::G            S:::::S
+   A:::::A             A:::::A  SSSSSSS     S:::::S  G:::::GGGGGGGG::::GSSSSSSS     S:::::S
+  A:::::A               A:::::A S::::::SSSSSS:::::S   GG:::::::::::::::GS::::::SSSSSS:::::S
+ A:::::A                 A:::::AS:::::::::::::::SS      GGG::::::GGG:::GS:::::::::::::::SS
+AAAAAAA                   AAAAAAASSSSSSSSSSSSSSS           GGGGGG   GGGG SSSSSSSSSSSSSSS
+
+    d888b  d88  d888b  d88  d888b  d88  d888b  d88  d888b  d88  d888b  d88  d888b  d88
+    d888b  d88  d888b  d88  d888b  d88  d888b  d88  d888b  d88  d888b  d88  d888b  d88
+   d888888888P d888888888P d888888888P d888888888P d888888888P d888888888P d888888888P
+   88P  Y888P  88P  Y888P  88P  Y888P  88P  Y888P  88P  Y888P  88P  Y888P  88P  Y888P
+
+initializing...
+found properties.sh
+found logging.sh
+found platforms.sh
+platforms.sh>env_dispatch(): Initializing settings for docker.
+
+Quick start:
+  'initadcirc' to build and local register versions of ADCIRC
+  'list profiles' to see what scenario package profiles exist
+  'load profile <profile_name>' to load saved profile
+  'list adcirc' to see what builds of ADCIRC exist
+  'load adcirc <adcirc_build_name>' to load a specific ADCIRC build
+  'run' to initiated ASGS for loaded profile
+  'help' for full list of options and features
+  'goto scriptdir' to change current directory to ASGS' script directory
+  'exit' to return to the login shell
+
+NOTE: This is a fully function bash shell environment; to update asgsh
+or to recreate it, exit this shell and run asgs-brew.pl with the
+ --update-shell option
+
+loaded 'default' into current profile
+SCRIPTDIR is defined as '/work/asgs'
+SCRATCH is not defined as anything. Try, 'define scratch /path/to/scratch' first
+/work/asgs
+
+asgs (default)>
+```																																					
+																																								
+
+build/install adcirc
 
 ## SSH Configuration
 
