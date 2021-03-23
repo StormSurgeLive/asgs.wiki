@@ -219,21 +219,14 @@ To make managing authentication easier in the ASGS driver code and for the centr
 
 ### Setting up SSH
 
-0. if you have not already created a private key pair, do so with the following command:
-```
-ssh-keygen -b 4096 # follow the prompts, accept defaults
-```
-Don't add a passphrase. Also, if the directory `$HOME/.ssh` doesn't already exist, this command will create it with the proper permissions.
-
-If you don't have accounts established on the remote resources, contact the resource admins ASAP. They will need the PUBLIC key of the pair you just created.
-
+0. If you have not already created a private key pair, do so with the following command: `ssh-keygen -b 4096 # follow the prompts, accept defaults`. Don't add a passphrase. Also, if the directory `$HOME/.ssh` doesn't already exist, this command will create it with the proper permissions. If you don't have accounts established on the remote resources, **contact the resource admins ASAP**. They will need the PUBLIC key of the pair you just created.
 1. Do you have a `$HOME/.ssh/config` file? 
-  a. If not, copy the one in the root directory of the ASGS repo to `$HOME/.ssh`
+   1. If not, copy the one in the root directory of the ASGS repo to `$HOME/.ssh`
 ```
     cp ./ssh_config $HOME/.ssh/config
     chmod 600 $HOME/.ssh/config              # set it to read for $USER only
 ```
-  b. If so, append the contents of `./ssh_config` to `$HOME/.ssh/config`:
+   1. If so, append the contents of `./ssh_config` to `$HOME/.ssh/config`:
 ```
     cat ./ssh_config >> $HOME/.ssh/config
     chmod 600 $HOME/.ssh/config              # set it to read for $USER only
