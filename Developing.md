@@ -1,0 +1,5 @@
+Additional comments for future PRs:
+
+1. please make sure trailing white spaces are removed (git diff shows these as big red blocks)
+
+2. make sure all PRs are up to date with the latest master; it will reduce the complication of the PRs
