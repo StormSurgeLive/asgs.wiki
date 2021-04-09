@@ -8,6 +8,8 @@
 
 3. When a commit or pull request resolves an issue, be sure to [add a line like "resolves #N"](https://docs.github.com/en/github/managing-your-work-on-github/linking-a-pull-request-to-an-issue) (where N is an issue number) when that gets merged to master, it automatically closes the issue
 
+4. In order to avoid checkout conflicts on case-insensitive platforms, as well as to avoid confusion in general, make sure that new files that are committed to the repository have names that differ from other files by more than just capitalization. 
+
 # ASGS Brew
 
 ## Adding Packages
