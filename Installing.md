@@ -277,3 +277,7 @@ For help on the tool,
    ;;; currently it may be slightly different because this part of it
    ;;; is actually managed by AWS on their end 
 ```
+
+## Allocation Specification
+
+An Operator's preferred allocation (or account number or ID) varies by platform and by Operator. As a result, the Operator can add a `~/.asgs_profile` initialization file that the ASGS will load after `platforms.sh`. This is analogous to the use of the `~/.bash_profile` when starting up a new bash shell. 
