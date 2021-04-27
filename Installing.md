@@ -278,6 +278,17 @@ For help on the tool,
    ;;; is actually managed by AWS on their end 
 ```
 
-## Allocation Specification
+## Operator Settings
 
-An Operator's preferred allocation (or account number or ID) varies by platform and by Operator. As a result, the Operator can add a `~/.asgs_profile` initialization file that the ASGS will load after `platforms.sh`. This is analogous to the use of the `~/.bash_profile` when starting up a new bash shell. 
+An Operator's preferred allocation (or account number or ID) varies by platform and by Operator. As a result, the Operator can add a `~/.asgs_profile` initialization file that the ASGS will load after `platforms.sh`. This is analogous to the use of the `~/.bash_profile` when starting up a new bash shell.
+
+This file should also be used to set the ASGSADMIN environmental variable to the Operator's email address that should receive notifications of critical failures. This email address will also be included in the run.properties file as the value of the `notification.email.asgsadmin` property, on the subject line of OPeNDAP notification emails, and in the reply-to field of OPeNDAP notification emails. 
+
+An example of the contents of a ~/.asgsh_profile file is as follows: 
+
+```
+#!/bin/bash
+# for a particular machine 
+export ACCOUNT=my_active_allocation
+export ASGSADMIN=operator@mydomain.io
+```
