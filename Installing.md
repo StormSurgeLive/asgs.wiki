@@ -247,7 +247,7 @@ Assuming these all work, ssh access for ASGS has been established successfully.
 
 The ASGS has the ability to create email notifications for several different events as it is running, including the posting of results. This capability used to use the built-in email server of the underlying HPC platform, but this was deprecated due to email carriers, particularly Google, deliberately delaying delivery as an anti-spam tactic. We now have an AWS mail server that can be used from any ASGS host, and requires credentials to use.  
 
-The necessary step is to create a file in `$HOME` called `$HOME/asgs-global.conf` that contains the AWS SES (Simple Email Service) credentials. See the `asgs-global.conf.sample` file in the ASGS repository as a template. The lead Operator will need to provide you with the required SMTP authentication information, which may change time to time.
+The necessary step is to create a file in `$HOME` called `$HOME/asgs-global.conf` that contains the [AWS SES (Simple Email Service) credentials](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/example-create-smtp-credentials.html). See the `asgs-global.conf.sample` file in the ASGS repository as a template. The lead Operator will need to provide you with the required SMTP authentication information, which may change time to time.
 
 For help on the tool, 
 
