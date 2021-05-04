@@ -203,6 +203,7 @@ The ASGS uses GitHub for development as well as coordination and communication a
  b. `git config --global user.email johndoe@example.com`
 2. Tell git client to store your credentials the next time they are used: `git config --global credential.helper store`
 3. Turn off graphical git password popup that some HPC systems tend to use when a git password is needed : `unset SSH_ASKPASS # in ~/.bash_profile to prevent git from trying to pop up a window to ask for your password`
+4. We migrated to a main/personal fork system for developing asgs with the main fork in the stormsurge.live organization, rather than a personal account. Git configurations on all platforms (local as well as hpc) will need to have updated origin repository (one for each Operator) and upstream repository (https://github.com/stormsurgelive/asgs). The details of development policies, i.e., whether to push to origin or upstream, are still evolving but the general guideline is that in-depth changes will mostly go into Operators' forks, with a subsequent pull request. In contrast, quick fixes or new config files etc can probably be pushed straight to the main fork for immediate sharing with other Operators. The relevant git command line is `git remote set-url upstream git@github.com:StormSurgeLive/asgs.git`.
 
 ## ADCIRC
 
