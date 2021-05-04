@@ -24,7 +24,7 @@ E: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/v/vim/vim_7.4.168
 E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
 The command '/bin/sh -c apt-get install -y gfortran wget curl vim screen htop tmux git sudo bc' returned a non-zero code: 100
 ```
-Docker erroneously seems to see that the apt-get update command was run on the image in the cache, so it doesn't need to be run again. I found more info at the following link:
+Docker erroneously seems to see that the `apt-get update` command was run on the image in the cache, so it doesn't need to be run again. I found more info at the following link:
 
 [Leverage Build Cache](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#leverage-build-cache)
 
