@@ -1,11 +1,11 @@
 ## COLDSTARTDATE
 
-Traditionally, the Operator is required to compute the COLDSTARTDATE datetime based on the HINDCASTLENGTH number of days relative to the date at which the first nowcast or forecast is to start (often on or just before the current datetime). This is cumbersome and error prone. For example 
+Traditionally, the Operator is required to compute the COLDSTARTDATE datetime based on the HINDCASTLENGTH number of days relative to the date at which the first nowcast or forecast is to start (often on or just before the current datetime). For example:  
 ```
 HINDCASTLENGTH=30
 COLDSTARTDATE=...<<operator calculates 30 days prior to midnight on the current date in head>>
 ```
-We have developed a way for the Operator set to the HINDCASTLENGTH and then use the `date` builtin to `bash` to automatically calculate the COLDSTARTDATE based on the date that the Operator would like for the tidal/river spinup to **end**, which is much easier. For reference, the date command - https://stackoverflow.com/questions/18180581/subtract-days-from-a-date-in-bash
+This is cumbersome and error prone. So we have developed a way for the Operator set to the HINDCASTLENGTH and then use the `date` builtin to `bash` to automatically calculate the COLDSTARTDATE based on the date that the Operator would like for the tidal/river spinup to **end**, which is much easier. For reference, the date command - https://stackoverflow.com/questions/18180581/subtract-days-from-a-date-in-bash
 
 For example: 
 ```
