@@ -14,4 +14,5 @@ HINDCASTFROM=$(date +%Y%m%d)  # e.g., 20210505
 COLDSTARTDATE=$(date --date="${HINDCASTFROM} -${HINDCASTLENGTH} days" +%Y%m%d%H)
 # e.g.,         date --date="20210505        -30                days" +%Y%m%d%H)
 ```
-The date for the tide+river initialization to end is given in `YYYYmmdd HH` format (in GMT). It then uses the `HINDCASTLENGTH`  (in days) to calculate the `COLDSTARTDATE`, relieving the Operator of doing this manually, or with a more elaborate helper script. It does require the Operator to make sure that the `HINDCASTLENGTH` is specified before the `COLDSTARTDATE` code in the ASGS configuration file.  
+
+The date for the tide+river initialization to end is given in `YYYYmmdd` format. It then uses the `HINDCASTLENGTH` (in days) to calculate the `COLDSTARTDATE`, relieving the Operator of doing this manually, or with a more elaborate helper script. It does require the Operator to make sure that the `HINDCASTLENGTH` is specified before the `COLDSTARTDATE` code in the ASGS configuration file.  
