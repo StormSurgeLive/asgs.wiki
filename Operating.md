@@ -10,8 +10,8 @@ This is cumbersome and error prone. So we have developed a way for the Operator 
 For example: 
 ```
 HINDCASTLENGTH=30
-HINDCASTFROM=$(date +%Y%m%d)  # e.g., 20210505
-COLDSTARTDATE=$(date --date="${HINDCASTFROM} -${HINDCASTLENGTH} days" +%Y%m%d%H)
+HINDCASTENDDATE=$(date +%Y%m%d)  # e.g., 20210505
+COLDSTARTDATE=$(date --date="${HINDCASTENDDATE} -${HINDCASTLENGTH} days" +%Y%m%d%H)
 # e.g.,         date --date="20210505        -30                days" +%Y%m%d%H)
 ```
 
