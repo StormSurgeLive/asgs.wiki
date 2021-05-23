@@ -56,3 +56,10 @@ base/unixlink.mak:168: recipe for target 'bin/gs' failed
 make: *** [bin/gs] Error 1
 ```
 It may make more sense to install Ghostscript using a package manager than to download, build, and install manually.
+
+## FigureGen
+
+I compared the FigureGen.F90 code in `output/cpra_postproc/FigureGen.F90` with the latest [FigureGen49.F90 from Casey Dietrich's website](https://multires.eos.ncsu.edu/ccht-ccee-ncsu-edu/wp-content/uploads/sites/10/2012/06/FigureGen49.F90.zip) and found significant differences. It appears that the one in `cpra_postproc` is an older version.
+```
+gfortran -o FigureGen.x FigureGen.F90
+```
