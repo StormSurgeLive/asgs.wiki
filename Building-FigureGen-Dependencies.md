@@ -32,4 +32,8 @@ cd gmt-4.5.18
 export GMT_SHAREDIR=/work/gshhg-gmt-2.3.7
 ./configure --prefix=/work/opt/default --enable-shared --enable-triangle --disable-mex --disable-xgrid --enable-flock
 make
+make install-gmt
+make install-data
+which gmtset
+    /work/opt/default/bin/gmtset
 ```
