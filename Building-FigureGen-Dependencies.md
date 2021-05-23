@@ -55,3 +55,4 @@ collect2: error: ld returned 1 exit status
 base/unixlink.mak:168: recipe for target 'bin/gs' failed
 make: *** [bin/gs] Error 1
 ```
+It may make more sense to install Ghostscript using a package manager than to download, build, and install manually.
