@@ -37,3 +37,21 @@ make install-data
 which gmtset
     /work/opt/default/bin/gmtset
 ```
+## Ghostscript
+
+Unfortunately, I was unable to successfully build GNU Ghostscript inside the existing container. Here are the commands I used:
+```
+curl -O https://asgs-static-assets.sfo2.digitaloceanspaces.com/lib/ghostscript-9.54.0.tar.gz
+tar xvzf ghostscript-9.54.0.tar.gz
+cd ghostscript-9.54.0
+./configure --prefix=/work/opt/default --without-tesseract
+make
+```
+The compilation ended with the following linking error:
+```
+/bin/sh <./obj/ldt.tr
+/usr/bin/ld: cannot find -lXext
+collect2: error: ld returned 1 exit status
+base/unixlink.mak:168: recipe for target 'bin/gs' failed
+make: *** [bin/gs] Error 1
+```
