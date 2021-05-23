@@ -63,3 +63,8 @@ I compared the FigureGen.F90 code in `output/cpra_postproc/FigureGen49.F90` with
 ```
 gfortran -o FigureGen49.x -DNETCDF -I/work/opt/default/include -L/work/opt/default/lib FigureGen49.F90 -lnetcdff -lnetcdf
 ```
+I have modified the FigureGen49.F90 source code to backport netCDF debugging support (intentionally creates a segmentation fault when encountering a netCDF error so that a stack trace will be generated). Then recompiled as follows:
+```
+gfortran -g -fbacktrace -o FigureGen49.x -DNETCDF -DNETCDF_DEBUG -I/work/opt/default/include -L/work/opt/default/lib FigureGen49.F90 -lnetcdff -lnetcdf
+```
+
