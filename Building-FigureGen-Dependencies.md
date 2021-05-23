@@ -59,7 +59,7 @@ It may make more sense to install Ghostscript using a package manager than to do
 
 ## FigureGen
 
-I compared the FigureGen.F90 code in `output/cpra_postproc/FigureGen.F90` with the latest [FigureGen49.F90 from Casey Dietrich's website](https://multires.eos.ncsu.edu/ccht-ccee-ncsu-edu/wp-content/uploads/sites/10/2012/06/FigureGen49.F90.zip) and found significant differences. It appears that the one in `cpra_postproc` is an older version.
+I compared the FigureGen.F90 code in `output/cpra_postproc/FigureGen49.F90` with the latest [FigureGen49.F90 from Casey Dietrich's website](https://multires.eos.ncsu.edu/ccht-ccee-ncsu-edu/wp-content/uploads/sites/10/2012/06/FigureGen49.F90.zip) and found some differences.
 ```
-gfortran -o FigureGen.x FigureGen.F90
+gfortran -o FigureGen49.x FigureGen49.F90
 ```
