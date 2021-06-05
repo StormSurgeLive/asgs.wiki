@@ -33,7 +33,8 @@ Then built:
 Then turned to the task of building Adcirpolate:
 
     find -name esmf.mk -print
-    ./lib/libO/Linux.gfortran.64.openmpi.default/esmf.mk cd adcirpolate
+    ./lib/libO/Linux.gfortran.64.openmpi.default/esmf.mk 
+    cd adcirpolate
     export FC=mpif90
     export ESMF_CONFIG_FILE=/home/jason/Campaigns/Development/2021/Technology/ADCIRPOLATE/esmf-ESMF_8_0_1/lib/libO/Linux.gfortran.64.openmpi.default/esmf.mk
     cmake ./CMakeLists.txt
