@@ -21,7 +21,8 @@ Needed to determine what kind of mpi I have:
 Set mpi type, compiler, word size, and install location:
 
     export ESMF_COMM=openmpi 
-    export ESMF_COMPILER=gfortran export ESMF_ABI=64 
+    export ESMF_COMPILER=gfortran 
+    export ESMF_ABI=64 
     export ESMF_INSTALL_PREFIX=/home/jason/Campaigns/Development/2021/Technology/ADCIRPOLATE
 
 Then built:
