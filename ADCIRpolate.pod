@@ -14,18 +14,20 @@ variables on my desktop machine:
 
 Needed to determine what kind of mpi I have:
 
-    mpiexec --version mpiexec (OpenRTE) 4.0.3 Report bugs to
+    mpiexec --version 
+    mpiexec (OpenRTE) 4.0.3 Report bugs to
     http://www.open-mpi.org/community/help/
 
 Set mpi type, compiler, word size, and install location:
 
-    export ESMF_COMM=openmpi export
-    ESMF_COMPILER=gfortran export ESMF_ABI=64 export
-    ESMF_INSTALL_PREFIX=/home/jason/Campaigns/Development/2021/Technology/ADCIRPOLATE
+    export ESMF_COMM=openmpi 
+    export ESMF_COMPILER=gfortran export ESMF_ABI=64 
+    export ESMF_INSTALL_PREFIX=/home/jason/Campaigns/Development/2021/Technology/ADCIRPOLATE
 
 Then built:
 
-    make make check  # some tests passed but this ended in failure
+    make 
+    make check  # some tests passed but this ended in failure
     make install
 
 Then turned to the task of building Adcirpolate:
@@ -34,7 +36,8 @@ Then turned to the task of building Adcirpolate:
     ./lib/libO/Linux.gfortran.64.openmpi.default/esmf.mk cd adcirpolate
     export FC=mpif90
     export ESMF_CONFIG_FILE=/home/jason/Campaigns/Development/2021/Technology/ADCIRPOLATE/esmf-ESMF_8_0_1/lib/libO/Linux.gfortran.64.openmpi.default/esmf.mk
-    cmake ./CMakeLists.txt make all
+    cmake ./CMakeLists.txt
+    make all
 
 =head2 Running Adcirpolate
 
