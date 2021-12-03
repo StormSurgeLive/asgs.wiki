@@ -5,8 +5,7 @@ v2.0, June 2014, Seahorse Coastal Consulting:
 
 image::http://www.seahorsecoastal.com/figures/SCC_logo.png["Seahorse Coastal Consulting",align="center",link="http://www.seahorsecoastal.com", width=400]
 
-Executive Summary
------------------
+# Executive Summary
 
 The ADCIRC Surge Guidance System (ASGS) is a software system for generating
 storm surge and wave guidance from ADCIRC + SWAN in real time on high
@@ -18,18 +17,17 @@ and pressure fields (e.g., NCEP’s NAM model) as input forcing. In both cases,
 hydrologically-driven river forecast data from NSSL can also be used to account
 for the effects of precipitation and upland river flooding.
 
-System Structure
-----------------
+# System Structure
 
 An overview of the modular structure of the ASGS is shown in Figure 1. The
 figure indicates the separation of System components into the following
 categories:
 
-. reference information (in purple), which specify the system configuration and physical parameter data used in the simulation;
+- reference information (in purple), which specify the system configuration and physical parameter data used in the simulation;
 
-. dynamic input data (in red) that varies in time and must be downloaded from external data sources for every forecast cycle; 
+- dynamic input data (in red) that varies in time and must be downloaded from external data sources for every forecast cycle; 
 
-. input file production (in green), which implements the
+- input file production (in green), which implements the
 system behavior specified by the Operator in the system configuration files; and 
 
 . output visualization, publication, and interaction (in blue) for use by
