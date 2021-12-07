@@ -397,59 +397,58 @@ provided in any order.
 
 Fundamental configuration includes the name of the ASGS instance,
 resources required, and the type and timing of system startup.
-
+```
  INSTANCENAME=2           # "name" of this ASGS process
  COLDSTARTDATE=2012042500 # calendar year month day hour YYYYMMDDHH24
  HOTORCOLD=coldstart      # "hotstart" or "coldstart"
  LASTSUBDIR=null          # path to previous execution (if HOTORCOLD=hotstart)
  HINDCASTLENGTH=45.0      # length of initial hindcast, from cold (days)
  REINITIALIZESWAN=no      # used to bounce the wave solution
+```
+Definitions
 
-.Definitions
-INSTANCENAME::
-    The instance name can be any string; a single digit integer is used
-    in practice. The instance name is helpful when multiple instances of the
-    ASGS are running on the same machine. It can also be used to label results,
-    to indicate which instance (among several on a particular machine)
-    generated the results.
-COLDSTARTDATE::
-    This date corresponds to ADCIRC time=0; it is used in many different
-    ways by the ASGS, but the principal uses are as follows: (a) determination
-    of nodal factors and equilibrium arguments for tidal forcing; (b)
-    determination of the relationship between the current simulation state
-    (along with the hotstart time) and the available input data.
-HOTORCOLD::
-    This parameter can either be set to 'coldstart' or 'hotstart'. When
-    set to 'coldstart', the ASGS will start by performing a hindcast as
-    as described in the previous section. If it is set to 'hotstart', the
-    ASGS will hotstart the simulation using the hotstart file found in the
-    location indicated by the 'LASTSUBDIR' parameter described below.
-LASTSUBDIR::
-    The full path to the last good nowcast (or hindcast) subdirectory
-    must be provided here if the ASGS is meant to start by resuming a simulation that is
-    already in progress. For example, if the full path to the hotstart file is
-    +/srv/asgs99999/initialize/hindcast/fort.67+, then the
-    'LASTSUBDIR' parameter should be set to +/srv/asgs99999/initialize+.
-    If the full path to the hotstart file is
-    +/srv/asgs88888/2012010100/nowcast/fort.67+, the 'LASTSUBDIR' parameter
-    should be set to +/srv/asgs88888/2012010100+. In other words, the
-    ASGS wants to find either a hindcast or nowcast subdirectory under
-    the 'LASTSUBDIR' directory. The ASGS always sets ADCIRC to write
-    a fort.67 file (not a fort.68 file), and only on a hindcast or nowcast,
-    never on a forecast. If the 'HOTORCOLD' parameter is set to +coldstart+,
-    this parameter can be set to +null+.
-HINDCASTLENGTH::
-    The length of the hindcast is only used by the ASGS if it actually
-    has to perform the hindcast; that is, if the ASGS is supposed to coldstart
-    ADCIRC.
-REINITIALIZESWAN::
-    The reinitialization of SWAN parameter can be set to "yes" to
-    re-coldstart SWAN (not ADCIRC) at the start of the
-    nowcast in case the SWAN solution
-    develops issues but the ADCIRC solution has not. Set this back to
-    "no" when the SWAN solution has normalized, or else ASGS will
-    continue to re-coldstart
-    SWAN on every nowcast.
+`INSTANCENAME::` The instance name can be any string; a single digit integer is used
+in practice. The instance name is helpful when multiple instances of the
+ASGS are running on the same machine. It can also be used to label results,
+to indicate which instance (among several on a particular machine)
+generated the results.
+
+`COLDSTARTDATE::` This date corresponds to ADCIRC time=0; it is used in many different
+ways by the ASGS, but the principal uses are as follows: (a) determination
+of nodal factors and equilibrium arguments for tidal forcing; (b)
+determination of the relationship between the current simulation state
+(along with the hotstart time) and the available input data.
+
+`HOTORCOLD::` This parameter can either be set to 'coldstart' or 'hotstart'. When
+set to 'coldstart', the ASGS will start by performing a hindcast as
+as described in the previous section. If it is set to 'hotstart', the
+ASGS will hotstart the simulation using the hotstart file found in the
+location indicated by the 'LASTSUBDIR' parameter described below.
+
+`LASTSUBDIR::` The full path to the last good nowcast (or hindcast) subdirectory
+must be provided here if the ASGS is meant to start by resuming a simulation that is
+already in progress. For example, if the full path to the hotstart file is
+`/srv/asgs99999/initialize/hindcast/fort.67`, then the
+`LASTSUBDIR` parameter should be set to `/srv/asgs99999/initialize`.
+If the full path to the hotstart file is
+`/srv/asgs88888/2012010100/nowcast/fort.67`, the `LASTSUBDIR` parameter
+should be set to `/srv/asgs88888/2012010100`. In other words, the
+ASGS wants to find either a hindcast or nowcast subdirectory under
+the `LASTSUBDIR` directory. The ASGS always sets ADCIRC to write
+a fort.67 file (not a fort.68 file), and only on a hindcast or nowcast,
+never on a forecast. If the `HOTORCOLD` parameter is set to `coldstart`,
+this parameter can be set to `null`.
+
+`HINDCASTLENGTH::` The length of the hindcast is only used by the ASGS if it actually
+has to perform the hindcast; that is, if the ASGS is supposed to coldstart ADCIRC.
+
+`REINITIALIZESWAN::` The reinitialization of SWAN parameter can be set to "yes" to
+re-coldstart SWAN (not ADCIRC) at the start of the
+nowcast in case the SWAN solution
+develops issues but the ADCIRC solution has not. Set this back to
+"no" when the SWAN solution has normalized, or else ASGS will
+continue to re-coldstart
+SWAN on every nowcast.
 
 ## Source File Paths
 
