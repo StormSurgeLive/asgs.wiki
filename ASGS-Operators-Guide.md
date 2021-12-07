@@ -5,6 +5,8 @@ v2.0, June 2014, Seahorse Coastal Consulting:
 
 image::http://www.seahorsecoastal.com/figures/SCC_logo.png["Seahorse Coastal Consulting",align="center",link="http://www.seahorsecoastal.com", width=400]
 
+[[/images/seahorse_nocircle.png|Seahorse Coastal Consulting logo]]
+
 # Executive Summary
 
 The ADCIRC Surge Guidance System (ASGS) is a software system for generating
