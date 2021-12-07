@@ -550,7 +550,7 @@ settings are interdependent, as described below.
 This section also provides an example of the use of shell scripting
 logic to set some of the parameter values based on other parameter
 values, to provide a degree of dynamic configurability.
-
+```
  TIMESTEPSIZE=0.5            # adcirc time step size (seconds)
  SWANDT=1200                 # swan time step size (seconds)
  NCPU=180                    # number of compute CPUs for all simulations
@@ -564,8 +564,8 @@ values, to provide a degree of dynamic configurability.
  SERQUEUE=armycore           # dedicated queue name for serial jobs
  NCPUCAPACITY=360            # total CPUs available to this ASGS instance
  CYCLETIMELIMIT=05:00:00     # deadline for submitting forecast ensemble
- #
- # the number of processors per node must be specified in the
+
+ # The number of processors per node must be specified in the
  # queue script for this platform; the number of processors per
  # node is different for the different queues; the total number
  # of CPUs that we request should be evenly divisible by the
@@ -577,7 +577,7 @@ values, to provide a degree of dynamic configurability.
     PPN=12
     NUMWRITERS=12
  fi
-
+```
 .Definitions
 TIMESTEPSIZE::
     The time step size (in seconds) is used to set the time step on
