@@ -15,7 +15,13 @@ is a three step process:
 - Configure the ASGS properly to run the hindcast
 - Execute the ASGS and possibly manipulate the input data feed to make the hindcast progress
 
-These steps are detailed in the sections below.
+These steps are detailed in the sections below using Hurricane Ike of 2008 as a case study.
+
+## Hurricane Ike
+
+[[/images/Ike_2008_track.png|Hurricane Ike Track]]
+
+September 13, 2008 - Hurricane Ike makes landfall at Galveston as a large Category 2 hurricane. Its large size contributes to a storm surge that is as high as 20ft (6.1m), which inundates many of the barrier islands off the Texas coast. Many structures on the Bolivar Peninsula are destroyed. Most notably, in Gilchrist all but one house is destroyed by the storm surge. The storm also causes heavy rains where it makes landfall, peaking at 18.9in (480mm). At one point, the storm knocks out power to as many as an estimated 2.6 million people.[ Ike is one of the most destructive hurricanes ever to hit Texas and one of the deadliest, causing $19.3 billion in damages and killing 84 people.
 
 ## Selecting the data for Testing
 
@@ -69,7 +75,7 @@ at the appropriate times for the forecasts. To support ASGS test efforts
 in prior seasons, the author has created a bunch of files like this for various
 storms here:
 ```
- ftp://ftp.unc.edu/pub/ims/rick/ADCIRC/NHC_Advisories/btk/
+https://github.com/StormSurgeLive/storm-archive
 ```
 Hopefully this archive will be of use to the ASGS Operator community.
 
@@ -144,6 +150,3 @@ updated. This will just cause the ASGS to use the old hindcast/nowcast data.  
 A shell script could be written to update these links periodically to issue the
 mock advisories; the process of issuing advisories doesn't have to be manual.
 
-[[/images/Ike_2008_track.png|Hurricane Ike Track]]
-
-September 13, 2008 - Hurricane Ike makes landfall at Galveston as a large Category 2 hurricane. Its large size contributes to a storm surge that is as high as 20ft (6.1m), which inundates many of the barrier islands off the Texas coast. Many structures on the Bolivar Peninsula are destroyed. Most notably, in Gilchrist all but one house is destroyed by the storm surge. The storm also causes heavy rains where it makes landfall, peaking at 18.9in (480mm). At one point, the storm knocks out power to as many as an estimated 2.6 million people.[ Ike is one of the most destructive hurricanes ever to hit Texas and one of the deadliest, causing $19.3 billion in damages and killing 84 people.
