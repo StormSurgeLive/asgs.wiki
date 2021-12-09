@@ -1,1 +1,135 @@
+# Testing
+
+A system like the ASGS that is designed to run in real time in high profile
+situations should be tested extensively to ensure that all avoidable issues are
+worked out prior to real time deployment. Testing the ASGS is a three step
+process:
+
+- Creating the mock input data that will be used in the test.
+- Configuring the ASGS properly to run the test.
+- Manipulating the mock input in real time during the test.
+
+These steps are detailed in the sections below.
+
+## Creating Forecast/Advisories for Testing
+
+For tropical cyclone testing, the text advisories from the NHC
+website can be used for forecasts. These files can be found at
+the following location:
+```
+ http://www.nhc.noaa.gov/archive/
+```
+Just click on the year to see all the storms for that year.
+
+Then click on the name of the storm that the ASGS should run.
+The list of all the forecast/advisories that were issued for that storm
+will be shown.
+
+Then click on the first forecast/advisory that should run, and "Save Page
+As..." to save the html (just the html) to a file. This file could be fed
+to the ASGS, but some additional editing should be performed,
+as described below. Repeat this step for all the advisories in the test.
+
+Once all the html files for the forecast/advisories in the test have been
+obtained, a mock RSS feed should be created. Take the text of each
+forecast/advisory from the html files insert it into an `index-at.xml` file. An
+example `index-at.xml` file from advisory 07 of TS Beryl 2012 can be found in the
+`doc` subdirectory of the ASGS installation directory.
+
+For example, to run Ike advisories 42, 44, and 46, the procedure would be as
+follows:
+
+- use a text editor to pluck out the actual text of the
+forecast/advisory from each html file;
+
+- use a text editor to embed that text into a template index-at.xml
+file, being sure to also update the advisory number;
+
+- end up with three files named something like ike.42.index-at.xml,
+ike.44.index-at.xml, ike.46.index-at.xml.
+
+Now, a hindcast file will also be needed to go along with each forecast file.
+In a real storm, the hindcast data end before or just after the start of the
+forecast when each advisory is issued.
+
+So, in the case of Ike, a set of bal092008.dat files is needed that each end
+at the appropriate times for the forecasts. To support ASGS test efforts
+in prior seasons, the author has created a bunch of files like this for various
+storms here:
+```
+ ftp://ftp.unc.edu/pub/ims/rick/ADCIRC/NHC_Advisories/btk/
+```
+Hopefully this archive will be of use to the ASGS Operator community.
+
+So at this point, an inventory of files called (for example)
+`ike.XX.index-at.xml` and `ike_advisory_XX.btk` (one set for each advisory,
+where XX is the advisory number) has been developed.
+
+## Configuring the ASGS for Testing
+
+In normal operation, the ASGS contacts remote web and ftp sites to
+collect the real time data that it requires. During a test, however,
+the Operator will be supplying these files. If the ASGS Operator has
+administrative access to a web server and ftp server, these can be
+set up to mimic the web and ftp sites of the NHC, and the ASGS can
+be configured to go to the mock sites instead of the real ones.
+
+However, it is simpler to reconfigure the ASGS to look to its local
+filesystem for the mock files, thus eliminating the requirement for
+having web and ftp servers handy. A sample set of test configuration
+parameters for external data sources is as follows:
+```
+ STORM=
+ YEAR=
+ TRIGGER=rssembedded
+ RSSSITE=filesystem
+ FTPSITE=filesystem
+ FDIR=/path/to/index-at.xml
+ HDIR=/path/to/bal'STORM'YEAR'.dat
+```
+Using Ike as an example, 'STORM' would be set to 09 and 'YEAR'
+would be set to 2008. Please see the section on External Data Sources
+above for more detail on these parameters.
+
+## Issuing Advisories
+
+Once the mock advisories have been developed and the ASGS has been
+configured, it is up to the Operator to play the role of the NHC
+and "issue" new hindcast/nowcast data and new forecast advisories.
+Step-by-step instructions for doing this are as follows:
+
+- Go to the directory where the mock RSS feed for the
+forecast/advisories are stored.
+
+- Make a symbolic link to the first advisory in the test
+(because the ASGS is hardwired to look for the index-at.xml file), e.g.:
+```
+ ln -s ike.42.index-at.xml index-at.xml
+```
+- Make a symbolic link to the hindcast data that correspond to the first
+advisory in the test (because the ASGS is hardwired to look for a file that is
+formatted as bal 'STORM' 'YEAR' .dat), e.g.:
+```
+ ln -s ike_advisory_42.btk bal092008.dat
+```
+- Start up the ASGS normally. It will grab the NHC data
+from the local filesystem (whichever advisory the symbolic links point
+to).
+
+- To issue a new advisory, manually update the
+symbolic link for the hindcast to the next hindcast file, then manually
+update the symbolic link to the next forecast file. For example:
+```
+ rm bal092008.dat ; ln -s ike_advisory_44.btk bal092008.dat
+ rm index-at.xml ; ln -s ike.44.index-at.xml index-at.xml
+```
+Always update the symbolic link to the hindcast first, because the ASGS will be
+looking for a change in the forecast data to tell it when a new advisory has
+been issued. If the forecast link is updated first, the ASGS will detect it so
+quickly that it will start its new cycle before the hindcast link can be
+updated. This will just cause the ASGS to use the old hindcast/nowcast data.  
+
+A shell script could be written to update these links periodically to issue the
+mock advisories; the process of issuing advisories doesn't have to be manual.
+
 September 13, 2008 - Hurricane Ike makes landfall at Galveston as a large Category 2 hurricane. Its large size contributes to a storm surge that is as high as 20ft (6.1m), which inundates many of the barrier islands off the Texas coast. Many structures on the Bolivar Peninsula are destroyed. Most notably, in Gilchrist all but one house is destroyed by the storm surge. The storm also causes heavy rains where it makes landfall, peaking at 18.9in (480mm). At one point, the storm knocks out power to as many as an estimated 2.6 million people.[ Ike is one of the most destructive hurricanes ever to hit Texas and one of the deadliest, causing $19.3 billion in damages and killing 84 people.
