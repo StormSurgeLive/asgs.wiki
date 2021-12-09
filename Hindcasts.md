@@ -1,5 +1,12 @@
 # Creating Hindcasts
 
+Retrospective analyses (i.e., "hindcasts") of historical tropical cyclone events 
+are an important part of model development as well as risk
+assessment. The ASGS is an ideal system for producing hindcasts because it 
+already contains features for working with tropical cyclone data including
+BEST track files as well as the Forecast/Advisories that are issued by
+the National Hurricane Center. 
+ 
 Creating hindcasts of historical hurricanes with the parametric 
 Generalized Asymmetric Holland Model (GAHM)
 is a three step process:
