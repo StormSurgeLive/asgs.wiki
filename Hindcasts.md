@@ -1,19 +1,18 @@
-# Testing
+# Creating Hindcasts
 
-A system like the ASGS that is designed to run in real time in high profile
-situations should be tested extensively to ensure that all avoidable issues are
-worked out prior to real time deployment. Testing the ASGS is a three step
-process:
+Creating hindcasts of historical hurricanes with the parametric 
+Generalized Asymmetric Holland Model (GAHM)
+is a three step process:
 
-- Creating the mock input data that will be used in the test.
-- Configuring the ASGS properly to run the test.
-- Manipulating the mock input in real time during the test.
+- Select a storm to hindcast and create the associated input data
+- Configure the ASGS properly to run the hindcast
+- Execute the ASGS and possibly manipulate the input data feed to make the hindcast progress
 
 These steps are detailed in the sections below.
 
-## Creating Forecast/Advisories for Testing
+## Selecting the data for Testing
 
-For tropical cyclone testing, the text advisories from the NHC
+For tropical cyclone hindcasting, the text advisories from the NHC
 website can be used for forecasts. These files can be found at
 the following location:
 ```
@@ -28,9 +27,9 @@ will be shown.
 Then click on the first forecast/advisory that should run, and "Save Page
 As..." to save the html (just the html) to a file. This file could be fed
 to the ASGS, but some additional editing should be performed,
-as described below. Repeat this step for all the advisories in the test.
+as described below. Repeat this step for all the advisories in the hindcast.
 
-Once all the html files for the forecast/advisories in the test have been
+Once all the html files for the forecast/advisories in the hindcast have been
 obtained, a mock RSS feed should be created. Take the text of each
 forecast/advisory from the html files insert it into an `index-at.xml` file. An
 example `index-at.xml` file from advisory 07 of TS Beryl 2012 can be found in the
