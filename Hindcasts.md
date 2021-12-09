@@ -19,6 +19,8 @@ These steps are detailed in the sections below.
 
 ## Selecting the data for Testing
 
+[[/images/AL092008_5W_001_0.gif|Ike Advisory 01]]
+
 For tropical cyclone hindcasting, the text advisories from the NHC
 website can be used for forecasts. These files can be found at
 the following location:
@@ -31,6 +33,8 @@ Then click on the name of the storm that the ASGS should run.
 The list of all the forecast/advisories that were issued for that storm
 will be shown.
 
+[[/images/AL092008_5W_036_0.gif|Ike Advisory 36]]
+
 Then click on the first forecast/advisory that should run, and "Save Page
 As..." to save the html (just the html) to a file. This file could be fed
 to the ASGS, but some additional editing should be performed,
@@ -41,6 +45,8 @@ obtained, a mock RSS feed should be created. Take the text of each
 forecast/advisory from the html files insert it into an `index-at.xml` file. An
 example `index-at.xml` file from advisory 07 of TS Beryl 2012 can be found in the
 `doc` subdirectory of the ASGS installation directory.
+
+[[/images/AL092008_5W_036_0.gif|Ike Advisory 53]]
 
 For example, to run Ike advisories 42, 44, and 46, the procedure would be as
 follows:
