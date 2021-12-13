@@ -1,4 +1,5 @@
 # Creating Hindcasts
+Author: Jason Fleming (GitHub ID: jasonfleming)
 
 Retrospective analyses (i.e., "hindcasts") of historical tropical cyclone events 
 are an important part of model development as well as risk
@@ -29,7 +30,12 @@ Ike advisory 01 was issued almost two weeks before landfall when the storm syste
 
 [[/images/AL092008_5W_001_0.gif|Ike Advisory 01]]
 
-I normally set the start date by examining the graphics issued with each forecast/advisory, and take the associated physics into account, along with looking at the location and forward speed of the storm. 
+I normally set the start date by examining the graphics issued with each forecast/advisory, and take the associated physics into account, along with looking at the location and forward speed of the storm. For Ike, I selected the point of emergence of the storm off the coast of 
+Cuba into the Gulf of Mexico in advisory 36 as a reasonable starting point, as shown below. 
+
+[[/images/AL092008_5W_036_0.gif|Ike Advisory 36]]
+
+In order to start the retrospective modelling at this point, we need to take a look at the BEST track file for the storm, and the data that corresponds
 
 For tropical cyclone hindcasting, the text advisories from the NHC
 website can be used for forecasts. These files can be found at
@@ -43,7 +49,6 @@ Then click on the name of the storm that the ASGS should run.
 The list of all the forecast/advisories that were issued for that storm
 will be shown.
 
-[[/images/AL092008_5W_036_0.gif|Ike Advisory 36]]
 
 Then click on the first forecast/advisory that should run, and "Save Page
 As..." to save the html (just the html) to a file. This file could be fed
@@ -57,6 +62,14 @@ example `index-at.xml` file from advisory 07 of TS Beryl 2012 can be found in th
 `doc` subdirectory of the ASGS installation directory.
 
 [[/images/AL092008_5W_036_0.gif|Ike Advisory 53]]
+
+
+mimic the real time Operational environment for the ASGS, by
+providing the data that would normally be available in real time from the National Hurricane Center. This includes a BEST track file
+that ends 3 hours before the target forecast/advisory was issued, as well as the target forecast/advisory (only so that the ASGS does
+not complain about a necessary file being found. 
+
+
 
 For example, to run Ike advisories 42, 44, and 46, the procedure would be as
 follows:
