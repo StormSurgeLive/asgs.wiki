@@ -23,9 +23,13 @@ These steps are detailed in the sections below using Hurricane Ike of 2008 as a 
 
 September 13, 2008 - Hurricane Ike makes landfall at Galveston as a large Category 2 hurricane. Its large size contributes to a storm surge that is as high as 20ft (6.1m), which inundates many of the barrier islands off the Texas coast. Many structures on the Bolivar Peninsula are destroyed. Most notably, in Gilchrist all but one house is destroyed by the storm surge. The storm also causes heavy rains where it makes landfall, peaking at 18.9in (480mm). At one point, the storm knocks out power to as many as an estimated 2.6 million people.[ Ike is one of the most destructive hurricanes ever to hit Texas and one of the deadliest, causing $19.3 billion in damages and killing 84 people.
 
-## Selecting the data for Testing
+## Selecting the Data
+
+Ike advisory 01 was issued almost two weeks before landfall when the storm system was still in the central Atlantic (see below). Since this time period will not be relevant to the retrospective, the Operator will need to make a decision on when the retrospective period should start. This decision will also need to be informed by initialization concerns, including the development of a fully equilibrated wave field, as well as any potential coastal water level set up. 
 
 [[/images/AL092008_5W_001_0.gif|Ike Advisory 01]]
+
+I normally set the start date by examining the graphics issued with each forecast/advisory, and take the associated physics into account, along with looking at the location and forward speed of the storm. 
 
 For tropical cyclone hindcasting, the text advisories from the NHC
 website can be used for forecasts. These files can be found at
