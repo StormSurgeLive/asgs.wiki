@@ -39,7 +39,7 @@ In order to start the retrospective modelling at this point, we need to take a l
 
 The [official archive of BEST track files](https://ftp.nhc.noaa.gov/atcf/archive/) contains links to BEST track files by year. Ike occurred in 2008, in the Atlantic basin (prefix `al`) and was the 9th tropical cyclone of the season, so the file to look for is [bal092008.dat.gz](https://ftp.nhc.noaa.gov/atcf/archive/2008/bal092008.dat.gz).
 
-Inside the file, we find this time on line 100:
+Inside the file, we find this time on line 100 (i.e., the first line below that starts with `AL, 09, 2008091000,`):
 ```
 AL, 09, 2008090918,   , BEST,   0, 227N,  833W,  65,  966, HU,  34, NEQ,  155,  150,  105,  170, 1008,  275,  15,  80,   0,   L,   0,    ,   0,   0,        IKE, D, 12, NEQ, 180, 180,  90, 180
 AL, 09, 2008090918,   , BEST,   0, 227N,  833W,  65,  966, HU,  50, NEQ,  100,   75,   30,   90, 1008,  275,  15,  80,   0,   L,   0,    ,   0,   0,        IKE, D, 12, NEQ, 180, 180,  90, 180
@@ -48,6 +48,11 @@ AL, 09, 2008091000,   , BEST,   0, 231N,  840W,  65,  968, HU,  34, NEQ,  160,  
 AL, 09, 2008091000,   , BEST,   0, 231N,  840W,  65,  968, HU,  50, NEQ,  100,   75,   30,   90, 1006,  200,  15,  80,   0,   L,   0,    ,   0,   0,        IKE, D, 12, NEQ, 180, 210, 150, 240
 AL, 09, 2008091000,   , BEST,   0, 231N,  840W,  65,  968, HU,  64, NEQ,   30,    0,    0,   20, 1006,  200,  15,  80,   0,   L,   0,    ,   0,   0,        IKE, D, 12, NEQ, 180, 210, 150, 240
 AL, 09, 2008091006,   , BEST,   0, 234N,  846W,  70,  964, HU,  34, NEQ,  170,  150,  115,  180, 1006,  200,  15,  85,   0,   L,   0,    ,   0,   0,        IKE, D, 12, NEQ, 180, 210, 150, 240
+```
+Based on the above, and considering that we want our initialization period, a.k.a. "tidal spinup", to last 30 days (`HINDCASTLENGTH=30.0`) and to end at 00Z on 10 September 2008, we see that we should set `COLDSTARTDATE=2008081100` (00Z on 11 August 2008). When in doubt doing date math, you can always used the little `dateCalculator.pl` command line utility:
+```
+asgs (default)> dateCalculator.pl --input-date 20080910000000 --ddays -30.0
+The resulting date is 2008 08 11 00 00 00.
 ```
 
 that ends 3 hours before the target forecast/advisory was issued, as well as the target forecast/advisory (only so that the ASGS does
