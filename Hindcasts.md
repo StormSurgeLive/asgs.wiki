@@ -54,13 +54,21 @@ Qualitatively, our hindcast plan will be to
 want to start including meteorological forcing from Ike
 
 2. set up a BEST track file and forecast/advisory file
-that represents the time that we want the hindcast to end
+that represents the time that we want our hindcast to end
+
+Conceptually, the timeline looks like the following for our Ike hindcast:
 ```
                          HINDCAST                 HINDCAST
-     |----------------------+=========================+
 COLDSTARTDATE             START                      END
+     |--------------------->+========================>|
+                 BEST track                       BEST track
+                  Start                              End
+                   |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
+                                                       |********************|
+                                                  Advisory 53           Advisory 53
+                                                     Start                 End
 ```
-
+Where the `>` indicates that a hotstart file was written.
 
 In order to start the retrospective modelling at advisory 36, we need to take a look at the BEST track file for the storm, and the data that corresponds to the start date we've selected. Forecast/advisory 36 was issued at 11pmEDT on Tuesday 9 September 2008, which corresponds to 03Z on Wednesday 10 September 2008. Therefore, the last available BEST track data at the time that this advisory was issued was at 00Z on 10 September 2008. We now need to find the full BEST track file for this storm and look to this time as our starting point.  
 
