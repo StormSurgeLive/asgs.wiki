@@ -39,7 +39,7 @@ In order to start the retrospective modelling at this point, we need to take a l
 
 The [official archive of BEST track files](https://ftp.nhc.noaa.gov/atcf/archive/) contains links to BEST track files by year. Ike occurred in 2008, in the Atlantic basin (prefix `al`) and was the 9th tropical cyclone of the season, so the file to look for is [bal092008.dat.gz](https://ftp.nhc.noaa.gov/atcf/archive/2008/bal092008.dat.gz).
 
-Inside the file, we find this time on line 100 (i.e., the first line below that starts with `AL, 09, 2008091000,`):
+Inside the file, we find this time on line 100 (i.e., the first line below that starts with `AL, 09, 2008091000,...`):
 ```
 AL, 09, 2008090918,   , BEST,   0, 227N,  833W,  65,  966, HU,  34, NEQ,  155,  150,  105,  170, 1008,  275,  15,  80,   0,   L,   0,    ,   0,   0,        IKE, D, 12, NEQ, 180, 180,  90, 180
 AL, 09, 2008090918,   , BEST,   0, 227N,  833W,  65,  966, HU,  50, NEQ,  100,   75,   30,   90, 1008,  275,  15,  80,   0,   L,   0,    ,   0,   0,        IKE, D, 12, NEQ, 180, 180,  90, 180
@@ -54,12 +54,11 @@ Based on the above, and considering that we want our initialization period, a.k.
 asgs (default)> dateCalculator.pl --input-date 20080910000000 --ddays -30.0
 The resulting date is 2008 08 11 00 00 00.
 ```
+Now that we have the BEST track file, we will also need file to represent Ike advisory 36. This file must
+exist and be valid to prevent parse errors from the ASGS, but the actual contents will not be used, since
+it represents a forecast and we are not planning to run a forecast. 
 
-that ends 3 hours before the target forecast/advisory was issued, as well as the target forecast/advisory (only so that the ASGS does
-not complain about a necessary file being found. 
-
-
-For tropical cyclone hindcasting, the text advisories from the NHC
+The text advisories from the NHC
 website can be used for forecasts. These files can be found at
 the following location:
 ```
