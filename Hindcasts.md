@@ -58,15 +58,17 @@ that represents the time that we want our hindcast to end
 
 Conceptually, the timeline looks like the following for our Ike hindcast:
 ```
-                         HINDCAST                 HINDCAST
-COLDSTARTDATE             START                      END
-     |--------------------->+========================>|
                  BEST track                       BEST track
                   Start                              End
                    |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
                                                        |********************|
                                                   Advisory 53           Advisory 53
                                                      Start                 End
+
+                         HINDCAST                 HINDCAST
+COLDSTARTDATE             START                      END
+     |--------------------->+========================>|
+
 ```
 Where the `>` indicates that a hotstart file was written.
 
@@ -99,7 +101,7 @@ The resulting date is 2008 08 11 00 00 00.
 The first line in the BEST track file, indicating the time the system spent as an
 "INVEST" is as follows:
 ```
-AL, 09, 2008090112,   , BEST,   0, 173N,  384W,  35, 1005, TS,  34, NEQ,  120,   75,    0,   60, 1011,  250,  90,  40,   0,   L,   0,    ,   0,   0,       NINE, D, 
+AL, 09, 2008090106,   , BEST,   0, 172N,  370W,  30, 1006, TD,   0,    ,    0,    0,    0,    0, 1011,  250,  90,   0,   0,   L,   0,    ,   0,   0,     INVEST, D, 
 ```
 The last line in the Ike BEST track file is as follows:
 ```
@@ -113,10 +115,6 @@ it represents a forecast and we are not planning to run a forecast.
 
 We can now update our conceptual timeline for the retrospective model runs with actual dates and times.
 ```
-                         HINDCAST                 HINDCAST
-COLDSTARTDATE             START                      END
- 2008081100            2008091000                2008091512
-     |--------------------->+========================>|
                BEST track                       BEST track
                  Start                              End
               2008090112                         2008091512
@@ -124,6 +122,12 @@ COLDSTARTDATE             START                      END
                                                        |********************|
                                                   Advisory 53           Advisory 53
                                                      Start                 End
+
+                         HINDCAST                 HINDCAST
+COLDSTARTDATE             START                      END
+ 2008081100            2008091000                2008091512
+     |--------------------->+========================>|
+
 ```
 
 
