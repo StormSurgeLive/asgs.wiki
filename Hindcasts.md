@@ -71,7 +71,8 @@ Conceptually, the timeline looks like the following for our Ike hindcast:
 COLDSTARTDATE            HINDCAST                 HINDCAST
                            START                     END
 ```
-Where the `v` indicates that a hotstart file was written, and the `^` indicating that a hotstart file was read. 
+Where the `--v` indicates that a hotstart file was written at the end of a run, 
+and the `^--` indicates that a hotstart file was read at the start of a run. 
 
 In order to accomplish this, we will configure ASGS to start on the `COLDSTARTDATE`; it will perform a tides-only
 run for a number of days equal to `HINDCASTLENGTH` and then start looking for a forecast/advisory. We
