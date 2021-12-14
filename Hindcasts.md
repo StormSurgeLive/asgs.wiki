@@ -61,16 +61,18 @@ Conceptually, the timeline looks like the following for our Ike hindcast:
           BEST track                             BEST track
             START                                    END
               |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
+                                  Advisory 36         |
                             |**********************|  |
-                          START    Advisory 36    END |
+                          START                   END |      Advisory 53
                             |                         | |********************|
-                            |                         | START  Advisory 53  END
+                            |                         | START               END
                             |                         |
-     |--------------------->+========================>|
+     |---------------------v|^=======================v|                         
+                           
 COLDSTARTDATE            HINDCAST                 HINDCAST
                            START                     END
 ```
-Where the `>` indicates that a hotstart file was written.
+Where the `v` indicates that a hotstart file was written, and the `^` indicating that a hotstart file was read. 
 
 In order to accomplish this, we will configure ASGS to start on the `COLDSTARTDATE`; it will perform a tides-only
 run for a number of days equal to `HINDCASTLENGTH` and then start looking for a forecast/advisory. We
