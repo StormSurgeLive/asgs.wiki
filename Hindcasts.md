@@ -18,7 +18,7 @@ is a three step process:
 
 These steps are detailed in the sections below using Hurricane Ike of 2008 as a case study.
 
-## Hurricane Ike
+## Hurricane Ike Background
 
 [[/images/Ike_2008_track.png|Hurricane Ike Track]]
 
@@ -26,7 +26,7 @@ September 13, 2008 - Hurricane Ike makes landfall at Galveston as a large Catego
 
 ## Selecting the Data
 
-Ike advisory 01 was issued almost two weeks before landfall when the storm system was still in the central Atlantic (see below). Since this time period will not be relevant to the retrospective, the Operator will need to make a decision on when the retrospective period should start. This decision will also need to be informed by initialization concerns, including the development of a fully equilibrated wave field, as well as any potential coastal water level set up. 
+Ike advisory 01 was issued almost two weeks before landfall when the storm system was still in the central Atlantic (see below). Since this time period will not be relevant to the target area (the Texas Gulf coast), the Operator will need to make a decision on when the retrospective period should start. This decision will also need to be informed by initialization concerns, including the development of a fully developed wave field, as well as any potential coastal water level set up. 
 
 [[/images/AL092008_5W_001_0.gif|Ike Advisory 01]]
 
@@ -35,7 +35,13 @@ Cuba into the Gulf of Mexico in advisory 36 as a reasonable starting point, as s
 
 [[/images/AL092008_5W_036_0.gif|Ike Advisory 36]]
 
-In order to start the retrospective modelling at this point, we need to take a look at the BEST track file for the storm, and the data that corresponds
+In order to start the retrospective modelling at this point, we need to take a look at the BEST track file for the storm, and the data that corresponds to the start date we've selected. Forecast/advisory 36 was issued at 11pmEDT on Tuesday 9 September 2008, which corresponds to 03Z on Wednesday 10 September 2008. Therefore, the last available BEST track data at the time that this advisory was issued was at 00Z on 10 September 2008. We now need to find the full BEST track file for this storm and look to this time as our starting point.  
+
+The [official archive of BEST track files](https://ftp.nhc.noaa.gov/atcf/archive/) contains links to BEST track files by year. Ike occurred in 2008, in the Atlantic basin (prefix `al`) and was the 9th tropical cyclone of the season, so the file to look for is [bal092008.dat.gz](https://ftp.nhc.noaa.gov/atcf/archive/2008/bal092008.dat.gz).
+
+that ends 3 hours before the target forecast/advisory was issued, as well as the target forecast/advisory (only so that the ASGS does
+not complain about a necessary file being found. 
+
 
 For tropical cyclone hindcasting, the text advisories from the NHC
 website can be used for forecasts. These files can be found at
@@ -65,10 +71,7 @@ example `index-at.xml` file from advisory 07 of TS Beryl 2012 can be found in th
 
 
 mimic the real time Operational environment for the ASGS, by
-providing the data that would normally be available in real time from the National Hurricane Center. This includes a BEST track file
-that ends 3 hours before the target forecast/advisory was issued, as well as the target forecast/advisory (only so that the ASGS does
-not complain about a necessary file being found. 
-
+providing the data that would normally be available in real time from the National Hurricane Center. 
 
 
 For example, to run Ike advisories 42, 44, and 46, the procedure would be as
