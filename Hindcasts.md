@@ -58,17 +58,17 @@ that represents the time that we want our hindcast to end
 
 Conceptually, the timeline looks like the following for our Ike hindcast:
 ```
-                 BEST track                       BEST track
-                  Start                              End
-                   |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
-                                                       |********************|
-                                                  Advisory 53           Advisory 53
-                                                     Start                 End
-
-                         HINDCAST                 HINDCAST
-COLDSTARTDATE             START                      END
+          BEST track                             BEST track
+            START                                    END
+              |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
+                            |**********************|  |
+                          START    Advisory 36    END |
+                            |                         | |********************|
+                            |                         | START  Advisory 53  END
+                            |                         |
      |--------------------->+========================>|
-
+COLDSTARTDATE            HINDCAST                 HINDCAST
+                           START                     END
 ```
 Where the `>` indicates that a hotstart file was written.
 
