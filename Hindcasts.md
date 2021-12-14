@@ -1,4 +1,5 @@
 # Creating Hindcasts
+
 Author: Jason Fleming (GitHub ID: jasonfleming)
 
 Retrospective analyses (i.e., "hindcasts") of historical tropical cyclone events 
@@ -24,7 +25,7 @@ These steps are detailed in the sections below using Hurricane Ike of 2008 as a 
 
 September 13, 2008 - Hurricane Ike makes landfall at Galveston as a large Category 2 hurricane. Its large size contributes to a storm surge that is as high as 20ft (6.1m), which inundates many of the barrier islands off the Texas coast. Many structures on the Bolivar Peninsula are destroyed. Most notably, in Gilchrist all but one house is destroyed by the storm surge. The storm also causes heavy rains where it makes landfall, peaking at 18.9in (480mm). At one point, the storm knocks out power to as many as an estimated 2.6 million people.[ Ike is one of the most destructive hurricanes ever to hit Texas and one of the deadliest, causing $19.3 billion in damages and killing 84 people.
 
-## Selecting the Data
+## Quantified Storm History
 
 Ike advisory 01 was issued almost two weeks before landfall when the storm system was still in the central Atlantic (see below). Since this time period will not be relevant to the target area (the Texas Gulf coast), the Operator will need to make a decision on when the retrospective period should start. This decision will also need to be informed by initialization concerns, including the development of a fully developed wave field, as well as any potential coastal water level set up. 
 
@@ -35,7 +36,33 @@ Cuba into the Gulf of Mexico in advisory 36 as a reasonable starting point, as s
 
 [[/images/AL092008_5W_036_0.gif|Ike Advisory 36]]
 
-In order to start the retrospective modelling at this point, we need to take a look at the BEST track file for the storm, and the data that corresponds to the start date we've selected. Forecast/advisory 36 was issued at 11pmEDT on Tuesday 9 September 2008, which corresponds to 03Z on Wednesday 10 September 2008. Therefore, the last available BEST track data at the time that this advisory was issued was at 00Z on 10 September 2008. We now need to find the full BEST track file for this storm and look to this time as our starting point.  
+Choosing the end time of the retrospective period should take several factors into 
+account, including the "drain down" time period after the storm has passed, as well
+as the total length of the retrospective. Some storm events don't have much drain down 
+time in the BEST track (i.e., the storm dissipates shortly after landfall) and some have
+so much that it would make the hindcast too long to be practical. Looking at Ike
+in particular, the final advisory was issued at 4amCDT on Sunday 14 September 2008, which gives 
+us about one day of drain down time and a total hindcast length of 5 days (see below). 
+
+[[/images/AL092008_5W_053_0.gif|Ike Advisory 53]]
+
+## Hindcast Plan
+
+Qualitatively, our hindcast plan will be to 
+
+1. run a tides-only initialization to the point that we 
+want to start including meteorological forcing from Ike
+
+2. set up a BEST track file and forecast/advisory file
+that represents the time that we want the hindcast to end
+```
+                         HINDCAST                 HINDCAST
+     |----------------------+=========================+
+COLDSTARTDATE             START                      END
+```
+
+
+In order to start the retrospective modelling at advisory 36, we need to take a look at the BEST track file for the storm, and the data that corresponds to the start date we've selected. Forecast/advisory 36 was issued at 11pmEDT on Tuesday 9 September 2008, which corresponds to 03Z on Wednesday 10 September 2008. Therefore, the last available BEST track data at the time that this advisory was issued was at 00Z on 10 September 2008. We now need to find the full BEST track file for this storm and look to this time as our starting point.  
 
 The [official archive of BEST track files](https://ftp.nhc.noaa.gov/atcf/archive/) contains links to BEST track files by year. Ike occurred in 2008, in the Atlantic basin (prefix `al`) and was the 9th tropical cyclone of the season, so the file to look for is [bal092008.dat.gz](https://ftp.nhc.noaa.gov/atcf/archive/2008/bal092008.dat.gz).
 
@@ -58,7 +85,7 @@ Now that we have the BEST track file, we will also need file to represent Ike ad
 exist and be valid to prevent parse errors from the ASGS, but the actual contents will not be used, since
 it represents a forecast and we are not planning to run a forecast. 
 
-The text advisories from the NHC
+The text advisories from the NHC archive 
 website can be used for forecasts. These files can be found at
 the following location:
 ```
