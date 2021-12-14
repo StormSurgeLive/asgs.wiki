@@ -70,7 +70,14 @@ COLDSTARTDATE             START                      END
 ```
 Where the `>` indicates that a hotstart file was written.
 
-In order to start the retrospective modelling at advisory 36, we need to take a look at the BEST track file for the storm, and the data that corresponds to the start date we've selected. Forecast/advisory 36 was issued at 11pmEDT on Tuesday 9 September 2008, which corresponds to 03Z on Wednesday 10 September 2008. Therefore, the last available BEST track data at the time that this advisory was issued was at 00Z on 10 September 2008. We now need to find the full BEST track file for this storm and look to this time as our starting point.  
+In order to accomplish this, we will configure ASGS to start on the `COLDSTARTDATE`; it will perform a tides-only
+run for a number of days equal to `HINDCASTLENGTH` and then start looking for a forecast/advisory. We
+will feed it Ike advisory 53 and the full BEST track file. It will see that it needs to perform a catch-up 
+nowcast from the end of the tidal initialization until the start time for advisory 53. We will also set `SCENARIOPACKAGESIZE=0` so that it does not actually try to run a forecast. 
+
+## Hindcast Implementation
+
+In order to start the retrospective modelling at a time corresponding to advisory 36, we need to take a look at the BEST track file for the storm, and the data that corresponds to the start date we've selected. Forecast/advisory 36 was issued at 11pmEDT on Tuesday 9 September 2008, which corresponds to 03Z on Wednesday 10 September 2008. Therefore, the last available BEST track data at the time that this advisory was issued was at 00Z on 10 September 2008. We now need to find the full BEST track file for this storm and look to this time as our starting point.  
 
 The [official archive of BEST track files](https://ftp.nhc.noaa.gov/atcf/archive/) contains links to BEST track files by year. Ike occurred in 2008, in the Atlantic basin (prefix `al`) and was the 9th tropical cyclone of the season, so the file to look for is [bal092008.dat.gz](https://ftp.nhc.noaa.gov/atcf/archive/2008/bal092008.dat.gz).
 
@@ -89,9 +96,36 @@ Based on the above, and considering that we want our initialization period, a.k.
 asgs (default)> dateCalculator.pl --input-date 20080910000000 --ddays -30.0
 The resulting date is 2008 08 11 00 00 00.
 ```
-Now that we have the BEST track file, we will also need file to represent Ike advisory 36. This file must
+The first line in the BEST track file, indicating the time the system spent as an
+"INVEST" is as follows:
+```
+AL, 09, 2008090112,   , BEST,   0, 173N,  384W,  35, 1005, TS,  34, NEQ,  120,   75,    0,   60, 1011,  250,  90,  40,   0,   L,   0,    ,   0,   0,       NINE, D, 
+```
+The last line in the Ike BEST track file is as follows:
+```
+AL, 09, 2008091512,   , BEST,   0, 472N,  711W,  35,  986, EX,  34, NEQ,    0,  180,  150,    0, 
+```
+So the data we can use with the GAHM model ends at 12Z September 15 2008. 
+
+Now that we have the BEST track file, we will also need file to represent Ike advisory 53. This file must
 exist and be valid to prevent parse errors from the ASGS, but the actual contents will not be used, since
 it represents a forecast and we are not planning to run a forecast. 
+
+We can now update our conceptual timeline for the retrospective model runs with actual dates and times.
+```
+                         HINDCAST                 HINDCAST
+COLDSTARTDATE             START                      END
+ 2008081100            2008091000                2008091512
+     |--------------------->+========================>|
+               BEST track                       BEST track
+                 Start                              End
+              2008090112                         2008091512
+                   |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
+                                                       |********************|
+                                                  Advisory 53           Advisory 53
+                                                     Start                 End
+```
+
 
 The text advisories from the NHC archive 
 website can be used for forecasts. These files can be found at
