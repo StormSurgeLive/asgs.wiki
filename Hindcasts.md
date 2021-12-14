@@ -63,16 +63,16 @@ Conceptually, the timeline looks like the following for our Ike hindcast:
               |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
                                   Advisory 36         |
                             |**********************|  |
-                          START                   END |      Advisory 53
-                            |                         | |********************|
-                            |                         | START               END
+                          START                   END |    Advisory 53
+                            |                        |********************|
+                            |                      START                  END
                             |                         |
      |---------------------v|^=======================v|                                                   
 COLDSTARTDATE            HINDCAST                 HINDCAST
                            START                     END
 ```
-Where the `--v` indicates that a hotstart file was written at the end of a run, 
-and the `^--` indicates that a hotstart file was read at the start of a run. 
+Where the `--v` indicates that a hotstart file was written at the end of a model run, 
+and the `^==` indicates that a hotstart file was read at the start of a model run. 
 
 In order to accomplish this, we will configure ASGS to start on the `COLDSTARTDATE`; it will perform a tides-only
 run for a number of days equal to `HINDCASTLENGTH` and then start looking for a forecast/advisory. We
@@ -136,23 +136,8 @@ COLDSTARTDATE            HINDCAST                 HINDCAST
                            START                     END
 ```
 
-The text advisories from the NHC archive 
-website can be used for forecasts. These files can be found at
-the following location:
-```
- http://www.nhc.noaa.gov/archive/
-```
-Just click on the year to see all the storms for that year.
-
-Then click on the name of the storm that the ASGS should run.
-The list of all the forecast/advisories that were issued for that storm
-will be shown.
-
-
-Then click on the first forecast/advisory that should run, and "Save Page
-As..." to save the html (just the html) to a file. This file could be fed
-to the ASGS, but some additional editing should be performed,
-as described below. Repeat this step for all the advisories in the hindcast.
+The text advisories from the National Hurricane Center [forecast advisory archive](http://www.nhc.noaa.gov/archive/).
+Just click on the year to see all the storms for that year. 
 
 Once all the html files for the forecast/advisories in the hindcast have been
 obtained, a mock RSS feed should be created. Take the text of each
