@@ -67,8 +67,7 @@ Conceptually, the timeline looks like the following for our Ike hindcast:
                             |                         | |********************|
                             |                         | START               END
                             |                         |
-     |---------------------v|^=======================v|                         
-                           
+     |---------------------v|^=======================v|                                                   
 COLDSTARTDATE            HINDCAST                 HINDCAST
                            START                     END
 ```
@@ -117,21 +116,24 @@ it represents a forecast and we are not planning to run a forecast.
 
 We can now update our conceptual timeline for the retrospective model runs with actual dates and times.
 ```
-               BEST track                       BEST track
-                 Start                              End
-              2008090112                         2008091512
-                   |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
-                                                       |********************|
-                                                  Advisory 53           Advisory 53
-                                                     Start                 End
-
-                         HINDCAST                 HINDCAST
-COLDSTARTDATE             START                      END
+          BEST track                             BEST track
+            START                                    END
+          2008090112                             2008091512
+              |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
+                                  Advisory 36         |
+                            |**********************|  |
+                          START                   END |
+                        2008091000             2008091500
+                            |                         |   Advisory 53
+                            |                        |********************|
+                            |                      START                 END
+                            |                   2008091509            2008091512
+                            |                         |
+     |---------------------v|^=======================v|                                                   
  2008081100            2008091000                2008091512
-     |--------------------->+========================>|
-
+COLDSTARTDATE            HINDCAST                 HINDCAST
+                           START                     END
 ```
-
 
 The text advisories from the NHC archive 
 website can be used for forecasts. These files can be found at
