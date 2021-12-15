@@ -77,7 +77,7 @@ and the `^==` indicates that a hotstart file was read at the start of a model ru
 In order to accomplish this, we will configure ASGS to start on the `COLDSTARTDATE`; it will perform a tides-only
 run for a number of days equal to `HINDCASTLENGTH` and then start looking for a forecast/advisory. We
 will feed it Ike advisory 53 and the full BEST track file. It will see that it needs to perform a catch-up 
-nowcast from the end of the tidal initialization until the start time for advisory 53. We will also set `SCENARIOPACKAGESIZE=0` so that it does not actually try to run a forecast. 
+nowcast from the end of the tidal initialization until the start time for advisory 53. We will also set `SCENARIOPACKAGESIZE=0` so that it does not actually try to run a forecast for advisory 53.
 
 ## Hindcast Implementation
 
@@ -113,7 +113,7 @@ So the data we can use with the GAHM model ends at 12Z September 15 2008.
 
 Now that we have the BEST track file, we will also need file to represent Ike advisory 53. This file must
 exist and be valid to prevent parse errors from the ASGS, but the actual contents will not be used, since
-it represents a forecast and we are not planning to run a forecast. 
+it represents a forecast and we are not planning to run a forecast for advisory 53.
 
 We can now update our conceptual timeline for the retrospective model runs with actual dates and times.
 ```
@@ -137,16 +137,17 @@ COLDSTARTDATE            HINDCAST                 HINDCAST
 ```
 
 The text advisories from the National Hurricane Center [forecast advisory archive](http://www.nhc.noaa.gov/archive/).
-Just click on the year to see all the storms for that year. 
+Just click on the year to see all the storms for that year. In real time, these
+advisories are posted to the NHC's RSS feed embedded in XML files. The XML files for many
+historical storms and advisories are already available in the StormSurgeLive [storm archive repository](https://github.com/StormSurgeLive/storm-archive).
 
-Once all the html files for the forecast/advisories in the hindcast have been
-obtained, a mock RSS feed should be created. Take the text of each
-forecast/advisory from the html files insert it into an `index-at.xml` file. An
-example `index-at.xml` file from advisory 07 of TS Beryl 2012 can be found in the
-`doc` subdirectory of the ASGS installation directory.
+The HTML files for the forecast/advisories from target storm can be used 
+to create a mock RSS feed that mimics those issued via RSS by the NHC during the live event in
+a file callsed `index-at.xml` (`-at` means Atlantic basin). An
+example `index-at.xml` file from [advisory 52](https://github.com/StormSurgeLive/storm-archive/blob/master/ike/52.092008.index-at.xml) of Ike can be found in the
+storm archive repository. 
 
-[[/images/AL092008_5W_036_0.gif|Ike Advisory 53]]
-
+[[/images/AL092008_5W_053_0.gif|Ike Advisory 53]]
 
 mimic the real time Operational environment for the ASGS, by
 providing the data that would normally be available in real time from the National Hurricane Center. 
