@@ -185,61 +185,32 @@ storm archive repository.
 mimic the real time Operational environment for the ASGS, by
 providing the data that would normally be available in real time from the National Hurricane Center. 
 
-
-For example, to run Ike advisories 42, 44, and 46, the procedure would be as
-follows:
-
-- use a text editor to pluck out the actual text of the
-forecast/advisory from each html file;
-
-- use a text editor to embed that text into a template index-at.xml
-file, being sure to also update the advisory number;
-
-- end up with three files named something like ike.42.index-at.xml,
-ike.44.index-at.xml, ike.46.index-at.xml.
-
-Now, a hindcast file will also be needed to go along with each forecast file.
-In a real storm, the hindcast data end before or just after the start of the
-forecast when each advisory is issued.
-
-So, in the case of Ike, a set of bal092008.dat files is needed that each end
-at the appropriate times for the forecasts. To support ASGS test efforts
-in prior seasons, the author has created a bunch of files like this for various
-storms here:
-```
-https://github.com/StormSurgeLive/storm-archive
-```
-Hopefully this archive will be of use to the ASGS Operator community.
-
-So at this point, an inventory of files called (for example)
-`ike.XX.index-at.xml` and `ike_advisory_XX.btk` (one set for each advisory,
-where XX is the advisory number) has been developed.
-
-## Configuring the ASGS for Testing
+## Configuring the ASGS to run a Hindcast
 
 In normal operation, the ASGS contacts remote web and ftp sites to
-collect the real time data that it requires. During a test, however,
+collect the real time data that it requires. During a retrospective analysis, however,
 the Operator will be supplying these files. If the ASGS Operator has
 administrative access to a web server and ftp server, these can be
 set up to mimic the web and ftp sites of the NHC, and the ASGS can
 be configured to go to the mock sites instead of the real ones.
 
 However, it is simpler to reconfigure the ASGS to look to its local
-filesystem for the mock files, thus eliminating the requirement for
+filesystem for the mock RSS and BEST track files, thus eliminating the requirement for
 having web and ftp servers handy. A sample set of test configuration
-parameters for external data sources is as follows:
+parameters for external data sources is as follows (using Ike as an example):
 ```
- STORM=
- YEAR=
- TRIGGER=rssembedded
- RSSSITE=filesystem
- FTPSITE=filesystem
- FDIR=/path/to/index-at.xml
- HDIR=/path/to/bal'STORM'YEAR'.dat
+GRIDNAME=TX2008
+source $SCRIPTDIR/config/mesh_defaults.sh
+STORM=09              # storm number, e.g. 05=ernesto in 2006
+YEAR=2008             # year of the storm
+TRIGGER=rssembedded
+RSSSITE=filesystem
+FTPSITE=$RSSSITE
+FDIR=$WORKDIR/storm-archive/ike
+HDIR=$FDIR
+PSEUDOSTORM=yes
 ```
-Using Ike as an example, 'STORM' would be set to 09 and 'YEAR'
-would be set to 2008. Please see the section on External Data Sources
-above for more detail on these parameters.
+where the `FDIR` parameter points to the location where the `storm-archive` repository has been cloned to the local filesystem.
 
 ## Issuing Advisories
 
@@ -248,37 +219,19 @@ configured, it is up to the Operator to play the role of the NHC
 and "issue" new hindcast/nowcast data and new forecast advisories.
 Step-by-step instructions for doing this are as follows:
 
-- Go to the directory where the mock RSS feed for the
-forecast/advisories are stored.
+- Go to the directory where the mock RSS feed for the forecast/advisories are stored.
 
-- Make a symbolic link to the first advisory in the test
-(because the ASGS is hardwired to look for the index-at.xml file), e.g.:
-```
- ln -s ike.42.index-at.xml index-at.xml
-```
-- Make a symbolic link to the hindcast data that correspond to the first
-advisory in the test (because the ASGS is hardwired to look for a file that is
-formatted as bal 'STORM' 'YEAR' .dat), e.g.:
-```
- ln -s ike_advisory_42.btk bal092008.dat
-```
-- Start up the ASGS normally. It will grab the NHC data
-from the local filesystem (whichever advisory the symbolic links point
-to).
+- Make a symbolic link to the first advisory in the test (because the ASGS is hardwired to look for the `index-at.xml` file), e.g.:
 
-- To issue a new advisory, manually update the
-symbolic link for the hindcast to the next hindcast file, then manually
-update the symbolic link to the next forecast file. For example:
+- Make a symbolic link to the BEST track file that contains all the data in the hindcast (in this
+case we will use the final BEST track file rather than the one that was current at the time
+that the last advisory was issued because the last entries to the BEST track file were later 
+than the final advisory). The ASGS is hardwired to look for a BEST track file that is
+named `bal<STORM><YEAR>.dat`)
 ```
- rm bal092008.dat ; ln -s ike_advisory_44.btk bal092008.dat
- rm index-at.xml ; ln -s ike.44.index-at.xml index-at.xml
+asgs (TX2008-al092008-jgf-hindcast)> cd $WORK/storm-archive/ike
+asgs (TX2008-al092008-jgf-hindcast)> ln -s 00.bal092008.dat bal092008.dat
+asgs (TX2008-al092008-jgf-hindcast)> ln -s 53.092008.index-at.xml index-at.xml
 ```
-Always update the symbolic link to the hindcast first, because the ASGS will be
-looking for a change in the forecast data to tell it when a new advisory has
-been issued. If the forecast link is updated first, the ASGS will detect it so
-quickly that it will start its new cycle before the hindcast link can be
-updated. This will just cause the ASGS to use the old hindcast/nowcast data.  
 
-A shell script could be written to update these links periodically to issue the
-mock advisories; the process of issuing advisories doesn't have to be manual.
 
