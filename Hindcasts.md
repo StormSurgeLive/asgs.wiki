@@ -25,7 +25,7 @@ These steps are detailed in the sections below using Hurricane Ike of 2008 as a 
 
 September 13, 2008 - Hurricane Ike makes landfall at Galveston as a large Category 2 hurricane. Its large size contributes to a storm surge that is as high as 20ft (6.1m), which inundates many of the barrier islands off the Texas coast. Many structures on the Bolivar Peninsula are destroyed. Most notably, in Gilchrist all but one house is destroyed by the storm surge. The storm also causes heavy rains where it makes landfall, peaking at 18.9in (480mm). At one point, the storm knocks out power to as many as an estimated 2.6 million people.[ Ike is one of the most destructive hurricanes ever to hit Texas and one of the deadliest, causing $19.3 billion in damages and killing 84 people.
 
-## Quantified Storm History
+## Storm History in Terms of Advisory Numbers
 
 Ike advisory 01 was issued almost two weeks before landfall when the storm system was still in the central Atlantic (see below). Since this time period will not be relevant to the target area (the Texas Gulf coast), the Operator will need to make a decision on when the retrospective period should start. This decision will also need to be informed by initialization concerns, including the development of a fully developed wave field, as well as any potential coastal water level set up. 
 
@@ -113,12 +113,14 @@ So the data we can use with the GAHM model ends at 12Z September 15 2008.
 
 Now that we have the BEST track file, we will also need file to represent Ike advisory 53. This file must
 exist and be valid to prevent parse errors from the ASGS, but the actual contents will not be used, since
-it represents a forecast and we are not planning to run a forecast for advisory 53.
+it represents a forecast and we are not planning to run a forecast for advisory 53. _This is an arbitrary
+limitation in the ASGS that I think we need to relax in the future, but for now it gives us an 
+excuse to illustrate how mock RSS entries are created for forecast/advisories_.
 
 ### Constructing a Mock RSS Entry
 
 When looking at Ike advisory 53, I noticed that the mock RSS entry for this final advisory was 
-not present in the storm-archive repository. I cloned the repository, changed to the `ike` subdirectory,
+not present in the [storm-archive](https://github.com/StormSurgeLive/storm-archive) repository. I cloned the repository, changed to the `ike` subdirectory,
 and entered the following commands (in ASGS Shell, which populates the `SCRIPTDIR` environmental variables and 
 provides the Perl environment, among other things):
 ```
@@ -133,7 +135,7 @@ asgs (default)> perl $SCRIPTDIR/input/sample_advisories/advisory_xml_filler.pl -
 [2021-Dec-15-T11:37:28] INFO: advisory_xml_filler.pl: Issued at: 0900 UTC SUN SEP 14 2008
 ``` 
 After completing this procedure, I committed the [mock RSS entry](https://github.com/StormSurgeLive/storm-archive/blob/master/ike/53.092008.index-at.xml) and [associated BEST track file](https://github.com/StormSurgeLive/storm-archive/blob/master/ike/53.bal092008.dat) for
-advisory 53 back to the storm-archive repository. 
+advisory 53 back to the [storm-archive](https://github.com/StormSurgeLive/storm-archive) repository. 
 
 ### Quantified Retrospective Timeline
 
@@ -142,9 +144,10 @@ was that the final update to the BEST track file was actually after the final fo
 was issued. The ASGS normally uses BEST track (or any retrospective and/or concurrent data) 
 greedily, that is, if the the BEST track and forecast/advisory time periods overlap, it uses
 the BEST track data for the overlapping time period, since that is considered definitive 
-rather than speculative. 
+rather than speculative. We will see what effect this overlapping has on the way the 
+ASGS finishes the hindcast. 
 
-We can now update our conceptual timeline for the retrospective model runs with actual dates and times.
+We can now update our conceptual timeline for the retrospective model run with actual dates and times.
 ```
           BEST track                             BEST track
             START                                    END
@@ -159,6 +162,7 @@ We can now update our conceptual timeline for the retrospective model runs with 
                             |                      START                 END
                             |                   2008091509            2008091512
                             |                         |
+
      |---------------------v|^=======================v|                                                   
  2008081100            2008091000                2008091512
 COLDSTARTDATE            HINDCAST                 HINDCAST
