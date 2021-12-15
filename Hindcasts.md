@@ -119,6 +119,18 @@ excuse to illustrate how mock RSS entries are created for forecast/advisories_.
 
 ### Constructing a Mock RSS Entry
 
+The text advisories from the National Hurricane Center [forecast advisory archive](http://www.nhc.noaa.gov/archive/).
+Just click on the year to see all the storms for that year. In real time, these
+advisories are posted to the NHC's RSS feed embedded in XML files. The XML files for many
+historical storms and advisories are already available in the StormSurgeLive [storm archive repository](https://github.com/StormSurgeLive/storm-archive).
+
+The HTML files for the forecast/advisories from target storm can be used 
+to create a mock RSS feed that mimics those issued via RSS by the NHC during the live event in
+a file callsed `index-at.xml` (`-at` means Atlantic basin). An
+example `index-at.xml` file from [advisory 52](https://github.com/StormSurgeLive/storm-archive/blob/master/ike/52.092008.index-at.xml) of Ike can be found in the
+storm archive repository. 
+
+
 When looking at Ike advisory 53, I noticed that the mock RSS entry for this final advisory was 
 not present in the [storm-archive](https://github.com/StormSurgeLive/storm-archive) repository. I cloned the repository, changed to the `ike` subdirectory,
 and entered the following commands (in ASGS Shell, which populates the `SCRIPTDIR` environmental variables and 
@@ -169,18 +181,6 @@ COLDSTARTDATE            HINDCAST                 HINDCAST
                            START                     END
 ```
 
-The text advisories from the National Hurricane Center [forecast advisory archive](http://www.nhc.noaa.gov/archive/).
-Just click on the year to see all the storms for that year. In real time, these
-advisories are posted to the NHC's RSS feed embedded in XML files. The XML files for many
-historical storms and advisories are already available in the StormSurgeLive [storm archive repository](https://github.com/StormSurgeLive/storm-archive).
-
-The HTML files for the forecast/advisories from target storm can be used 
-to create a mock RSS feed that mimics those issued via RSS by the NHC during the live event in
-a file callsed `index-at.xml` (`-at` means Atlantic basin). An
-example `index-at.xml` file from [advisory 52](https://github.com/StormSurgeLive/storm-archive/blob/master/ike/52.092008.index-at.xml) of Ike can be found in the
-storm archive repository. 
-
-[[/images/AL092008_5W_053_0.gif|Ike Advisory 53]]
 
 mimic the real time Operational environment for the ASGS, by
 providing the data that would normally be available in real time from the National Hurricane Center. 
