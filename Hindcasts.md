@@ -181,10 +181,6 @@ COLDSTARTDATE            HINDCAST                 HINDCAST
                            START                     END
 ```
 
-
-mimic the real time Operational environment for the ASGS, by
-providing the data that would normally be available in real time from the National Hurricane Center. 
-
 ## Configuring the ASGS to run a Hindcast
 
 In normal operation, the ASGS contacts remote web and ftp sites to
@@ -206,9 +202,11 @@ YEAR=2008             # year of the storm
 TRIGGER=rssembedded
 RSSSITE=filesystem
 FTPSITE=$RSSSITE
-FDIR=$WORKDIR/storm-archive/ike
+FDIR=$WORK/storm-archive/ike
 HDIR=$FDIR
 PSEUDOSTORM=yes
+
+SCENARIOPACKAGESIZE=0 # <-<< will not run any forecasts
 ```
 where the `FDIR` parameter points to the location where the `storm-archive` repository has been cloned to the local filesystem.
 
@@ -223,15 +221,28 @@ Step-by-step instructions for doing this are as follows:
 
 - Make a symbolic link to the first advisory in the test (because the ASGS is hardwired to look for the `index-at.xml` file), e.g.:
 
-- Make a symbolic link to the BEST track file that contains all the data in the hindcast (in this
-case we will use the final BEST track file rather than the one that was current at the time
-that the last advisory was issued because the last entries to the BEST track file were later 
-than the final advisory). The ASGS is hardwired to look for a BEST track file that is
-named `bal<STORM><YEAR>.dat`)
+- Make a symbolic link to the BEST track file that contains all the data in the hindcast. In this
+case, for Ike, we will use the final BEST track file rather than the one that was current at the time
+that the last advisory was issued. This is because the last entries to the BEST track file for Ike were later 
+than the final advisory. The ASGS is hardwired to look for a BEST track file that is
+named `bal<STORM><YEAR>.dat`.
+
+These steps are illustrated as follows:
 ```
-asgs (TX2008-al092008-jgf-hindcast)> cd $WORK/storm-archive/ike
-asgs (TX2008-al092008-jgf-hindcast)> ln -s 00.bal092008.dat bal092008.dat
-asgs (TX2008-al092008-jgf-hindcast)> ln -s 53.092008.index-at.xml index-at.xml
+asgs (default)> cd $WORK/storm-archive/ike
+asgs (default)> ln -s 00.bal092008.dat bal092008.dat
+asgs (default)> ln -s 53.092008.index-at.xml index-at.xml
 ```
+After performing these steps, the Operator can start the ASGS as usual. It will 
+perform its initialization phase with no meteorological forcing, then 
+look to the local filesystem for a forecast/advisory. It will pick up the
+advisory and BEST track file that are symbolically linked there, and construct
+a nowcast run with the BEST track file that we can use for our retrospective
+analysis. Once that is complete, it will see that there are no forecasts
+to run, and will go looking for a new advisory. The Operator can then
+shut this ASGS instance down, and begin working on constructing a 
+corresponding dataset for the winds at 10m (i.e., without the surface
+roughness or canopy coefficient nodal attributes). 
+
 
 
