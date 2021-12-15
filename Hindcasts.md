@@ -130,7 +130,6 @@ a file callsed `index-at.xml` (`-at` means Atlantic basin). An
 example `index-at.xml` file from [advisory 52](https://github.com/StormSurgeLive/storm-archive/blob/master/ike/52.092008.index-at.xml) of Ike can be found in the
 storm archive repository. 
 
-
 When looking at Ike advisory 53, I noticed that the mock RSS entry for this final advisory was 
 not present in the [storm-archive](https://github.com/StormSurgeLive/storm-archive) repository. I cloned the repository, changed to the `ike` subdirectory,
 and entered the following commands (in ASGS Shell, which populates the `SCRIPTDIR` environmental variables and 
@@ -209,6 +208,8 @@ PSEUDOSTORM=yes
 SCENARIOPACKAGESIZE=0 # <-<< will not run any forecasts
 ```
 where the `FDIR` parameter points to the location where the `storm-archive` repository has been cloned to the local filesystem.
+
+The resulting ASGS configuration file can be found in the StormSurgeLive [asgs-configs](https://github.com/StormSurgeLive/asgs-configs/blob/master/2021/TX2008-al092008-jgf-hindcast.sh) repository.
 
 ## Issuing Advisories
 
