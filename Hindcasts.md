@@ -220,7 +220,7 @@ Step-by-step instructions for doing this are as follows:
 
 - Go to the directory where the mock RSS feed for the forecast/advisories are stored.
 
-- Make a symbolic link to the first advisory in the test (because the ASGS is hardwired to look for the `index-at.xml` file), e.g.:
+- Make a symbolic link to the first advisory in the test (because the ASGS is hardwired to look for the `index-at.xml` file)
 
 - Make a symbolic link to the BEST track file that contains all the data in the hindcast. In this
 case, for Ike, we will use the final BEST track file rather than the one that was current at the time
