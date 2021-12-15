@@ -71,11 +71,11 @@ Conceptually, the timeline looks like the following for our Ike hindcast:
 COLDSTARTDATE            HINDCAST                 HINDCAST
                            START                     END
 ```
-Where the `--v` indicates that a hotstart file was written at the end of a model run, 
-and the `^==` indicates that a hotstart file was read at the start of a model run. 
+Where the `...---v` indicates that a hotstart file was written at the end of a model run, 
+and the `^===...` indicates that a hotstart file was read at the start of a model run. 
 
-In order to accomplish this, we will configure ASGS to start on the `COLDSTARTDATE`; it will perform a tides-only
-run for a number of days equal to `HINDCASTLENGTH` and then start looking for a forecast/advisory. We
+In order to accomplish this, we will configure ASGS to start its initialization phase on the `COLDSTARTDATE`; it will perform a tides-only
+run for a number of days equal to the `HINDCASTLENGTH` parameter, write a hotstart file, and then start looking for a forecast/advisory. We
 will feed it Ike advisory 53 and the full BEST track file. It will see that it needs to perform a catch-up 
 nowcast from the end of the tidal initialization until the start time for advisory 53. We will also set `SCENARIOPACKAGESIZE=0` so that it does not actually try to run a forecast for advisory 53.
 
@@ -114,6 +114,35 @@ So the data we can use with the GAHM model ends at 12Z September 15 2008.
 Now that we have the BEST track file, we will also need file to represent Ike advisory 53. This file must
 exist and be valid to prevent parse errors from the ASGS, but the actual contents will not be used, since
 it represents a forecast and we are not planning to run a forecast for advisory 53.
+
+### Constructing a Mock RSS Entry
+
+When looking at Ike advisory 53, I noticed that the mock RSS entry for this final advisory was 
+not present in the storm-archive repository. I cloned the repository, changed to the `ike` subdirectory,
+and entered the following commands (in ASGS Shell, which populates the `SCRIPTDIR` environmental variables and 
+provides the Perl environment, among other things):
+```
+asgs (default)> curl -O https://data.coastalrisk.live/track_archive/2008/09_IKE/al092008.fstadv.053.shtml
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 20762  100 20762    0     0  56986      0 --:--:-- --:--:-- --:--:-- 57038
+asgs (default)> perl $SCRIPTDIR/input/sample_advisories/advisory_xml_filler.pl --input al092008.fstadv.053.shtml --template $SCRIPTDIR/input/sample_advisories/template.index.xml --best bal092008.dat
+[2021-Dec-15-T11:37:28] INFO: advisory_xml_filler.pl: BASIN: AL
+[2021-Dec-15-T11:37:28] INFO: advisory_xml_filler.pl: STORM NUMBER: 09
+[2021-Dec-15-T11:37:28] INFO: advisory_xml_filler.pl: STORM YEAR: 2008
+[2021-Dec-15-T11:37:28] INFO: advisory_xml_filler.pl: Issued at: 0900 UTC SUN SEP 14 2008
+``` 
+After completing this procedure, I committed the [mock RSS entry](https://github.com/StormSurgeLive/storm-archive/blob/master/ike/53.092008.index-at.xml) and [associated BEST track file](https://github.com/StormSurgeLive/storm-archive/blob/master/ike/53.bal092008.dat) for
+advisory 53 back to the storm-archive repository. 
+
+### Quantified Retrospective Timeline
+
+Another thing I noted about the timing of the final advisory and the final BEST track file
+was that the final update to the BEST track file was actually after the final forecast/advisory
+was issued. The ASGS normally uses BEST track (or any retrospective and/or concurrent data) 
+greedily, that is, if the the BEST track and forecast/advisory time periods overlap, it uses
+the BEST track data for the overlapping time period, since that is considered definitive 
+rather than speculative. 
 
 We can now update our conceptual timeline for the retrospective model runs with actual dates and times.
 ```
