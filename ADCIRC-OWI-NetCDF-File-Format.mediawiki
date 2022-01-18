@@ -203,6 +203,6 @@ The gridded intermediate timesteps are interpolated in space on to the ADCIRC me
 At each model computational timestep ('''DTDP''') the inputs at intermediate timesteps as represented on the mesh are interpolated in time to the appropriate model timestep node-by-node.
 
 
-[[File:nws13_interp1.png|800px]]
+[[images/nws13_interp1.png]]
 
-[[File:nws13_interp2.png|800px]]
+[[images/nws13_interp2.png]]
