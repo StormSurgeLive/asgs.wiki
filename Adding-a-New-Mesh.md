@@ -5,6 +5,7 @@ Adding a new mesh to the ASGS consists of the following steps:
 3. Add a directory to hold the files related to the mesh in `$SCRIPTDIR/input/meshes/<MESHNAME>` (hereafter referred to as the `$MESHNAMEDIR` in these instructions)
 4. Place a sample `fort.15` that has been used successfully with this mesh into `$MESHNAMEDIR` along with the mesh file (`fort.14`), the nodal attributes file (`fort.13`) and any other static input files
 5. Make a copy of the `fort.15` file with the name `<MESHNAME>_fort.15.template`
-6. Edit the `<MESHNAME>_fort.15.template` file to turn it into a template ... the file `$SCRIPTDIR/input/meshes/HSOFS/hsofs.15.template` can be used as an example of how to do this
+6. Edit the `<MESHNAME>_fort.15.template` file to turn it into a template
+7. The file `$SCRIPTDIR/input/meshes/HSOFS/hsofs_explicit.15.template` can be used as an example of how to make a `fort.15` template file 
 
 
