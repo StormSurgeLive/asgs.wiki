@@ -1,9 +1,7 @@
 The ASGS Interface Guide
 =========================
 Jason Fleming <jason.fleming@seahorsecoastal.com>
-v2013, October 2013, Seahorse Coastal Consulting:
 
-image::figures/SCC_logo.png["Seahorse Coastal Consulting",align="center",link="http://www.seahorsecoastal.com"]
 
 Executive Summary
 -----------------
