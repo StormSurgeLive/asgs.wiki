@@ -6,7 +6,7 @@ My initial questions are:
 2. Is this expected numerical solution behavior due to algorithmic changes?
 3. Are there best practices for migrating to v55 that we can implement?
 
-I sought advice With regard to best practices, any insights are appreciated. 
+I sought advice on best practices, any insights are appreciated. 
 
 Some feedback was provided as follows: 
 
