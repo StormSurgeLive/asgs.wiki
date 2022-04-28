@@ -7,7 +7,7 @@ Place to collect "UX" (user experience) things that should be easy to fix, get r
 * `rl` must be run in split mode view (via `tmux`) - probably can't do anything about this
 * `tmux` should be installed, but only available outside of `asgsh`
 * `new profile` command would be helpful
-* `tailf` only supports `syslog`
+* `tailf` only supports `syslog` (e.g., `tailf maillog` would be useful, or `tailf all`)
 * `sq` doesn't work on rostam sometimes
 * need an easy command to check "is it running"
 * need `inspect run.properties`
