@@ -7,3 +7,8 @@ Place to collect "UX" (user experience) things that should be easy to fix, get r
 * `rl` must be run in split mode view (via `tmux`) - probably can't do anything about this
 * `tmux` should be installed, but only available outside of `asgsh`
 * `new profile` command would be helpful
+* `tailf` only supports `syslog`
+* `sq` doesn't work on rostam sometimes
+* need an easy command to check "is it running"
+* need `inspect run.properties`
+* `resend results` would be a nice wrapper around the the "upload" script used with opendap servers
