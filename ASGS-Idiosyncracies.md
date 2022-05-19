@@ -12,3 +12,4 @@ Place to collect "UX" (user experience) things that should be easy to fix, get r
 * need an easy command to check "is it running"
 * need `inspect run.properties`
 * `resend results` would be a nice wrapper around the the "upload" script used with opendap servers
+* `work` and `scratch` directories in new profile not the same as asgs-default (KMB)
