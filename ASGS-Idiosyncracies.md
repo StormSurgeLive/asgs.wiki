@@ -1,6 +1,6 @@
 Place to collect "UX" (user experience) things that should be easy to fix, get right, or make consistent.
 
-* `move statefile` doesn't check to see if `$STATE_FILE` actually exists
+* ~~`move statefile` doesn't check to see if `$STATEFILE` actually exists~~ (#828)
 * <tab> complete is missing and would be very helpful
 * list profiles doesn't take into account #790
 * `define` doesn't auto save, inconsistent with other profile changes
