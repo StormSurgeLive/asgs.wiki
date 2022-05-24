@@ -12,4 +12,4 @@ Place to collect "UX" (user experience) things that should be easy to fix, get r
 * need an easy command to check "is it running"
 * need `inspect run.properties`
 * `resend results` would be a nice wrapper around the the "upload" script used with opendap servers
-* `work` and `scratch` directories in new profile not the same as `asgs-default` (KMB) (@wwlwpd: we can resolve this by making profiles generally more "portable" wrt `$SCRIPTDIR`, `$WORK`, and `$SCRATCH`)
+* `work` and `scratch` directories in new profile not the same as `asgs-default` (KMB) (@wwlwpd: we can resolve this by making profiles generally more "portable" wrt `$SCRIPTDIR`, `$WORK`, and `$SCRATCH` _these should be hard coded in `./asgsh` and not part of the exported variables; also if possible should be saved in profiles using their shell variable form (e.g., literal `$SCRIPTDIR`, etc))
