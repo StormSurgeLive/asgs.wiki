@@ -1,7 +1,7 @@
 Place to collect "UX" (user experience) things that should be easy to fix, get right, or make consistent.
 
-* ~~`move statefile` doesn't check to see if `$STATEFILE` actually exists~~ (#828)
-* <tab> complete is missing and would be very helpful
+* ~~`move statefile` doesn't check to see if `$STATEFILE` actually exists~~ [#828](https://github.com/StormSurgeLive/asgs/pull/828)
+* ~~<tab> complete is missing and would be very helpful~~ (started with [#835](https://github.com/StormSurgeLive/asgs/pull/836))
 * list profiles doesn't take into account #790
 * `define` doesn't auto save, inconsistent with other profile changes
 * `rl` must be run in split mode view (via `tmux`) - probably can't do anything about this
