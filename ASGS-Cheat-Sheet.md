@@ -2,17 +2,19 @@
 
 Installation and Updating (commands issued in login shell)
 
-| For this                                                                                   | Do this                                                                                                                                                                |   Notes             |
-| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| For this                 | Do this                                                |   Notes                                                                 |
+| ------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- |
 | Prepare for Installation | login to Github account (required); upload an ssh key for authentication | This step is not required for running ASGS, but is highly recommended for set up and maintenance |
-| Get ASGS from Github     | `git clone  git@github.com:StormSurgeLive/asgs.git`      | needs ssh keys |
-| Install ASGS             | `cd /path/to/asgs; ./init-asgs.sh`                       | starts an interactive “wizard”; build takes a while (grab a cup of joe) |
-| Update asgsh shell       | `git pull origin master; ./update-asgsh --update-shell   | assumes `pwd` is `asgs/` and the git branch is `master`                 |
-| Update Python and modules\* \*Note: this consists of 2 commands                            | update-asgsh --run-steps python --clean &&\\  # removes python and modulesupdate-asgsh --run-steps python              # installs python 2.7.18 and modules           |                             |
-| Update all Perl and modules                                                                | update-asgsh --run-steps perl --clean   &&\\  # removes perl and modulesupdate-asgsh --run-steps perl,perl-modules   # installs perl 5.32.0 and modules               |                             |
-| List available “steps”                                                                     | update-asgsh --list-steps                                                                                                                                              |                             |
-| Uninstall Everything*(*except ADCIRC)                                                     | update-asgsh –-clean                                                                                                                                                   |                             |
-| For this                                                                                   | Do this                                                                                                                                                                |                             |
+| Get ASGS from Github     | `git clone  git@github.com:StormSurgeLive/asgs.git`    | needs ssh keys                                                          |
+| Install ASGS             | `cd /path/to/asgs; ./init-asgs.sh`                     | starts an interactive “wizard”; build takes a while (grab a cup of joe) |
+| Update asgsh shell       | `git pull origin master; ./update-asgsh --update-shell`| assumes `pwd` is `asgs/` and the git branch is `master`                 |
+| List available “steps”   | `./update-asgsh --list-steps                           |                                                                         |
+| Run a specific "step"    | `./update-asgsh --run-stems "stepA, stepB, etc.."`     |                                                                         |
+| Uninstall Everything     | `./update-asgsh --clean`                               |                                                                         |
+
+
+| For this                 | Do this                                                |   Notes                                                                 |
+| ------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- |
 | Start ASGS Shell   (in login shell)                                                        | asgsh [-h ]                                                                                                                                                            | [-x][-d] [ -p PROFILE-NAME] |
 | Install ADCIRC       (interactive)                                                         | asgs (default)> build adcirc             # requires access to ADCIRC GitHub repo                                                                                       |                             |
 | Verify environment                                                                         | asgs (default)> verify                            # run after install or updates                                                                                       |                             |
@@ -25,7 +27,9 @@ Installation and Updating (commands issued in login shell)
 | Clone Profile               (interactive)                                                  | asgs (default)> clone profile                             # define config first                                                                                        |                             |
 | Rebuild Profile          (interactive)                                                     | asgs (default)> rebuild profile       # prompts for path to existing config file                                                                                       |                             |
 | See aliases (not in help)                                                                  | asgs (default)> alias -p                                                                                                                                               |                             |
-| Operational                                                                                | Commands                                                                                                                                                               |                             |
+
+| For this                 | Do this                                                |   Notes                                                                 |
+| ------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- |
 | Load Profile                                                                               | asgs (default)> load profile PROFILE-NAME                                                                                                                              |                             |
 | Edit Config                                                                                | asgs (PROFILE-NAME)> edit config                                                                                                                                       |                             |
 | Run ASGS (req. set config)                                                                 | asgs (PROFILE-NAME)> run                                                                                                                                               |                             |
