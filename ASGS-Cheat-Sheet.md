@@ -8,15 +8,15 @@ Installation and Updating (commands issued in login shell)
 | Get ASGS from Github     | `git clone  git@github.com:StormSurgeLive/asgs.git`    | needs ssh keys                                                          |
 | Install ASGS             | `cd /path/to/asgs; ./init-asgs.sh`                     | starts an interactive “wizard”; build takes a while (grab a cup of joe) |
 | Update asgsh shell       | `git pull origin master; ./update-asgsh --update-shell`| assumes `pwd` is `asgs/` and the git branch is `master`                 |
-| List available “steps”   | `./update-asgsh --list-steps                           |                                                                         |
+| List available “steps”   | `./update-asgsh --list-steps`                          |                                                                         |
 | Run a specific "step"    | `./update-asgsh --run-stems "stepA, stepB, etc.."`     |                                                                         |
 | Uninstall Everything     | `./update-asgsh --clean`                               |                                                                         |
 
 
 | For this                 | Do this                                                |   Notes                                                                 |
 | ------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- |
-| Start ASGS Shell   (in login shell)                                                        | asgsh [-h ]                                                                                                                                                            | [-x][-d] [ -p PROFILE-NAME] |
-| Install ADCIRC       (interactive)                                                         | asgs (default)> build adcirc             # requires access to ADCIRC GitHub repo                                                                                       |                             |
+| Start ASGS Shell         | `asgsh`                                                | `[-h] [-x][-d] [ -p PROFILE-NAME]`                                      |
+| Install ADCIRC           | `asgs (default)> build adcirc`                         | requires access to ADCIRC GitHub repo                                   |
 | Verify environment                                                                         | asgs (default)> verify                            # run after install or updates                                                                                       |                             |
 | List Profiles                                                                              | asgs (default)> list profiles                                                                                                                                          |                             |
 | Load Profile                                                                               | asgs (default)> load profile PROFILE-NAME                                                                                                                              |                             |
