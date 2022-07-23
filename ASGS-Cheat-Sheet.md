@@ -4,7 +4,8 @@ Installation and Updating (commands issued in login shell)
 
 | For this                                                                                   | Do this                                                                                                                                                                |   Notes             |
 | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| Get ASGS from Github  | `git clone  # public clone remote URLgit clone git@github.com:StormSurgeLive/asgs.git`|recommended but needs ssh keys |
+| Prepare for Installation | login to Github account (required); upload an ssh key for authentication | This step is not required for running ASGS, but is highly recommended for set up and maintenance |
+| Get ASGS from Github  | `git clone  git@github.com:StormSurgeLive/asgs.git`| needs ssh keys |
 | Install ASGS          | `cd /path/to/asgs; ./init-asgs.sh`| starts an interactive “wizard”; build takes a while (grab a cup of joe) |
 | Update asgsh shell\*Note: this is usually recommended  after any “git pull origin master” | cd path/to/asgsgit fetch –all && git checkout master        # get the lastest “version” of ASGSupdate-asgsh --update-shell                  # updates bin/asgsh      |                             |
 | Update Python and modules\* \*Note: this consists of 2 commands                            | update-asgsh --run-steps python --clean &&\\  # removes python and modulesupdate-asgsh --run-steps python              # installs python 2.7.18 and modules           |                             |
