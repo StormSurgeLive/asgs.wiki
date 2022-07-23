@@ -18,24 +18,25 @@
 | ------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- |
 | Start ASGS Shell         | `asgsh`                                                | `[-h] [-x][-d] [ -p PROFILE-NAME]`                                      |
 | Install ADCIRC           | `asgs (default)> build adcirc`                         | requires access to ADCIRC GitHub repo                                   |
-| Verify environment                                                                         | asgs (default)> verify                            # run after install or updates                                                                                       |                             |
-| List Profiles                                                                              | asgs (default)> list profiles                                                                                                                                          |                             |
-| Load Profile                                                                               | asgs (default)> load profile PROFILE-NAME                                                                                                                              |                             |
-| List ADCIRCs                                                                               | asgs (default)> list adcirc                                                                                                                                            |                             |
-| Load ADCIRC                                                                                | asgs (default)> load adcirc []       # sets envar ADCIRCDIR                                                                                       |                             |
-| Define Config                                                                              | asgs (default)> define config /abspath/to/asgs-config-file                                                                                                             |                             |
-| Save Profile                                                                               | asgs (default)> save profile PROFILE-NAME                 # e.g., stormName2020                                                                                        |                             |
-| Clone Profile               (interactive)                                                  | asgs (default)> clone profile                             # define config first                                                                                        |                             |
-| Rebuild Profile          (interactive)                                                     | asgs (default)> rebuild profile       # prompts for path to existing config file                                                                                       |                             |
-| See aliases (not in help)                                                                  | asgs (default)> alias -p                                                                                                                                               |                             |
-## Realtime Operator Workflows & Trick
+| Verify environment       | `asgs (default)> verify`                               | run after install or updates                                            |
+| List Profiles            | `asgs (default)> list profiles`                        |                                                                         |
+| Load Profile             | `asgs (default)> load profile PROFILE-NAME`            |                                                                         |
+| List ADCIRCs             | `asgs (default)> list adcirc`                          |                                                                         |
+| Load ADCIRC              | `asgs (default)> load adcirc`                          | sets envar ADCIRCDIR                                                    |
+| Define Config            | `asgs (default)> define config to/asgs-config-file`    |                                                                         |
+| Save Profile             | `asgs (default)> save profile PROFILE-NAME`            |                                                                         |
+| Clone Profile            | `asgs (default)> clone profile`                        |                                                                         |
+| Rebuild Profile          | `asgs (default)> rebuild profile`                      | prompts for path to existing config file                                |
+| See aliases (not in help)| `asgs (default)> alias -p`                             |                                                                         |
+
+## Realtime Operator Workflows & Tricks
 
 | For this                 | Do this                                                |   Notes                                                                 |
 | ------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- |
-| Load Profile                                                                               | asgs (default)> load profile PROFILE-NAME                                                                                                                              |                             |
-| Edit Config                                                                                | asgs (PROFILE-NAME)> edit config                                                                                                                                       |                             |
-| Run ASGS (req. set config)                                                                 | asgs (PROFILE-NAME)> run                                                                                                                                               |                             |
-| cd to scratch                                                                              | asgs (PROFILE-NAME)> goto scratchdir                       # 's' is an alias                                                                                           |                             |
-| cd to scriptdir                                                                            | asgs (PROFILE-NAME)> goto scriptdir                        # 'sd' is an alias                                                                                          |                             |
-| tail ASGS system log                                                                       | asgs (PROFILE-NAME)> tailf syslog                          # in another terminal                                                                                       |                             |
-| Save Profile                                                                               | asgs (PROFILE-NAME)> save profile PROFILE-NAME                                                                                                                         |                             |
+| Load Profile             | `asgs (default)> load profile PROFILE-NAME`            |                                                                         |
+| Edit Config              | `asgs (PROFILE-NAME)> edit config`                     |                                                                         |
+| Run ASGS                 | `asgs (PROFILE-NAME)> run`                             |                                                                         |
+| cd to scratch            | `asgs (PROFILE-NAME)> goto scratchdir`                 | `s` is an alias                                                         |
+| cd to scriptdir          | `asgs (PROFILE-NAME)> goto scriptdir`                  | `sd` is an alias                                                        |
+| tail ASGS system log     | `asgs (PROFILE-NAME)> tailf syslog`                    | in another terminal                                                     |
+| Save Profile             | `asgs (PROFILE-NAME)> save profile PROFILE-NAME`       |                                                                         |
