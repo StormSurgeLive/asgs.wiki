@@ -1388,6 +1388,7 @@ key that is used for connecting. An example `ssh` config file is included
 in the base repository, `$SCRIPTDIR/ssh_config`.
 
 `postAdditionalFiles`
+
 `postExcludeFiles`
 
 These variables may be used in an ASGS config file to add or remove from
@@ -1409,6 +1410,7 @@ post.opendap.files : ( fort.15 fort.22 fort.61.nc fort.63.nc maxele.63.nc run.pr
 are also in `post.opendap.files`+`post.opendap.additionalFiles`.
 
 `EMAILNOTIFY`
+
 `OPENDAPNOTIFY`
 
 `opendap_post2.sh` also sends emails via `asgs-sendmail`. In order to make sure
@@ -1425,7 +1427,7 @@ postAdditionalFiles=( fort.222 my.custom.output.nc /some/full/path/file.ext )  #
 postExcludeFiles=( fort.22 fort.15 )                                           #<~ files listed just for example, these are usually wanted remotely
 POSTPROCESS=( createMaxCSV.sh includeWind10m.sh createOPeNDAPFileList.sh $OPENDAPPOST )
 EMAILNOTIFY=yes
-OPENDAPNOTIFY="asgs.cera.lsu@coastalrisk.live,asgsnotifications@opayq.com"
+OPENDAPNOTIFY="email1@some.tld,email2@other.tld email3@yetanother.tld"         #<~ note, emails are comma or space delimited
 TDS=( lsu_tds )
 ```
 
