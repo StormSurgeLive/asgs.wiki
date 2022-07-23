@@ -1387,9 +1387,7 @@ includes the alias, username, host/ip address, and path to the ssh private
 key that is used for connecting. An example `ssh` config file is included
 in the base repository, `$SCRIPTDIR/ssh_config`.
 
-`postAdditionalFiles`
-
-`postExcludeFiles`
+`postAdditionalFiles`, `postExcludeFiles`
 
 These variables may be used in an ASGS config file to add or remove from
 the list of files that will be processed (uploaded) by `opendap_post2.sh`.
@@ -1409,9 +1407,7 @@ post.opendap.files : ( fort.15 fort.22 fort.61.nc fort.63.nc maxele.63.nc run.pr
 `postExcludeFiles` removes any files listed in `post.opendap.exludeFiles` that
 are also in `post.opendap.files`+`post.opendap.additionalFiles`.
 
-`EMAILNOTIFY`
-
-`OPENDAPNOTIFY`
+`EMAILNOTIFY`, `OPENDAPNOTIFY`
 
 `opendap_post2.sh` also sends emails via `asgs-sendmail`. In order to make sure
 notifications `EMAILNOTIFY` must be `yes`; and `OPENDAPNOTIFY` must contain
