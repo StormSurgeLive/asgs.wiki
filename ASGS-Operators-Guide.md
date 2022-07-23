@@ -424,25 +424,25 @@ resources required, and the type and timing of system startup.
 ```
 Definitions
 
-`INSTANCENAME::` The instance name can be any string; a single digit integer is used
+`INSTANCENAME` The instance name can be any string; a single digit integer is used
 in practice. The instance name is helpful when multiple instances of the
 ASGS are running on the same machine. It can also be used to label results,
 to indicate which instance (among several on a particular machine)
 generated the results.
 
-`COLDSTARTDATE::` This date corresponds to ADCIRC time=0; it is used in many different
+`COLDSTARTDATE` This date corresponds to ADCIRC time=0; it is used in many different
 ways by the ASGS, but the principal uses are as follows: (a) determination
 of nodal factors and equilibrium arguments for tidal forcing; (b)
 determination of the relationship between the current simulation state
 (along with the hotstart time) and the available input data.
 
-`HOTORCOLD::` This parameter can either be set to 'coldstart' or 'hotstart'. When
+`HOTORCOLD` This parameter can either be set to 'coldstart' or 'hotstart'. When
 set to 'coldstart', the ASGS will start by performing a hindcast as
 as described in the previous section. If it is set to 'hotstart', the
 ASGS will hotstart the simulation using the hotstart file found in the
 location indicated by the 'LASTSUBDIR' parameter described below.
 
-`LASTSUBDIR::` The full path to the last good nowcast (or hindcast) subdirectory
+`LASTSUBDIR` The full path to the last good nowcast (or hindcast) subdirectory
 must be provided here if the ASGS is meant to start by resuming a simulation that is
 already in progress. For example, if the full path to the hotstart file is
 `/srv/asgs99999/initialize/hindcast/fort.67`, then the
@@ -456,10 +456,10 @@ a fort.67 file (not a fort.68 file), and only on a hindcast or nowcast,
 never on a forecast. If the `HOTORCOLD` parameter is set to `coldstart`,
 this parameter can be set to `null`.
 
-`HINDCASTLENGTH::` The length of the hindcast is only used by the ASGS if it actually
+`HINDCASTLENGTH` The length of the hindcast is only used by the ASGS if it actually
 has to perform the hindcast; that is, if the ASGS is supposed to coldstart ADCIRC.
 
-`REINITIALIZESWAN::` The reinitialization of SWAN parameter can be set to "yes" to
+`REINITIALIZESWAN` The reinitialization of SWAN parameter can be set to "yes" to
 re-coldstart SWAN (not ADCIRC) at the start of the
 nowcast in case the SWAN solution
 develops issues but the ADCIRC solution has not. Set this back to
@@ -481,14 +481,14 @@ ASGS, for example.
 ```
 Definitions
 
-`ADCIRCDIR::` The ADCIRC (or ADCIRC+SWAN) directory parameter should be set to the
+`ADCIRCDIR` The ADCIRC (or ADCIRC+SWAN) directory parameter should be set to the
 full path where the executable files are located.
 The use of this parameter allows the Operator to simply compile ADCIRC
 and leave the executables in place. It also allows the Operator to
 change the version of ADCIRC that is being used by simply changing the
 path contained in this parameter.
 
-`INPUTDIR::` The input directory parameter must be set to the full path to the ADCIRC
+`INPUTDIR` The input directory parameter must be set to the full path to the ADCIRC
 input files (fort.13,
 fort.14) and templates (fort.15.template, fort.26.template) that are
 used by the ASGS to construct input sets, as well as queue script template
@@ -496,19 +496,19 @@ files that are used to submit compute jobs. When ASGS creates a reusable
 archive of preprocessed input files, it places it in the directory. This
 is normally set to the input subdirectory of the ASGS installation.
 
-`OUTPUTDIR::` The output directory parameter must be set to the full path to the
+`OUTPUTDIR` The output directory parameter must be set to the full path to the
 post processing scripts and related data that will be used to post
 process the ADCIRC results produced by the ASGS. This is normally set
 to the output subdirectory of the ASGS installation.
 
-`PERL5LIB::` The perl 5 library parameter is used to set the path to the directory
+`PERL5LIB` The perl 5 library parameter is used to set the path to the directory
 containing the Pcalc.pm
 perl module. This module is an external dependency, and allows the ASGS
 to perform the date math that is required for many differnt purposes
 during operation. This file is distributed with the ASGS in the PERL
 subdirectory of the ASGS installation.
 
-`SCRIPTDIR::` The script directory refers to the ASGS installation itself. There is
+`SCRIPTDIR` The script directory refers to the ASGS installation itself. There is
 no assumed relationship between the directory where the ASGS configuration
 file is stored, or the directory where the ASGS is executed, and the
 ASGS installation directory. This parameter also allows the Operator
@@ -528,18 +528,18 @@ configuration parameters; these parameters are each set to +on+ or +off+.
 ```
 Definitions
 
-`BACKGROUNDMET::` Set to background meteorology to +on+ to activate meteorological forcing
+`BACKGROUNDMET` Set to background meteorology to +on+ to activate meteorological forcing
 with data from the North American Meoscale (NAM) model from the National
 Centers for Environmental Prediction (NCEP). Data are acquired from the
 NCEP ftp site.
 If this is turned on, then `TROPICALCYCLONE` must be set to
 `off` (i.e., these types of forcing are mutually exclusive).
 
-`TIDEFAC::` Set the tidal factor parameter to +on+ to activate tidal forcing, which
+`TIDEFAC` Set the tidal factor parameter to +on+ to activate tidal forcing, which
 causes the nodal factors and equilibrium arguments to be recalculated
 for every simulation run.
 
-`TROPICALCYCLONE::` The tropical cyclone forcing parameter should be set to `on` to activate
+`TROPICALCYCLONE` The tropical cyclone forcing parameter should be set to `on` to activate
 meteorological forcing with one of the vortex models that are embedded
 in ADCIRC. This requires forecast/advisory data from the National
 Hurricane Center (NHC) as input. Data may be acquired from the NHC
@@ -548,12 +548,12 @@ as described in the Tropical Cyclone section below.
 If this is turned on, then `BACKGROUNDMET` should be turned off
 (i.e., these types of forcing are mutually exclusive).
 
-`WAVES::` The coupling of SWAN to ADCIRC is activated by setting this parameter
+`WAVES` The coupling of SWAN to ADCIRC is activated by setting this parameter
 to `on`. Because SWAN simulates wind-driven waves, either `BACKGROUNDMET`
 or `TROPICALCYCLONE` must be turned on for the parameter to have any
 effect.
 
-`VARFLUX::` The variable flux parameter is used to activate aperiodic river boundary
+`VARFLUX` The variable flux parameter is used to activate aperiodic river boundary
 forcing, and will cause the ASGS to look to an external ftp site for
 ADCIRC fort.20 files and use that data to construct ADCIRC fort.20
 files that are appropriate for the simulation run that it is constructing.
@@ -597,60 +597,60 @@ values, to provide a degree of dynamic configurability.
 ```
 Definitions
 
-`TIMESTEPSIZE::` The time step size (in seconds) is used to set the time step on
+`TIMESTEPSIZE` The time step size (in seconds) is used to set the time step on
 ADCIRC simulations. A shorter time step generally means that the
 required wall clock time will be longer, all other things being
 equal.
 
-`SWANDT::` The SWAN time step (in seconds) is used to set the time step for
+`SWANDT` The SWAN time step (in seconds) is used to set the time step for
 SWAN. It should be evenly divisible by the ADCIRC time step size.
 A shorter timestep generally means a longer wall clock time requirement.
 
-`NCPU::` The number of CPUs that should be used for all simulations, including
+`NCPU` The number of CPUs that should be used for all simulations, including
 hindcast, nowcasts, and each forecast ensemble member.
 
-`HINDCASTWALLTIME::` The estimated time required to complete the hindcast, whose length
+`HINDCASTWALLTIME` The estimated time required to complete the hindcast, whose length
 (in simulated days) is specified by the 'HINDCASTLENGTH' parameter.
 
-`ADCPREPWALLTIME::` The estimated time required to run adcprep, for the longest expected
+`ADCPREPWALLTIME` The estimated time required to run adcprep, for the longest expected
 adcprep job type (i.e., partmesh, prepall, prep15).
 
-`NOWCASTWALLTIME::` The estimated time required to run a nowcast, taking into account
+`NOWCASTWALLTIME` The estimated time required to run a nowcast, taking into account
 the fact that a nowcast simulation time period may be longer than
 the typical intercycle simulation time (typically
 6 hours) if previous nowcasts have been missed for some reason.
 
-`FORECASTWALLTIME::` The estimated time required to run a single member of the
+`FORECASTWALLTIME` The estimated time required to run a single member of the
 forecast ensemble, for the ensemble member with the longest
 forecast length.
 
-`QUEUENAME::` The name of the queue for parallel computational jobs; this
+`QUEUENAME` The name of the queue for parallel computational jobs; this
 is only present in the configuration file if it varies according to
 the circumstances of the simulation.
 
-`SERQUEUE::` The name of the queue for serial (single processor) computational
+`SERQUEUE` The name of the queue for serial (single processor) computational
 jobs, like adcprep; this is only present in the configuration file
 if the choice of queue varies according to the circumstances of the
 simulation.
 
-`PPN::` The number of processors per node is a parameter that is only required by
+`PPN` The number of processors per node is a parameter that is only required by
 certain HPC platforms, and even on those platforms it is generally
 a static parameter set in asgs_main.sh. It is only supplied in the
 configuration file if it has to be changed depending on the circumstances
 of the simulation.
 
-`NUMWRITERS::` If dedicated writer processors are to be used in the simulation, the
+`NUMWRITERS` If dedicated writer processors are to be used in the simulation, the
 number of dedicated writers is set here. When submitting a compute job,
 the ASGS will request a number of processors equal to 'NCPU+NUMWRITERS'.
 If dedicated writers are not to be used, set this value to +0+.
 
-`NCPUCAPACITY::` The total number of CPUs available to this instance of the ASGS is
+`NCPUCAPACITY` The total number of CPUs available to this instance of the ASGS is
 specified in the NCPUCAPACITY parameter. If this number is greater
 than NCPU, the ASGS will be able to submit multiple forecast
 ensemble members for simultaneous execution. If this number is the
 same as NCPU, only one compute job will be submitted at a time.
 
-`CYCLETIMELIMIT::` The CYCLETIMELIMIT gives the ASGS a deadline to submit all its forecast
+`CYCLETIMELIMIT` The CYCLETIMELIMIT gives the ASGS a deadline to submit all its forecast
 ensemble member jobs (in hours:minutes:seconds after the current
 nowcast/forecast cycle was started. This comes into play if there
 are so many compute jobs or they are executing so slowly that the
@@ -741,16 +741,16 @@ structure of external data sites.
 ```
 Definitions
 
-`STORM::` The storm parameter is the two digit storm number assigned by the
+`STORM` The storm parameter is the two digit storm number assigned by the
 National Hurricane Center.
 The name of storm can change, e.g., TD TWELVE can become HU KATRINA,
 but the number never changes (still 12 in that example). The NHC names
 data files according to the storm number, not its name.
 
-`YEAR::` The four digit year is also used by the NHC to name data files that
+`YEAR` The four digit year is also used by the NHC to name data files that
 are relevant to a particular tropical cyclone.
 
-`TRIGGER::` The trigger parameter tells the ASGS where to look for new
+`TRIGGER` The trigger parameter tells the ASGS where to look for new
 advisories. When set to `rss` or `rssembedded`,
 the ASGS looks at the advisory number in an RSS feed
 (i.e., an `index-at.xml` file); when the number changes, a new advisory is
@@ -776,22 +776,22 @@ associated with getting forecast/advisory data in ATCF format from the
 NHC ftp site, `TRIGGER` should not be set to `ftp` for
 tropical cyclone events.
 
-`RSSSITE::` The Really Simple Syndication (RSS) site is the website where the
+`RSSSITE` The Really Simple Syndication (RSS) site is the website where the
 ASGS should look for the `index-at.xml` (the "at" indicates that it is
 the feed for the Atlantic basin).
 If `RSSSITE` is set to `filesystem`, then FDIR must be set to the full
 path to the index-at.xml (RSS feed) file on the local filesystem.
 
-`FTPSITE::` If `FTPSITE` is set to `filesystem`, then `HDIR` must be set to the path to
+`FTPSITE` If `FTPSITE` is set to `filesystem`, then `HDIR` must be set to the path to
 the bal<storm><year>.dat (ATCF-formatted) hindcast/nowcast data file.
 
-`FDIR::` The forecast directory is the path to the `index-at.xml` on the
+`FDIR` The forecast directory is the path to the `index-at.xml` on the
 website where advisories are being issued if `RSSSITE` is a website.
 If `RSSSITE` is set to `filesystem`, then the forecast directory
 should be set to the full path to the `index-at.xml` file on the local
 filesystem.
 
-`HDIR::` The hindcast directory is the path to the `bal<STORM><YEAR>.dat` file
+`HDIR` The hindcast directory is the path to the `bal<STORM><YEAR>.dat` file
 containing the hindcast/nowcast data for the storm `<STORM>` of year
 `<YEAR>` on the ftp site `FTPSITE`. If `FTPSITE` is set to `filesystem`
 then the hindcast directory should be set to the full path to the
@@ -865,23 +865,23 @@ Set this to "00,06,12,18" to run the forecast for all NAM cycles.
 Set this to +none+ to only run nowcasts (i.e., if forecasting should
 be turned off).
 
-`BACKSITE::` The background meteorological ftp site is the location where the ASGS
+`BACKSITE` The background meteorological ftp site is the location where the ASGS
 should look for background meteorological data.
 
-`BACKDIR::` The background meteorological directory is the location on `BACKSITE`
+`BACKDIR` The background meteorological directory is the location on `BACKSITE`
 where the directories containing NAM output files in grib2 format are
 located (directory naming convention is nam.yyyymmdd).
 
-`FORECASTLENGTH::` Number of hours to forecast; default value is the total length of the
+`FORECASTLENGTH` Number of hours to forecast; default value is the total length of the
 NAM forecast (84 hours or 3.5 days).
 
-`PTFILE::` The point file contains a list of lat/lon points that the NAM data should
+`PTFILE` The point file contains a list of lat/lon points that the NAM data should
 be reprojected to during the conversion from grib2 format and Lambert
 Conformal projection to OWI (ascii text) format and geographic projection.
 The utility `input/ptFile_gen.pl` is provided with the ASGS to aid in
 generating or regenerating files of this type.
 
-`ALTNAMDIR::` These local directories are alternate locations for searching for NAM
+`ALTNAMDIR` These local directories are alternate locations for searching for NAM
 input data on the local filesystem, in case old data cannot be found on the NCEP ftp site.
 When looking for nowcast files, the ASGS will look for grib2 files in
 the directories `$ALTNAMDIR/*/nowcast/erl.YYMMDD/` (2 digit year,
@@ -903,11 +903,11 @@ configured in this section.
 ```
 Definitions
 
-`RIVERSITE::` The river boundary data ftp site parameter provides the domain name of the
+`RIVERSITE` The river boundary data ftp site parameter provides the domain name of the
 anonymous ftp site that the ASGS should contact for fort.20 files with
 variable river flux data.
 
-`RIVERDIR::` The river directory parameter is the full path to the river flux files on
+`RIVERDIR` The river directory parameter is the full path to the river flux files on
 the 'RIVERSITE' anonymous ftp site.
 
 ## Input Files and Templates
@@ -937,47 +937,47 @@ on the filesystem path specifed in the 'INPUTDIR' parameter.
 ```
 Definitions
 
-`GRIDFILE::` The grid file parameter specifies the name of the mesh file (fort.14 file)
+`GRIDFILE` The grid file parameter specifies the name of the mesh file (fort.14 file)
 to be used in the simulation.
 
-`GRIDNAME::` The grid name is just a short and human-readable name to identify the
+`GRIDNAME` The grid name is just a short and human-readable name to identify the
 mesh; it is used in postprocessing to label the output.
 
-`CONTROLTEMPLATE::` The control template is an adcirc fort.15 file (control file) that
+`CONTROLTEMPLATE` The control template is an adcirc fort.15 file (control file) that
 has been converted into a template by replacing key input values with
 special characters. During execution, the ASGS looks for the special
 characters and replaces them with the appropriate values for an actual
 simulation run. More information about this is provided in the ASGS
 Developers Guide.
 
-`ELEVSTATIONS::` The elevation stations file is a list of the elevation recording stations
+`ELEVSTATIONS` The elevation stations file is a list of the elevation recording stations
 that should be output to the adcirc fort.61 file. The file format is the
 same as it would be for a list of stations in the adcirc fort.15 file.
 
-`VELSTATIONS::` The velocity stations file is like the elevation stations file, except it
+`VELSTATIONS` The velocity stations file is like the elevation stations file, except it
 is for current velocity and the adcirc fort.62 file.
 
-`METSTATIONS::` The meteorological stations file is like the elevation stations file,
+`METSTATIONS` The meteorological stations file is like the elevation stations file,
 except it is for meteorological data and the adcirc fort.71 and fort.72 files.
 
-`NAFILE::` The nodal attributes file parameter provides the name of the nodal
+`NAFILE` The nodal attributes file parameter provides the name of the nodal
 attributes file (fort.13 file) that should be used with the simulation.
 If there is no nodal attributes file, this parameter can be left blank.
 
-`SWANTEMPLATE::` The swan template file is an adcirc fort.26 file (swan control file)
+`SWANTEMPLATE` The swan template file is an adcirc fort.26 file (swan control file)
 that has been converted into a template using the same type of process
 as for the 'CONTROLTEMPLATE' described above.
 
-`RIVERINIT::` If 'VARFLUX' has been set to +on+, an upland river initialization file
+`RIVERINIT` If 'VARFLUX' has been set to +on+, an upland river initialization file
 (adcirc fort.88 file) must be provided to provide the initial water
 level heights along the river nodes.
 
-`HINDCASTRIVERFLUX::` If 'VARFLUX' has been set to +on+, an adcirc fort.20 file (aperiodic
+`HINDCASTRIVERFLUX` If 'VARFLUX' has been set to +on+, an adcirc fort.20 file (aperiodic
 river flux boundary file) must be provided to cover the entire duration
 of the hindcast (as specified by the 'HINDCASTLENGTH' parameter). The
 hindcast river flux parameter must be set to the name of this fort.20 file.
 
-`PREPPEDARCHIVE::` Because of the delay caused by having to run adcprep (specifically partmesh
+`PREPPEDARCHIVE` Because of the delay caused by having to run adcprep (specifically partmesh
 and prepall) on large meshes, the ASGS will create an archive of the
 subdomain fort.13, fort.14, and fort.18 files to avoid having to run
 these time consuming adcprep jobs more than once. The use of this prepped
@@ -992,7 +992,7 @@ station files are changed, the prepped archive file will no longer be
 valid and must be deleted*. If the prepped archive file does not exist,
 the ASGS will detect this and simply generate a new one.
 
-`HINDCASTARCHIVE::` The prepped hindcast archive file is created for the same purpose as the
+`HINDCASTARCHIVE` The prepped hindcast archive file is created for the same purpose as the
 `PREPPEDARCHIVE` file but is only used on a hindcast. The reason for
 a separate archive for hindcasts is that meteorological forcing is
 not applied on a hindcast, so meteorological stations are not present
@@ -1072,42 +1072,42 @@ corresponding netcdf format string (e.g., `--fort63netcdf`).
 ```
 Definitions
 
-`OUTPUTOPTIONS::` The output options parameter is a quoted string containing the command
+`OUTPUTOPTIONS` The output options parameter is a quoted string containing the command
 line options to the control_file_gen.pl perl script for controlling
 output. Its content is the amalgamation of other subparameters, if any.
 
-`FORT61::` The fort.61 sub-parameter is optional, and is used to control output
+`FORT61` The fort.61 sub-parameter is optional, and is used to control output
 to the ADCIRC water surface elevation recording stations (fort.61) file.
 The locations and names of the recording stations are provided via a
 file specified by the 'ELEVSTATIONS' parameter (see the Input Files
 and Templates section of this document).
 
-`FORT62::` The fort.62 sub-parameter is optional, and is used to control output
+`FORT62` The fort.62 sub-parameter is optional, and is used to control output
 to the ADCIRC water current velocity recording stations (fort.62) file.
 The locations and names of the recording stations are provided via a
 file specified by the 'VELSTATIONS' parameter (see the Input Files
 and Templates section of this document).
 
-`FORT63::` The fort.63 sub-parameter is optional, and is used to control output
+`FORT63` The fort.63 sub-parameter is optional, and is used to control output
 to the ADCIRC fulldomain water surface elevation (fort.63) file.
 
-`FORT64::` The fort.64 sub-parameter is optional, and is used to control output
+`FORT64` The fort.64 sub-parameter is optional, and is used to control output
 to the ADCIRC fulldomain water current velocity (fort.64) file.
 
-`FORT7172::` The fort.71/fort.72 sub-parameter is optional, and is used to control output
+`FORT7172` The fort.71/fort.72 sub-parameter is optional, and is used to control output
 to the ADCIRC meteorological recording stations files (fort.71 and fort.72)
 file. The locations and names of the recording stations are provided via a
 file specified by the 'METSTATIONS' parameter (see the Input Files
 and Templates section of this document).
 
-`FORT7374::` The fort.73/fort.74 sub-parameter is optional, and is used to control output
+`FORT7374` The fort.73/fort.74 sub-parameter is optional, and is used to control output
 to the ADCIRC fulldomain meteorological output (fort.73 and fort.74) files.
 
-`SPARSE::` The spare output parameter is optional, and if provided, it will cause
+`SPARSE` The spare output parameter is optional, and if provided, it will cause
 all fulldomain non-netcdf output files for which ADCIRC is capable of
 producing sparse output to be produced in that format.
 
-`HOTSTARTCOMP::` The composition of hotstart files can be either "subdomain" to produce
+`HOTSTARTCOMP` The composition of hotstart files can be either "subdomain" to produce
 subdomain hotstart files, or "fulldomain" to produce fulldomain
 hotstart files. This parameter only affects ADCIRC hotstart files;
 SWAN always produces subdomain hotstart files.
@@ -1116,12 +1116,12 @@ format,
 as ADCIRC is not capable of producing subdomain hotstart files in netcdf
 format.
 
-`HOTSTARTFORMAT::` The hot start format parameter is used to specify whether hotstart files
+`HOTSTARTFORMAT` The hot start format parameter is used to specify whether hotstart files
 are produced in nonportable binary or in netcdf format. Because of the
 transparency and portability of NetCDF hotstart files, the NetCDF format is
 recommended.
 
-`MINMAX::` The maxele.63 and maxwvel.63 files are always generated by ADCIRC and
+`MINMAX` The maxele.63 and maxwvel.63 files are always generated by ADCIRC and
 will normally reflect the solution since coldstart, if ADCIRC was
 coldstarted, or the solution since the most recent hotstart if ADCIRC
 was hotstarted. If this parameter is set to `reset`, these two files
@@ -1168,13 +1168,13 @@ another couple hours.
  ASGSADMIN=foo@bar.edu
 ```
 Definitions
-`EMAILNOTIFY::`
+`EMAILNOTIFY`
 The email notify parameter can be set to +yes+ to enable the ASGS to
 send out notifications via email; if set to +no+, all email notification
 is turned off, except for email sent to the ASGS Operator directly from
 the queueing system when a job fails.
 
-`NOTIFY_SCRIPT::`
+`NOTIFY_SCRIPT`
 The notify script parameter is used to specify the shell script with the
 content of the actual emails that will be sent in each situation. Because
 different ASGS sites have different requirements for the content of this
@@ -1183,21 +1183,21 @@ script and selecting it via this parameter. The notification script is
 expected to be found in the output subdirectory of the 'SCRIPTDIR'
 directory.
 
-`ACTIVATE_LIST::`
+`ACTIVATE_LIST`
 The activate list parameter contains one or more email addresses of
 recipients that should receive an announcement when the ASGS is
 
-`NEW_ADVISORY_LIST::`
+`NEW_ADVISORY_LIST`
 The new advisory list parameter contains one or more email addresses
 of recipients that should receive notification that a
 new advisory is now running.
 
-`POST_INIT_LIST::`
+`POST_INIT_LIST`
 The post processing initialization list contains one or more email
 addresses that should receive notification that a new forecast is
 complete and that post processing has started.
 
-`POST_LIST::`
+`POST_LIST`
 The in-situ post processing completion list contains one or more email
 addresses to receive notification that the in-situ post processing
 (that is, post
@@ -1206,11 +1206,11 @@ on the HPC plaform where ADCIRC is running) is complete, and the results
 have been made available for viewing, interaction, and/or downloading
 (depending on the site and type of output product).
 
-`JOB_FAILED_LIST::`
+`JOB_FAILED_LIST`
 The job failed list parameter contains one or more email addresses
 that receive notification when the ASGS detects that a job has failed.
 
-`NOTIFYUSER::`
+`NOTIFYUSER`
 The notify user parameter contains one email address, that of the
 ASGS Operator. This email address is propagated by the ASGS to the queue
 scripts for the computational jobs that it submits. As a result, the
@@ -1220,7 +1220,7 @@ only send email when a job experiences an error. This parameter is not
 affected by the 'EMAILNOTIFY' parameter above; the ASGS Operator will
 always receive these types of emails, even if `EMAILNOTIFY` is set to `no`.
 
-`ASGSADMIN::`
+`ASGSADMIN`
 The ASGS administrator parameter contains one email address, that of the
 ASGS Operator. This address receives an email if the ASGS experiences
 a fatal error; the content of the email is the ASGS log file up to the
@@ -1252,14 +1252,14 @@ configuration file.
 ```
 Definitions
 
-`INITPOST::`
+`INITPOST`
 The initial post processing parameter specifies the name of an executable
 program that the ASGS should run at the start of a forecast. This may
 be used to create directories for the results on an external website.
 To turn off initial post processing, set this parameter to the trivial
 script +null_init_post.sh+, which does nothing.
 
-`POSTPROCESS::`
+`POSTPROCESS`
 The post process parameter specifies the name of an executable program
 that the ASGS should use for in-situ post processing and publication
 of results. See the existing post processing scripts like 'ncfs_post.sh'
@@ -1268,31 +1268,31 @@ the list of arguments that are supplied to this post processing script.
 To turn off post processing, set this parameter to the value +null_post.sh+
 which is a trivial shell script that does nothing.
 
-`POSTPROCESS2::`
+`POSTPROCESS2`
 If a second, separate post processing script is required, it can be
 incorporated using this parameter; the associated executable is run
 by the ASGS after running the executable indicated by the 'POSTPROCESS'
 parameter.
 
-`TARGET::`
+`TARGET`
 The target parameter is specific to the programs in RenciGETools
 package that generate Google Earth (kmz) visualizations; it is used to
 select the target geographical location for the visualizations from
 a predefined list. See the RenciGETools subdirectory (included with
 the ASGS) for details.
 
-`WEBHOST::`
+`WEBHOST`
 The optional web host parameter is useful for specifying the hostname of a machine
 with a webserver that will publish results; output products will be
 transferred via scp to this host, provided that ssh key authentication
 has been configured.
 
-`WEBUSER::`
+`WEBUSER`
 The optional web user parameter specifies the user name on the host 'WEBHOST' that
 should be used in establishing the scp connection between the HPC
 platform where ASGS is running and the remote host.
 
-`WEBPATH::`
+`WEBPATH`
 The optional web path parameter is the full path to the directory where output
 products should be transferred on `WEBHOST`.
 
@@ -1360,7 +1360,7 @@ that performs the desired tasks.
 ```
 Definitions
 
-`ARCHIVE::`
+`ARCHIVE`
 The archive parameter is the name of an executable file that is
 called by the ASGS after all forecast ensemble members are complete
 It is automatically executed in the background (that is, with an ampersand)
@@ -1371,11 +1371,11 @@ input arguments (see `asgs_main.sh` for details). The ASGS expects
 to find the executable program specified by this parameter in the
 'OUTPUTDIR' directory.
 
-`ARCHIVEBASE::`
+`ARCHIVEBASE`
 The archive base parameter represents the full path to the location
 where files should be archived.
 
-`ARCHIVEDIR::`
+`ARCHIVEDIR`
 The archive directory parameter represents the subdirectory of
 `ARCHIVEBASE` where files should be archived. It will be created
 by the ASGS if it does not already exist.
@@ -1443,7 +1443,7 @@ override any of parameter setting previously described in the file.
 
 Definitions
 
-`ENSEMBLESIZE::`
+`ENSEMBLESIZE`
 The ensemble size parameter should be set to the number of different
 forecast runs to be performed after each nowcast. For background
 meteorology (NAM), or for tropical cylcone forcing where only the
@@ -1452,7 +1452,7 @@ be set to 1. For tropical cyclone forecasting where multiple perturbations
 to the base forecast are to be run, the ensemble size should be equal
 to the total number of forecast runs.
 
-`NAME::`
+`NAME`
 The name of the storm is actually used by the storm_track_gen.pl
 script to alter the numerical track characteristics in the fort.22
 file. The script looks for key phrases in the storm name such as
@@ -1460,7 +1460,7 @@ file. The script looks for key phrases in the storm name such as
 key phrases in combination with the PERCENT parameter to develop
 the resulting fort.22 file.
 
-`PERCENT::`
+`PERCENT`
 The percent variation applied to the storm characteristic
 implied by the name of the forecast ensemble member. For
 example, if the NAME is set to "rMaxLarger", and the PERCENT
