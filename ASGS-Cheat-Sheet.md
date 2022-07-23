@@ -2,7 +2,7 @@
 
 Installation and Updating (commands issued in login shell)
 
-| For this                                                                                   | Do this                                                                                                                                                                |                             |
+| For this                                                                                   | Do this                                                                                                                                                                |   Notes             |
 | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
 | Get ASGS from Github                                                                       | `git clone  # public clone remote URLgit clone git@github.com:StormSurgeLive/asgs.git`     # recommended but needs ssh keys |                             |
 | Install ASGS            (interactive)\*Note: this takes a while                           | cd path/to/asgs./init-asgs.sh                               # starts an interactive “wizard”                                                                          |                             |
