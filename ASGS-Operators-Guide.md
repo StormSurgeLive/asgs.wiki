@@ -1260,13 +1260,23 @@ To turn off initial post processing, set this parameter to the trivial
 script +null_init_post.sh+, which does nothing.
 
 `POSTPROCESS`
-The post process parameter specifies the name of an executable program
+The post process parameter specifies a list of an executable program
 that the ASGS should use for in-situ post processing and publication
 of results. See the existing post processing scripts like 'ncfs_post.sh'
 and 'corps_post.sh' for examples. See the code in 'asgs_main.sh' to see
 the list of arguments that are supplied to this post processing script.
 To turn off post processing, set this parameter to the value +null_post.sh+
 which is a trivial shell script that does nothing.
+
+Example,
+
+```
+POSTPROCESS=( createMaxCSV.sh includeWind10m.sh createOPeNDAPFileList.sh opendap_post2.sh )
+
+```
+
+All files are relative to the `$SCRIPTDIR/output` directory.
+
 
 `POSTPROCESS2`
 If a second, separate post processing script is required, it can be
@@ -1342,6 +1352,84 @@ meteorological forcing type, and forecast time were to change.
 
 As stated previously, this is an ad hoc hierarchy. It is subject to change,
 and most likely will change as a set of best practices are developed.
+
+The standard `POSTPROCESS` script to transfer files to a remote host is
+called `opendap_post2.sh`. It's a glorified script for sending files to
+a remote machine using `ssh` and `scp`; but is simply aware of the files
+produced by ASGS and can support a somewhat customized directory structure. 
+
+It is also aware of what remote servers should be used as the target, using
+the `TDS` variable in the configuration file.
+
+The following variables affect the behavior of `opendap_post2.sh`:
+
+`OPENDAPPOST`
+
+This variable is used by `monitoring/logging.sh`; for historical reason
+the logging script that contains logging functions has been coded to
+be aware of what script is being used to upload to remote servers for
+the purposes of supporting THREDDS. The default value is `opendap_post2.sh`.
+
+`POSTPROCESS`
+
+This variable is described above; bit is a bash list of scripts that are
+executed at the successful conclusion of an ADCIRC scenerio.
+
+`TDS`
+
+This variable is a bash list of remote server aliases that are defined
+in a few places. Old servers are defined in `./platforms.sh`. But the
+new method of adding servers uses an entry into the structure under the
+`$SCRIPTDIR/ssh-servers`. Please see the file, `$SCRIPTDIR/ssh-servers/README`
+for information on extending server support.
+
+The aliases are also used with `ssh` and `scp`, which means that they a
+user must also have a properly configured `$HOME/.ssh/config` file that
+includes the alias, username, host/ip address, and path to the ssh private
+key that is used for connecting. An example `ssh` config file is included
+in the base repository, `$SCRIPTDIR/ssh_config`.
+
+`postAdditionalFiles`
+`postExcludeFiles`
+
+These variables may be used in an ASGS config file to add or remove from
+the list of files that will be processed (uploaded) by `opendap_post2.sh`.
+
+Note: `postExcludeFiles` affects any files that may have been added to the
+standard list of files included by `postAdditionalFiles`.
+
+The standard list of files is added by the `POSTPROCESS` script, `createOPeNDAPFileList.sh`.
+It works by adding the following lost of files to a particular scenario's
+`run.properties` file, that looks like:
+
+```
+post.opendap.files : ( fort.15 fort.22 fort.61.nc fort.63.nc maxele.63.nc run.properties al122022.fst bal122022.dat wind10m.fort.74.nc wind10m.maxwvel.63.nc sendNotification /ddnA/work/estrabd/asgs-mikeIII/git/asgs-configs/replay/ec95d-supermike-iii-replay.sh /work/estrabd/asgs2673356/05/cycle.log /work/estrabd/asgs2673356/05/nhcConsensus/scenario.log /work/estrabd/log/ec95d-replay-supermike-iii.asgs-2022-Jul-23-T07:29:47-0500.2673356.log endrisinginun.63.nc everdried.63.nc fort.64.nc fort.68.nc fort.71.nc fort.72.nc fort.73.nc header.csv initiallydry.63.nc inundationtime.63.nc max_data.csv maxinundepth.63.nc maxrs.63.nc maxvel.63.nc minpr.63.nc fort.74.nc maxwvel.63.nc )
+```
+
+`postAdditionalFiles` adds to this list via `post.opendap.additionalFiles` and
+`postExcludeFiles` removes any files listed in `post.opendap.exludeFiles` that
+are also in `post.opendap.files`+`post.opendap.additionalFiles`.
+
+`EMAILNOTIFY`
+`OPENDAPNOTIFY`
+
+`opendap_post2.sh` also sends emails via `asgs-sendmail`. In order to make sure
+notifications `EMAILNOTIFY` must be `yes`; and `OPENDAPNOTIFY` must contain
+a space or comma delimited list of email addresses.
+
+An example of a well defined portion of the ASGS configuration file that is
+set up to upload to a premote server and notify the appropriate parties looks
+like the following,
+
+```
+OPENDAPPOST=opendap_post2.sh
+postAdditionalFiles=( fort.222 my.custom.output.nc /some/full/path/file.ext )  #<~ example, these files are not produced generally
+postExcludeFiles=( fort.22 fort.15 )                                           #<~ files listed just for example, these are usually wanted remotely
+POSTPROCESS=( createMaxCSV.sh includeWind10m.sh createOPeNDAPFileList.sh $OPENDAPPOST )
+EMAILNOTIFY=yes
+OPENDAPNOTIFY="asgs.cera.lsu@coastalrisk.live,asgsnotifications@opayq.com"
+TDS=( lsu_tds )
+```
 
 ## Archiving
 
