@@ -1,6 +1,6 @@
 # ASGS Shell Environment Quick Reference 1.6
 
-Installation and Updating (commands issued in login shell)
+## Installation and Updating (commands issued in login shell)
 
 | For this                 | Do this                                                |   Notes                                                                 |
 | ------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- |
@@ -12,6 +12,7 @@ Installation and Updating (commands issued in login shell)
 | Run a specific "step"    | `./update-asgsh --run-stems "stepA, stepB, etc.."`     |                                                                         |
 | Uninstall Everything     | `./update-asgsh --clean`                               |                                                                         |
 
+## ASGS Interactive Shell Environment 
 
 | For this                 | Do this                                                |   Notes                                                                 |
 | ------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- |
@@ -27,6 +28,7 @@ Installation and Updating (commands issued in login shell)
 | Clone Profile               (interactive)                                                  | asgs (default)> clone profile                             # define config first                                                                                        |                             |
 | Rebuild Profile          (interactive)                                                     | asgs (default)> rebuild profile       # prompts for path to existing config file                                                                                       |                             |
 | See aliases (not in help)                                                                  | asgs (default)> alias -p                                                                                                                                               |                             |
+## Realtime Operator Workflows & Trick
 
 | For this                 | Do this                                                |   Notes                                                                 |
 | ------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- |
