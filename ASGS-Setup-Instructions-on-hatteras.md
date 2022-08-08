@@ -50,7 +50,7 @@
     23. Run asgsh.
     24. Type “run” at the prompt.
         1. If you’d ever like to run a different ASGS build, you can do that by running “load adcirc [build name]” before you attempt to run.
-    25. To detach the process from the console, type “CTRL+A CTRL+D”. The reattach, run “screen -r”.
+    25. To detach the process from the console, type “CTRL+A CTRL+D”. To reattach, run “screen -r”.
         1. If multiple detached processes exist at once, you can run “screen -ls” to specify the one to reattach.
 
 # Miscellaneous Tips:
