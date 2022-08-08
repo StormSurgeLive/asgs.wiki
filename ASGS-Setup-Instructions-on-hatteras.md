@@ -3,7 +3,7 @@
 # Setup Instructions:
     1. Contact Jason Fleming (jason.fleming@seahorsecoastal.com), Rick Luettich (rick_luettich@unc.edu), Zach Cobell (zcobell@thewaterinstitute.org) or other ADCIRC repository contributors for access to https://github.com/adcirc/adcirc if you don’t already have it. Make sure to include your GitHub username.
         1. You will need this in several steps when you try to build ADCIRC. Get the ball rolling now.
-        2. If you plan to have ASGS post forecasts results to THREDDS and also want to email notifications to send when forecasts are posted, you should also ask Jason for an AWS SMTP username and password. See the section on "OPENDAPNOTIFY" below for more specifics. If you're not sure, you can always sort this out later.
+        2. If you plan to have ASGS post forecast results to THREDDS and also want to email notifications to send when forecasts are posted, you should also ask Jason for an AWS SMTP username and password. See the section on "OPENDAPNOTIFY" below for more specifics. If you're not sure, you can always sort this out later.
     2. Set up SSH keys for your GitHub account. GitHub’s documentation currently lives here: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
     3. Navigate to a directory on hatteras in which you’d like to set up your asgs instance.
     4. Run “git clone git@github.com:StormSurgeLive/asgs.git”. This will pull down the latest asgs code from GitHub.
