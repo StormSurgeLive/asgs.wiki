@@ -1,7 +1,7 @@
 ### NOTE: These installation instructions are specific to hatteras and were compiled in August 2022. Specifics will vary server to server and may change over time as well. If you find anything that is incomplete or out of date, please update this guide!
 
 # Setup Instructions:
-    1. Contact Jason Fleming (jason.fleming@seahorsecoastal.com), Rick Luettich (rick_luettich@unc.edu), Zach Cobell (zcobell@thewaterinstitute.org) or other ADCIRC repository contributors for access to https://github.com/adcirc if you don’t already have it. Make sure to include your GitHub username.
+    1. Contact Jason Fleming (jason.fleming@seahorsecoastal.com), Rick Luettich (rick_luettich@unc.edu), Zach Cobell (zcobell@thewaterinstitute.org) or other ADCIRC repository contributors for access to https://github.com/adcirc/adcirc if you don’t already have it. Make sure to include your GitHub username.
         1. You will need this in several steps when you try to build ADCIRC. Get the ball rolling now.
     2. Set up SSH keys for your GitHub account. GitHub’s documentation currently lives here: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
     3. Navigate to a directory on hatteras in which you’d like to set up your asgs instance.
