@@ -34,6 +34,9 @@
             1. FORECASTCYCLE dictates when BACKGROUNDMET forecasts will run (as opposed to just nowcasts to keep the model “hot”). You could set them to run at “00”, for example, for midnight forecasts, or “00,06,12,18”, for forecasts every six hours.
         2. TROPICALCYCLONE=on is your other main forecast option. It dictates that NHC forecasts for the specified STORM and YEAR will be used as inputs to GAHM (NWS = 20) to force the model. Only one of BACKGROUNDMET and TROPICALCYCLE can be on at a time.
         3. OPENDAPNOTIFY are the email addresses that should be sent a notification when files are posted.
+            1. To get emails working via OPENDAPNOTIFY, reach out to Jason Fleming (see step 1) for an AWS SMTP username and password. 
+            2. Copy asgs-global.conf.sample from the main asgs folder to your home directory (i.e. ~) and rename it to "asgs-global.conf". 
+            3. Replace smtp_username and smtp_password with the ones you got from Jason, then save and close the file.
         4. SCENARIOPACKAGESIZE dictates how many forecast scenarios run. It can be any integer from 1 to 10. These specific scenarios are then specified with ENSTORM=[scenario name]. Look at an example to emulate the full syntax.
             1. If the keyword “veer” is part of the scenario name, ASGS will look for another parameter, PERCENT, to dictate how it should adjust the storm track relative to the width of the track cone. PERCENT=100 implies a right edge track, while -100 implies a left edge track.
         5. POSTPROCESS=(script1 script2 … ) allows you to run code after a forecast completes. This can include custom code that you write. 
