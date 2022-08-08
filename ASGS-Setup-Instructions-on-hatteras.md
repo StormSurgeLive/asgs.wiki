@@ -15,7 +15,7 @@
     7. Open ~/.ssh/config. If it doesn’t exist, create it. Copy the contents of [main asgs folder]/ssh_config into the file and then update the variables for renci_tds as appropriate.
         1. As of the writing of these instructions, you should update the username from ncfs to your own username and you should also change the hostname from ht4.renci.org to ht1.renci.org.
         2. IdentityFile should be the private key you created earlier.
-    8. Connect to a computer node via the “sinteractive” command.
+    8. Connect to a compute node via the “sinteractive” command.
         1. You’ll likely want to request a bit of extra time via the “-t HH:MM:SS” flag, since sinteractive processes only last for two hours by default on hatteras and this could definitely take longer than that (e.g. “sinteractive -t 24:00:00”)
         2. If it turns out you’re running out of memory during the install, add the “-m [requested memory in MiB]” flag to the sinteractive call (e.g. “sinteractive -m 4096” to allocate 4 GiB).
     9. Load the Intel compiler and mvapich modules only. 
