@@ -33,6 +33,7 @@
 
 | For this                 | Do this                                                |   Notes                                                                 |
 | ------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- |
+| Download common git repo | `asgs (default) fetch <repo-name>`                     | e.g.,`fetch docs` will put the wiki repo into `$SCRIPTDIR/git/asgs.wiki`|
 | Load Profile             | `asgs (default)> load profile PROFILE-NAME`            |                                                                         |
 | Edit Config              | `asgs (PROFILE-NAME)> edit config`                     |                                                                         |
 | Run ASGS                 | `asgs (PROFILE-NAME)> run`                             |                                                                         |
