@@ -45,7 +45,7 @@
             1. ASGS will look for post-processing scripts in [main asgs folder]/output 
             2. postAdditionalFiles=(file1 file2 … ) allows you to post additional output files to THREDDS than the normal set of output files from ADCIRC.
             3. postExcludeFiles=(file1 file2 … ) lets you prevent files that would normally be posted to THREDDS from being posted
-        6. QSCRIPTTEMPLATE defines the location of your qscript file, which allows you to set parameters related to the ADCIRC job.
+        6. QSCRIPTTEMPLATE defines the name of your qscript file, which you should store in your main asgs folder. The qscript file allows you to set parameters related to the ADCIRC job. A template qscript file, qscript.template, is included in the main asgs folder.
             1. If you're running using a large mesh, you will probably need to increase the memory available to the execution by adding the line "#SBATCH —mem-per-node=[Desired memory, e.g. "2G"]. You can test with various amounts to gauge how much your jobs need.
     16. Enter “define config [name of your configuration file]” at the prompt
     17. Create a scratch directory in which you’d like ASGS to conduct its ADCIRC runs (e.g. /projects/ees/dhs-crc/[username]/asgs). No need to leave ASGSH to do this. This folder will hold all ADCIRC input and output files as well as ASGS-specific files and metadata.
