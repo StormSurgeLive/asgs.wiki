@@ -142,5 +142,5 @@ help make this document and ADCIRC build support in `ASGS` even better!
 
 # References
 
-[^1] https://github.com/StormSurgeLive/asgs/wiki/ASGS-Cheat-Sheet
-[^2] https://github.com/adcirc
+* [^1] https://github.com/StormSurgeLive/asgs/wiki/ASGS-Cheat-Sheet
+* [^2] https://github.com/adcirc
