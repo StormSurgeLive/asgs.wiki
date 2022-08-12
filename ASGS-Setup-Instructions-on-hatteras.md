@@ -3,6 +3,7 @@
 # Setup Instructions:
     1. Contact Jason Fleming (jason.fleming@seahorsecoastal.com), Rick Luettich (rick_luettich@unc.edu), Zach Cobell (zcobell@thewaterinstitute.org) or other ADCIRC repository contributors for access to https://github.com/adcirc/adcirc if you don’t already have it. Make sure to include your GitHub username.
         1. You will need this in several steps when you try to build ADCIRC. Get the ball rolling now.
+        2. If you plan to have ASGS post forecast results to the THREDDS server and also want email notifications to send when forecasts are posted, you should also ask Jason for an AWS SMTP username and password. See the section on "OPENDAPNOTIFY" below for more specifics. If you're not sure you can always sort this out later.
     2. Set up SSH keys for your GitHub account. GitHub’s documentation currently lives here: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
     3. Navigate to a directory on hatteras in which you’d like to set up your asgs instance.
     4. Run “git clone git@github.com:StormSurgeLive/asgs.git”. This will pull down the latest asgs code from GitHub.
@@ -34,12 +35,18 @@
             1. FORECASTCYCLE dictates when BACKGROUNDMET forecasts will run (as opposed to just nowcasts to keep the model “hot”). You could set them to run at “00”, for example, for midnight forecasts, or “00,06,12,18”, for forecasts every six hours.
         2. TROPICALCYCLONE=on is your other main forecast option. It dictates that NHC forecasts for the specified STORM and YEAR will be used as inputs to GAHM (NWS = 20) to force the model. Only one of BACKGROUNDMET and TROPICALCYCLE can be on at a time.
         3. OPENDAPNOTIFY are the email addresses that should be sent a notification when files are posted.
+            1. To get emails working via OPENDAPNOTIFY, reach out to Jason Fleming (see step 1) for an AWS SMTP username and password. 
+            2. If you already have an ~/asgs-global.conf file, make sure it has an "[email]" block in it like the one in the asgs-global.conf.sample file in your main asgs folder. If not, copy that entire block into your asgs-global.conf file.
+            3. If you don't have an ~/asgs-global.conf file, copy asgs-global.conf.sample to your home directory (i.e. ~) and rename it to "asgs-global.conf". 
+            4. Open asgs-global.conf and replace smtp_username and smtp_password with the ones you got from Jason. Save and close the file.
         4. SCENARIOPACKAGESIZE dictates how many forecast scenarios run. It can be any integer from 1 to 10. These specific scenarios are then specified with ENSTORM=[scenario name]. Look at an example to emulate the full syntax.
             1. If the keyword “veer” is part of the scenario name, ASGS will look for another parameter, PERCENT, to dictate how it should adjust the storm track relative to the width of the track cone. PERCENT=100 implies a right edge track, while -100 implies a left edge track.
         5. POSTPROCESS=(script1 script2 … ) allows you to run code after a forecast completes. This can include custom code that you write. 
             1. ASGS will look for post-processing scripts in [main asgs folder]/output 
             2. postAdditionalFiles=(file1 file2 … ) allows you to post additional output files to THREDDS than the normal set of output files from ADCIRC.
             3. postExcludeFiles=(file1 file2 … ) lets you prevent files that would normally be posted to THREDDS from being posted
+        6. QSCRIPTTEMPLATE defines the name of your qscript file, which you should store in your main asgs folder. The qscript file allows you to set parameters related to the ADCIRC job. A template qscript file, qscript.template, is included in the main asgs folder.
+            1. If you're running using a large mesh, you will probably need to increase the memory available to the execution by adding the line "#SBATCH —mem-per-node=[Desired memory, e.g. "2G"]. You can test with various amounts to gauge how much your jobs need.
     16. Enter “define config [name of your configuration file]” at the prompt
     17. Create a scratch directory in which you’d like ASGS to conduct its ADCIRC runs (e.g. /projects/ees/dhs-crc/[username]/asgs). No need to leave ASGSH to do this. This folder will hold all ADCIRC input and output files as well as ASGS-specific files and metadata.
     18. Enter “define scratchdir [scratch directory]” to point ASGS at the directory you just created.
