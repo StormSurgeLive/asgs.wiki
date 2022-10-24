@@ -66,6 +66,9 @@ There is an Issue #1019 to add support for this in `ASGS_LOCAL_DIR`.
 Similarly, the local meshes defined must exist in the local directory under similar
 paths as the officially supported meshes, i.e, `$ASGS_LOCAL_DIR/input/meshes/`.
 
+The rest of the information for adding a new mesh is nearly identical the documentation
+for [adding a new mesh](https://github.com/StormSurgeLive/asgs/wiki/Adding-a-New-Mesh).
+
 When trying to add local mesh support to an ASGS installation that already exists,
 `init-asgs.sh -p path/to/local-assets-dir -x --update-shell` can be used to re-run
 the wizard and to regenerate `./update-asgs` with the proper `ASGS_LOCAL_DIR` set
