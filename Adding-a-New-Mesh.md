@@ -13,4 +13,4 @@ Adding a new mesh to the ASGS consists of the following steps:
 11. Standard form for stations is `lon lat ! stationID ! agency ! description`
 12. Create properties files for the nodal attributes (fort.13), mesh (fort.14), and control (fort.15) files to hold the values of the `sea_surface_height_above_geoid`, general geographic location (`asgs` property), and the wet/dry threshold (`H0`); the nodal attribute value can be discovered by looking at the header for the nodal attributes file, and the wet/dry threshold can be easily determined from the `fort.15` file with the command `grep -i H0 fort.15`
 
-
+Note: These unstructions are useful for adding a locally supported mesh, please see the information on (adding local assets)[https://github.com/StormSurgeLive/asgs/wiki/Adding-Local-Assets].
