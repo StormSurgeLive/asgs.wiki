@@ -16,25 +16,17 @@ See details in the next section.
 # Initializing Local Support
 
 Starting local asset support begins with there being a already in place before
-ASGS is initially built. The general proceedure is:
+ASGS is initially built. The general proceedure is to just run `init-asgs.sh` with
+a flag that tells it where the local assets are to be found:
 
-1. check out ASGS from Github
-2. go into the `asgs` directory,
-
-  `cd ./asgs`
-
-3. copy over local assets
-
-  `cp /path/to/local-asset-dir .`
-
-4. run `init-asgs.sh` with the `-p` option, NOTE: if any local platforms are
+1. run `init-asgs.sh` with the `-p` option, NOTE: if any local platforms are
 defined locally, they will show up in the list:
 
   `./init-asgs.sh -p ./local-asset-dir`
 
-5. install ASGS as documented elsewhere in this wiki
+2. follow wizard to install ASGS as documented elsewhere in this wiki
 
-6. once installed, observe that the `./update-asgs` wrapper contains the environmental
+3. once installed, observe that the `./update-asgs` wrapper contains the environmental
 variable defined from the `-p` option passed, `ASGS_LOCAL_DIR`.
 
 # Adding Local Assets
