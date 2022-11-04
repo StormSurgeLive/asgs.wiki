@@ -22,7 +22,7 @@ a flag that tells it where the local assets are to be found:
 1. run `init-asgs.sh` with the `-p` option, NOTE: if any local platforms are
 defined locally, they will show up in the list:
 
-  `./init-asgs.sh -p ./local-asset-dir`
+  `./init-asgs.sh -p path/to/local-asset-dir`
 
 2. follow wizard to install ASGS as documented elsewhere in this wiki
 
