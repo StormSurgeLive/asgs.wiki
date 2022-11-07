@@ -24,7 +24,7 @@
         2. Run “module avail” to see what your options are. Module names will likely change over time as versions change.
     10. Navigate to the main asgs folder. Run init-asgs.sh and go through the setup instructions.
         1. The defaults should be correct for the most part: hatteras, intel, skip git checkout.
-    11. Wait for init-asgsh.sh to finish. This will take quite a while: potentially a couple of hours.
+    11. Wait for init-asgs.sh to finish. This will take quite a while: potentially a couple of hours.
     12. Run asgsh (still within the main asgs folder) to enter the ASGS Shell.
     13. Run “build adcirc”.
         1. Follow the instructions to select your desired version of ADCIRC.
