@@ -908,6 +908,16 @@ variable river flux data.
 `RIVERDIR` The river directory parameter is the full path to the river flux files on
 the 'RIVERSITE' anonymous ftp site.
 
+#### Atchafalaya
+
+The flow on the Atchafalaya is maintained at the Old River Control Structure (ORCS) such that the flow in the Atchafalaya is 30% of the "latitude" flow, that is, the total flow rate of the Mississippi River upstream of the control structure (the Mississippi receives 70% of the flow). Latitude flow is defined as the total flow in the two rivers, measured in the Atchafalaya at Simmesport and in the Mississippi at Red River landing. The flow percentages (70/30) were set by Congressional statute in 1950 and then reaffirmed in 1954. Details of the history of this control structure can be found in the "Geomorphology and Chronology of Construction Works" section of the following reference:
+
+https://biotech.law.lsu.edu/climate/docs/M53_Old_River.pdf
+
+Discussions are underway to change the ratio to 50/50:
+
+https://www.daily-review.com/news-local/changing-mississippi-flow-down-atchafalaya-could-be-solution-basin-issues
+
 ## Input Files and Templates
 
 The input files and input file templates are used by the ASGS to constuct
