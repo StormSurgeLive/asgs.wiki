@@ -65,3 +65,8 @@ When trying to add local mesh support to an ASGS installation that already exist
 `init-asgs.sh -p path/to/local-assets-dir -x --update-shell` can be used to re-run
 the wizard and to regenerate `./update-asgs` with the proper `ASGS_LOCAL_DIR` set
 without disrupting the local installation.
+
+## Local ADCIRC Patch Sets
+
+This capability is possible, but in flux. For up to date information, please visit
+for [adding or modifying ADCIRC patches](https://github.com/StormSurgeLive/asgs/wiki/ASGS-Compiling-ADCIRC.md).
