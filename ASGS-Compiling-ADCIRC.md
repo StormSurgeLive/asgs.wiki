@@ -10,7 +10,7 @@ a few tips about using the ASGS Shell Environment (`asgsh`)
 as a platform for managing ADCIRC compiling, debugging, and
 development activities.
 
-## Assumptions:
+**Assumptions**:
 
 * This guide assumes ASGS has been installed [^1] and one is able to
 launch the ASGS Shell from the commandline.
@@ -50,6 +50,10 @@ asgs (default-asgs-01)> build adcirc
 --
 ```
 
+It is important to note, that the menu items (except the *custom* option) is listed
+by virtue of existing as a directory inside of `$SCRIPTDIR/patches/ADCIRC`. See the
+following section on adding or modifying ADCIRC patches.
+
 3. Select a `VERSION` by the *name* present in the column or by menu number
 (note: The menu above is subject to change, but is essentially what will be seen.
 Once invoked, a user may specify a menu number or the string under the `VERSION`
@@ -75,6 +79,10 @@ The ADCIRC binaries are located in the directory, `$ADCIRCBASE/work`.
 the build parameters; which can be useful for debugging and tracking experiments.
 `$ADCIRCBASE/asgs-build.sh` contains the *actual* build commands used to compile
 ADCIRC.
+
+# Adding or Modifying ADCIRC Patch Sets
+
+See [Adding and Modifying ADCIRC Patch Sets](https://github.com/StormSurgeLive/asgs/wiki/Adding-and-Modifying-ADCIRC-Patch-Sets).
 
 # Addition Information
 
