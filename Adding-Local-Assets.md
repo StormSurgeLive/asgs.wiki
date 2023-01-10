@@ -5,6 +5,7 @@ Users may add locally maintained resources, that includes:
 * Platforms
 * Meshes
 * Remote file servers (for output)
+* Supported versions of ADCIRC
 
 
 The basic idea is there is a single local directory maintained somehow that
