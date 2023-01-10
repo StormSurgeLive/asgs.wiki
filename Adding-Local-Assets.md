@@ -69,4 +69,4 @@ without disrupting the local installation.
 ## Local ADCIRC Patch Sets
 
 This capability is possible, but in flux. For up to date information, please visit
-for [adding or modifying ADCIRC patches](https://github.com/StormSurgeLive/asgs/wiki/ASGS-Compiling-ADCIRC.md).
+for [adding or modifying ADCIRC patches](https://github.com/StormSurgeLive/asgs/wiki/ASGS-Compiling-ADCIRC).
