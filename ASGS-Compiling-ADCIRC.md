@@ -34,17 +34,19 @@ choices similar to the following:
 asgs (default-asgs-01)> build adcirc
 ||ASGS Supported ADCIRC versions||
 |~~~VERSION~~~~~~~~~~~~~~~~~~~~~~~~~~~~~DESCRIPTION
-|1 ) v53release                        | latest upstream v53                                                |
-|2 ) v53release-adcircpolate           | v53release with experimental adaptive mesh refinement (TACC/ND)    |
-|3 ) v53release-gfortran-10            | v53 with build support for gfortran 10                             |
-|4 ) v53release-gfortran-desktop       | v53 for gfortran 9 on desktop                                      |
-|5 ) v53release-testsuite              | v53 with backported utilities for upstream testsuite               |
-|6 ) v55.01                            | upstream version v55.01                                            |
-|7 ) v55.01-5bc04d6                    | upstream version v55.01 SHA 5bc04d6                                |
-|8 ) v55release                        | short lived "v55release"                                           |
-|9 ) v55release-swan-gfortran          | v55release with build support for gfortran < 10                    |
-|10) v55release-swan-gfortran-10       | v55release with build support for gfortran >= 10                   |
-|11) custom                            | select this option for custom directory                            |
+|1 ) latest-stable                     | Most stable SHA of the upstream development branch (90b399f)       |
+|2 ) latest-upstream                   | Latest upstream development HEAD (bleeding edge)                   |
+|3 ) noaa.stofs.2d.glo.v1.1.0r2        | upstream version tagged, noaa.stofs.2d.glo.v1.1.0r2                |
+|4 ) v53release                        | latest upstream v53                                                |
+|5 ) v53release-adcircpolate           | v53release with experimental adaptive mesh refinement (TACC/ND)    |
+|6 ) v53release-gfortran-10            | v53 with build support for gfortran 10                             |
+|7 ) v53release-testsuite              | v53 with backported utilities for upstream testsuite               |
+|8 ) v55-GLOBAL                        | publicly available ADCIRC v55 (10.5281/zenodo.3911282)             |
+|9 ) v55.01                            | upstream version v55.01                                            |
+|10) v55.01-5bc04d6                    | upstream version v55.01 SHA 5bc04d6                                |
+|11) v55release                        | short lived "v55release"                                           |
+|12) v55release-swan-gfortran-10       | v55release with build support for gfortran >= 10                   |
+|13) custom                            | select this option for custom directory                            |
 --
 ```
 
