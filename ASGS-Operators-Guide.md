@@ -1563,7 +1563,7 @@ an Rmax that is 1.15 times the Rmax of the base NHC official
 forecast stom. The ASGS ignores the PERCENT parameter for ensemble
 members that do not have any key phrases in its NAME.
 
-# Execution
+# Execution Environment
 
 Once the configuration file is ready, the ASGS is ready for execution.
 Because the ASGS is a long running process, it is not advisable start it
@@ -1574,12 +1574,14 @@ from restoring interactive access to the ASGS process when the Operator
 logs back in.
 
 As a result, the preferred mechanism for running the ASGS is through a
-'screen' session. The 'screen' program is a standard utility that allows
-a user to start a shell process, and then "detach" from that process. It
-is then possible to perform other tasks, log out, log back in, etc., without
-the process in the 'screen' session being affected. The Operator can then
-"reattach" to the screen session and regain interactive access to the ASGS
-process.
+a _terminal multiplexer_ application like 'screen'. The 'screen' program
+is a standard utility that allows a user to start a shell process, and then
+"detach" from that process. It is then possible to perform other tasks, log
+out, log back in, etc., without the process in the 'screen' session being
+affected. The Operator can then "reattach" to the screen session and regain
+interactive access to the ASGS process. Another terminal multiplexer program
+that is used instead of 'screen` is `tmux`. It's essentially the same thing
+and provides the same benefits during operational periods.
 
 In order to start a screen session, just type
 ```
