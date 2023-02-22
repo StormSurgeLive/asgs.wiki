@@ -3,7 +3,7 @@
 Jason Fleming <jason.fleming@seahorsecoastal.com>
 v2.0, March 2015, Seahorse Coastal Consulting:
 
-image::figures/SCC_logo.png["Seahorse Coastal Consulting",align="center",link="http://www.seahorsecoastal.com"]
+(image::figures/SCC_logo.png)["Seahorse Coastal Consulting",align="center",link="http://www.seahorsecoastal.com"]
 
 ## Introduction
 
