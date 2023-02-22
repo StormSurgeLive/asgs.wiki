@@ -868,7 +868,7 @@ __END__
 asgs-brew.pl
 
 Note: Most users will do fine by just following the steps here,
- https://github.com/StormSurgeLive/asgs/wiki/ASGS-Cheat-Sheet
+ L<https://github.com/StormSurgeLive/asgs/wiki/ASGS-Cheat-Sheet|https://github.com/StormSurgeLive/asgs/wiki/ASGS-Cheat-Sheet>
 
 =head1 DESCRIPTION
 
