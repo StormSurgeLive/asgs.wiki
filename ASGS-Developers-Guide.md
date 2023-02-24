@@ -245,34 +245,51 @@ forecasts in mode suitable for reporting on the evening news _grin_.
     BACKGROUNDMET=YES           # important to turn this off
     FORECASTCYCLE="00,06,12,18" # in UTC (Z), tells ASGS the NAM forecasts to watch
 
-The get_nam.pl script is used by the ASGS to monitor NCEP's anonymous ftp site
-for newly released output from their NAM (North American Mesoscale) atmospheric
-model. The WRF-NMM (Weather Research and Forecasting, Non-hydrostatic
-Mesoscale Model) is used to produce NAM results.   
+The `get_nam.pl` script is used by the ASGS to monitor NCEP's anonymous ftp site
+for newly released output from their NAM (_North American Mesoscale_) atmospheric
+model. The WRF-NMM (_Weather Research and Forecasting, Non-hydrostatic Mesoscale
+Model_) is used to produce NAM results.
 
 The script accepts the current time of the ADCIRC simulation as input, and
 downloads the latest available NAM data, provided that the latest available
 data is later than the current ADCIRC simulation time. If there are no NAM data
 available that postdate the current ADCIRC simulation time, the script print
-and information message and exits. The calling routine (in asgs_main.sh) then
-retries the download every 60 seconds until new data have been discovered and
-downloaded. 
- 
+and information message and exits. The calling routine (in `asgs_main.sh`)
+then retries the download every 60 seconds until new data have been discovered
+based on the trigger forecasts set via `FORECASTCYCLE`; once detectect, they
+are downloaded and the ADCIRC(+SWAN) forecast is prepared and run (or submitted).
+
+It should be noted that ASGS does not _permute_ the NAM forecasts like it
+does for NHC storm tracks, it provides the surge forecast that complements
+the provided NAM forecasts.
+
+It is also notable that for weak or early tropical systems, ASGS is often run
+in this mode. Once the storm has become more well defined and the NHC has
+started issuing advisories, operational modes are generally switch over to
+the tracks with the internal wind models contained within ADCIRC>
+
 The get_nam.pl script relies on the "wgrib2" executable to perform basic
-sanity checks on the grib2 files that it downloads.
+sanity checks on the grib2 files that it downloads. This executable is built
+and provided within the ASGS Shell Environment during installation, driven by
+`asgs-brew.pl`; which itself is often run via `init-asgs.sh`. More on this
+process will be provided further down in this document.
+
+This script is written in Perl.
 
 #### NAMtoOWI.pl
 
-The NAM output files in grib2 format that were downloaded by get_nam.pl are
-converted into a form that ADCIRC (or ADCIRC+SWAN) can use by the NAMtoOWI.pl
-script. This script uses the wgrib2 utility to extract the sea level u, v, and
-p from the NAM output files (in grib2 format) and produce ascii data files. The
-ascii data are then reprojected from the NAM coordinate system (lambert
-conformal) to the ADCIRC coordinate system (geographic) using the
-awip_lambert_interp executable. A list of points must be provided where the
-reprojected and interpolated data should be calculated. Finally, the
-interpolated data are output in OWI (Ocean Weather Inc) format for use in
-ADCIRC or ADCIRC+SWAN (NWS=12). 
+The NAM output files in grib2 format that were downloaded by `get_nam.pl` are
+converted into a form that ADCIRC (or ADCIRC+SWAN) can use by the `NAMtoOWI.pl`
+script. This script uses the `wgrib2` utility to extract the _sea level u_,
+_v_, and _p_ values from the NAM output files (in grib2 format) and produce
+ascii data files. The ascii data are then reprojected from the NAM coordinate
+system (_lambert conformal_) to the ADCIRC coordinate system (geographic)
+using the `awip_lambert_interp` executable. A list of points must be provided
+where the reprojected and interpolated data should be calculated. Finally,
+the interpolated data are output in OWI (Ocean Weather Inc) format for use in
+ADCIRC or ADCIRC+SWAN (`NWS=12`).
+
+This script is written in Perl.
 
 #### get_flux.pl
 
@@ -286,75 +303,115 @@ into account the current time in the ADCIRC simulation and the files that are
 currently available on the remote ftp site when constructing the flux boundary 
 condition file that ADCIRC will actually use.
 
+In `$ASGS_CONFIG`, the setting used to turn this on or off is,
+
+    VARFLUX
+
+There are are additional settings contained in `config/mesh_defaults.sh` that
+control how `asgs_main.sh` handles this portion of configuring ADCIRC and
+preparing input data and handling resulting output files:
+
+    RIVERINIT
+    RIVERFLUX
+    HINDCASTRIVERFLUX
+
+This script is written in Perl.
+
 #### queue script generators
 
-The ASGS supports many HPC platforms, and it seems that each one is different
-from the others and has its own idiosyncracies. As a result, there are a number
-of queue script generation scripts, including erdc.pbs.pl, loadleveler.pl,
-queenbee.pbs.pl, ranger.serial.pl, ranger.sge.pl, and tezpur.pbs.pl. Although
-there are different scripts for different platforms, they are broadly similar,
-in that they all use a template approach ... a working queue script has
-"blanks" inserted for parameters that will change for different simulation runs
-and then a script is written (often cloned from one of the existing ones) that
-simply fills in the blanks according to the command line arguments. 
+The ASGS supports many HPC platforms, and it can be assumed that each one is
+different from the others and has its own idiosyncracies. As a result, ASGS
+employs a level of abstraction for generating queue scripts that involves
+templates and a Perl script.
+
+It is sufficient for this section to simply point out that the one may change
+both the template used and the userland executable that is used to generate
+the queue script:
+
+    QSCRIPTGEN=qscript.pl             # assumes it is in $SCRIPTDIR
+    QSCRIPTTEMPLATE=qscript.template  # also assumes this template is located in $SCRIPTDIR
+
+Often the most expedient way to deal with a local queuing or batch submission
+system is to copy `qscript.template`, modify it to ones needs, and explicitly
+set `QSCRIPTTEMPLATE` to the new template inside of the configuration file,
+`$ASGSC_CONFIG`.
+
+The default script is written in Perl.
 
 ### Additional User Defined Files
 
-- `$HOME/ssh/config`
+- `$HOME/.ssh/config`
+
+ASGS uses `ssh`, `scp`, and things that use those (like `rsync`) quite a
+bit. They are also very useful to anyone creating their own scripts to use
+with an ASGS _run_. Therefore, ASGS relies heavily on `ssh`'s ability to use
+`$HOME/.ssh/config` creating host aliases that define any aspect of a connect
+that can be provided via commandline. Therefore, it is critical to note and
+understand the importance a well defined `$HOME/.ssh/config` file plays. This
+file comes up in any discussions related to defining remote hosts that are
+used. For example, consider this remote server is registered with ASGS for
+use as a `TDS` server for sending post run files to a remote server:
+
+    #!/usr/bin/env bash
+    
+    THREDDSHOST=chg-1.oden.tacc.utexas.edu # WWW hostname for emailed links
+    OPENDAPHOST=tacc_tds3                  # alias in $HOME/.ssh/config
+    OPENDAPPORT=":80"                      # ':80' can be an empty string, but for clarity it's here
+    OPENDAPPROTOCOL="http"
+    DOWNLOADPREFIX=/asgs
+    CATALOGPREFIX=/asgs
+    OPENDAPBASEDIR=/hurricane
+
+(the entire file can be seen at https://github.com/StormSurgeLive/asgs/blob/master/ssh-servers/tacc_tds3.sh)
+
+Implied above is that an alias has been created in `$HOME/.ssh/config`. Doing
+so greatly simplifies ASGS' ability to deal with remote hosts.
+
+A sample `.ssh/config` file is provided in the main repository.
 
 - `$HOME/asgs-global.conf`
 
+This script is positioned to be used for a variety of settings, but it is most
+handly for defining credentials for any external services that ASGS uses.
+
+For example, ASGS comes with its own _sendmail_ program used to send email, since
+the mail environment on host machines can't be assumed. `bin/asgs-sendmail`,
+for example, reads SMTP host information from `$HOME/asgs-global.conf`.
+
+A sample sample `asgs-global.conf` file is provided in the main repository.
+
 - `$HOME/.asgsh_profile`
+
+This file acts as `$HOME/.profile` or `$HOME/.bashrc` is intended to act, but
+for `asgsh` - the command used to enter into the ASGS Shell Environment. It is
+not required, but often is used to define things that will be common across
+all `asgsh` sessions. For example, variables used to manage access to batch
+processing queues:
+
+    ACCOUNT
+    QUEUENAME
+    SERQUEUENAME
+    GROUP
 
 ### config
 
-The "config" subdirectory contains sample configuration files to illustrate
-the changes to be made for various situations. 
+The "config" subdirectory contains default values for a varienty of essential
+capabilities (e.g., _I/O_) and resources (e.g., _ADCIRC meshes_) required
+by ASGS.
 
-#### config/asgs_config_irene_garnet_ec95d.sh
+This directory once contained an archive of `$ASGS_CONFIG` files, but these
+have since been moved to their own repository:
 
-This is a sample configuration file that sets the ASGS up to run hurricane
-Irene on the Garnet machine at ERDC using the small ec95d mesh. 
-
-#### config/asgs_config_irene_swan_garnet_r3.sh
-
-This sample configuration file illustrates the settings required for
-the ASGS to run hurricane Irene with SWAN coupling on the Garnet machine
-at USACE ERDC using the FEMA R3 mesh for the US mid-Atlantic coast.
-
-#### config/asgs_config_irene_swan_river_br_ncv6b.sh
-
-During hurricane Irene, this sample configuration file was used in North
-Carolina to run the ASGS on the Blueridge Dell linux cluster at RENCI with SWAN
-coupling on the NC v6b mesh.  
+  https://github.com/StormSurgeLive/asgs-configs
 
 ### doc
 
-This directory contains documentation for the ASGS, as described in the following
-subsections.
+The contents of this directory have since been moved to the Wiki hosted at
+Github,
 
-#### ASGS Operators Guide
+  https://github.com/StormSurgeLive/asgs/wiki
 
-ASGSOperatorsGuide.html (and its source document ASGSOperatorsGuide.txt) 
-provide an overall view of the ASGS code, along with a description of how
-to configure the system to perform the desired type of simulations, and 
-how to run the ASGS. 
-
-#### ASGS Developers Guide
-
-ASGSDevGuide.html (and its source document ASGSDevGuide.txt) provides information
-to ASGS installers and developers to help with understand the structure and
-function of each piece in the project, and provides a set of step-by-step 
-installation instructions.
-
-#### Man Pages
-
-Manual pages have been developed for some of the ASGS component programs,
-mainly as a way of providing a reference to the meaning of the command line
-options. Man pages are currently available for the following programs: 'adcirc'
-(which includes 'padcirc' and 'padcswan'), 'adcprep', 'aswip',
-'nhc_advisory_bot.pl', and 'storm_track_gen.pl'.  The content and number of
-these manual pages will continue to grow over time.
+XXXXXXXXXXXXXXXXXX
 
 #### README Files
 
