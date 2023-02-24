@@ -7,71 +7,132 @@ v2.0, March 2015, Seahorse Coastal Consulting:
 
 ## Introduction
 
-The ADCIRC Surge Guidance System (ASGS) is a portable, transportable,
-geographically agnostic software system for generating storm surge and wave
-guidance from ADCIRC + SWAN in real time on high resolution grids. 
+The ADCIRC Surge Guidance System (ASGS) is a portable, geographically agnostic
+software system for generating storm surge and wave guidance from ADCIRC +
+SWAN in real time on high resolution grids.
 
-It derives meteorological forcing either from gridded wind fields (e.g., NCEP’s
-NAM model) or, for tropical cyclones, from a parametric wind / pressure model
-using storm parameters extracted from the text of the National Hurricane
-Center's Forecast/Advisories.  
+It derives meteorological forcing either from gridded wind fields (e.g.,
+NCEP’s NAM model) or, for tropical cyclones, from a parametric wind /
+pressure model using storm parameters extracted from the text of the National
+Hurricane Center's Forecast/Advisories.
 
-For tropical cyclones the system is also configured to run a mini-ensemble of
+For tropical cyclones the system is also configured to run an ensemble of
 storms comprised of a predefined set of perturbations to the NHC’s consensus
-forecast. The ASGS can be configured to accept river flow forecasts as input as
-well. 
+forecast. The ASGS can be configured to accept river flow forecasts as input
+as well.
 
 The system runs successfully on a wide range of high performance computing
-platforms including Ranger at the Texas Advanced Computing Center (Univ Texas),
-Diamond, Jade and Sapphire at the US Army Corps of Engineers Engineering
-Research and Development Center, QueenBee and Tezpur at LONI and LSU, and
-several HPC platforms / clusters at the University of North Carolina at Chapel
-Hill.  The ASGS has been run on several grids covering the western North
-Atlantic, Caribbean Sea and Gulf of Mexico with high resolution areas in the
-northern and western Gulf of Mexico, in North Carolina and in
-Maryland/Virginia.
+platforms including those at the Texas Advanced Computing Center (Univ Texas),
+the US Army Corps of Engineers Engineering Research and Development Center
+(ERDC), LONI and LSU, and several HPC platforms / clusters at the University
+of North Carolina at Chapel Hill.
 
-This document provides (a) a tour of the source, with brief explanations of the
-function of each major source code file; (b) installation requirements and
-procedure; (c) details of the vortex meterological model embedded in ADCIRC;
-(d) the guidelines that ADCIRC Surge Guidance System developers should use when
-developing new code for ASGS and its related utilities; and (e) a short
-tutorial for Subversion (svn), the version control software that we use to
-coordinate development and ease the task of merging in new features.
+The ASGS has been run on several grids covering the western North Atlantic,
+Caribbean Sea and Gulf of Mexico with high resolution areas in the northern
+and western Gulf of Mexico, in North Carolina and in Maryland and Virginia.
 
-## Guided Tour
+This document provides (i) a tour of the source, with brief explanations of
+the function of each major source code file; (ii) installation requirements and
+procedure; (iii) details of the vortex meterological model embedded in ADCIRC;
+(iv) the guidelines that ADCIRC Surge Guidance System developers should use
+when developing new code for ASGS and its related utilities; and (v) a short
+summary of the development workflow employed by ASGS on Github.
 
-The following is a list of directories and files that are provided 
-with the ASGS along with a description of their purpose and function. 
+## The ASGS Shell Environment
 
-### base
+To improve portability and ease development efforts directed towards supporting
+a variety of platforms, the _ASGS Shell Environment_ was introduced. The best
+way to description of this is to say it's a virtual environment on top of one's
+existing user environment. This is accomplished by providing a _shell_, called
+`asgsh`, that implements all the necessary environmental adjustments. It is
+built on top of the existing environment, but through the shell replaces the
+user's environment for the entirety of the interactive session in `asgsh`. This
+is as opposed to something like _modules_ that attempts to augment the current
+environment.
 
-The root of the ASGS directory structure contains the scripts that provide 
-the main features of the ASGS. 
+The ASGS Cheatsheet (add link) is the primary summary of commands any operator
+or user of ASGS should study to get an idea of how to set up ASGS and fire up
+an instance of `asgsh`. More information on this environment is also available
+in the ASGS Installation (add link) document that covers the details of the
+main installer script, `asgs-brew.pl`. More information on the installer is
+contained in the section later on _Porting_.
+
+### A Note About the Software Environment and Programming Language Decisions 
+
+ASGS is written primarily as a combination of _Bash_, _Perl_, and _Fortran_.
+There is a smattering of other languages represented throughout, but anyone
+who is reading this should be comfortable with this fact before continuing.
+The decision to use this software _stack_ has served the project very well over
+nearly two decades and has resulted in the saving of lives, property, and
+precious time during real life storms where the ability to make decisions
+quickly and accurately is the priority.
+
+For more information on this aspect of ASGS development, please view the file,
+`$SCRIPTDIR/DESIGN-DESCRIPTION`.
+
+## The Guided Tour
+
+The following is a list of directories and files that are provided with the
+ASGS along with a description of their purpose and function.
+
+### base directory - `$SCRIPTDIR`
+
+The _root_ of the ASGS directory structure contains the scripts that provide
+the main features of the ASGS.
+
+When ASGS is installed, the base directory is recorded an stored in the ASGS
+Shell Environment (`asgsh`) in the environmental variable, `$SCRIPTDIR`. This
+directory is the literal _base_ of operations, not just the install root of
+ASGS. Operators should become familiar with the shortcut used to `cd` to this
+directory from anywhere on the file system while under `asgsh`; this shortcut,
+`sd`.
 
 #### asgs_main.sh
 
-The actual script that is executed to activate the ASGS is called asgs_main.sh.
-Its main function is to perform a hindcast if needed, then move to a
-nowcast/forecast loop. It contains code that controls the preparation of new
-runs, sets up computational jobs, submits them, and monitors them. It also
+This file is a Unix shell script, written in _bash_.
+
+The that is executed to activate the ASGS is called asgs_main.sh. It is usually
+not run directly, but if `$ASGS_CONFIG`, then the ASGS Shell Environment provides
+the `run` command that is equivalent to, `./asgs_main.sh -c $ASGS_CONFIG`.
+
+`asgs_main.sh`'s main function is to perform a hindcast if needed, then move
+to a nowcast/forecast loop. It contains code that controls the preparation of
+new runs, sets up computational jobs, submits them, and monitors them. It also
 contains a small section that contains conditionally executed system-specific
 configuration information.
 
-All the code that actually does the specialized work, e.g., downloading
-meteorological data, constructing control files, generating visualizations of
-results, etc., is contained in modular external scripts.  
+All of the code that actually does the specialized work, e.g., downloading
+meteorological data, constructing control files, generating visualizations
+of results, etc., is contained in an array of external scripts. Some of these
+scripts are hard-coded into `asgs_main.sh`, some are defined via environmental
+variable (e.g., `$QSCRIPTGEN`), and some defined as a member of a set of tools
+that are run at well defined _hook_ points in the execution life cycle of the
+`asgs_main.sh` script (e.g., `$POSTPROCESS`). How these scripts and external
+tools are wired into `asgs_main.sh` has everything to do with practical need
+mostly devoid of non-practical development ideologies.
 
 The asgs_main.sh script is the most central and most important one in the
-ASGS.
+ASGS. However, it should be noted that the script is focused very narrowly on
+driving the original purpose of ASGS, the coupling of ADCIRC and SWAN during
+real life tropical or cyclonic storm events.
+
+The following sections describe scripts that required by `asgs_main.sh`,
+in order of importance. But all are required in one way or another.
 
 #### control_file_gen.pl
 
+This script, as the extension suggests, is written in Perl.
+
+ADCIRC uses a file named `fort.15` to define configurations for the model
+runs. SWAN uses a similar file named, `fort.26`. The _fort_ part of the names
+of these files comes from the default file naming scheme employed by Fortran
+programs, which ADCIRC and SWAN both are.
+
 The ADCIRC fort.15 and SWAN fort.26 (run control) files are generated by
-control_file_gen.pl. This script accepts a wide array of input arguments that
-describe the sort of run the Operator has configured, including the use of
-tidal forcing, wave coupling, time step size, desired output file format (ascii
-vs netcdf), and many others. 
+control_file_gen.pl. This script accepts a wide array of input arguments
+that describe the sort of run the Operator has configured, including the use
+of tidal forcing, wave coupling, time step size, desired output file format
+(ascii vs netcdf), and many others.
 
 Other input arguments to this script provide state information, e.g., whether
 the model is to be hotstarted, the current simulation time, the advisory 
@@ -84,7 +145,12 @@ generating tides, etc) and the already-generated meteorological forcing files
 (if any) and produces control files for ADCIRC or ADCIRC+SWAN along with
 metadata in the run.properties file.  
 
-This is the 2nd most important script in the ASGS (after asgs_main.sh). 
+Variables used throughout the execution of ASGS related to control file generation
+are:
+
+  CONTROLTEMPLATE
+  CONTROLTEMPLATENOROUGH
+  CONTROLPROPERTIES
 
 #### get_atcf.pl
 
