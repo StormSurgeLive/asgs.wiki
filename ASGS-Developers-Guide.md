@@ -189,7 +189,7 @@ below for more details on this format, including a link to the online documentat
 
 #### nhc_advisory_bot.pl
 
-The `nhc_advisory_bot.pl` script takes the HTML file created by 1get_atcf.pl`
+The `nhc_advisory_bot.pl` script takes the HTML file created by `get_atcf.pl`
 script and parses  the forecast block for all the information required to write
 an ATCF formatted forecast file ("OFCL"). It then generates the ATCF formatted
 file with the forecast parameters; this file could be used directly by one of
