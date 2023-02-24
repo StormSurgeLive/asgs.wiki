@@ -369,6 +369,9 @@ so greatly simplifies ASGS' ability to deal with remote hosts.
 
 A sample `.ssh/config` file is provided in the main repository.
 
+More information on `.ssh/config` set up may be read in the `READMEs` directory
+of the ASGS repository.
+
 - `$HOME/asgs-global.conf`
 
 This script is positioned to be used for a variety of settings, but it is most
@@ -379,6 +382,9 @@ the mail environment on host machines can't be assumed. `bin/asgs-sendmail`,
 for example, reads SMTP host information from `$HOME/asgs-global.conf`.
 
 A sample sample `asgs-global.conf` file is provided in the main repository.
+
+More information on email set up may be read in the `READMEs` directory of the
+ASGS repository.
 
 - `$HOME/.asgsh_profile`
 
@@ -411,16 +417,6 @@ Github,
 
   https://github.com/StormSurgeLive/asgs/wiki
 
-XXXXXXXXXXXXXXXXXX
-
-#### README Files
-
-Two README Files are available, one for the asymmetric (NWS=9) and one for the
-configurable asymmetric (NWS=19) vortex meteorological models that are embedded
-in ADCIRC. These were written as initial documentation to provide the salient
-information about these models, and will be absorbed into the other types of
-documentation listed above over time. They will eventually be removed. 
-
 ### input
 
 The input subdirectory contains the input files (mesh files, nodal attributes
@@ -429,37 +425,27 @@ dynamically generated queue scripts. It also contains the ptFile_gen.pl script
 for generating a set of points for reprojecting NAM data into geographic
 projection. 
 
-### logs
-
-This subdirectory is meant for storing the log files that the ASGS generates
-during execution. The Operator should change to this subdirectory before 
-executing the ASGS. 
-
 ### output
 
 The output subdirectory contains all the routines that can be used
 when dealing with output and post processing. The code in this subdirectory
 can be categorized as follows:
 
-* Notification via email that new results are available: cera_notify.sh,
-ncfs_cyclone_notify.sh, ranger_notify.sh, corps_cyclone_notify.sh,
-ncfs_nam_notify.sh, ranger_parttrack_notify.sh, corps_nam_notify.sh, notify.sh.
+* Notification via email that new results are available, e.g., `cera_notify.sh`
 
-* File format transformations and conversions: asgsConvertR3ToNETCDF.pl,
-asgsConvertToNETCDF.pl, station_transpose.pl. 
+* File format transformations and conversions: `asgsConvertR3ToNETCDF.pl`,
+`asgsConvertToNETCDF.pl`, `station_transpose.pl`.
 
-* Controlling the generation of line plots, contour plots, images, etc.:
-ncfs_post.sh, part_track_post.sh, ranger_post.sh, post.sh, corps_post.sh,
-part_track_post_new.sh, r3_post.sh, asgsCreateKMZs.sh.
+* Controlling the generation of line plots, contour plots, images, etc.
 
-* Posting results files to other locations over the network: corps_post.sh, 
-asgsConvertR3ToNETCDF.pl. 
+* Posting results files to other locations over the network: `opendap_post2.sh` 
 
-* Archiving of results: ncfs_archive.sh, ranger_archive.sh.
+* Archiving of results
 
 #### output/PartTrack
 
-This subdirectory contains infrastructure for performing particle tracking post processing. 
+This subdirectory contains infrastructure for performing particle tracking post
+processing. 
 
 #### output/POSTPROC_KMZGIS
 
@@ -468,26 +454,86 @@ and GIS shape files. Much of the underlying technology was developed by RENCI.
 
 #### output/TRACKING_FILES
 
-
-This subdirectory contains infrastructure for performing particle tracking post processing. 
+This subdirectory contains infrastructure for performing particle tracking post
+processing. 
 
 ### PERL
 
-The PERL subdirectory contains the DateCalc perl module that is used for
-date math during execution, particularly for preparation of control files
-and meteorological forcing files. 
+ASGS installs its own Perl environment via `perlbrew`, an open source too
+that is meant for creating and maintaining fully isolated Perl installations
+(which includes the familiar utilities as well as installed Perl modules).
+
+Any Perl modules that are available on CPAN are installed when ASGS is installed,
+other modules that are needed can be installed via the `cpanm` utility that
+is also installed when ASGS installs its own `perl`.
+
+The `./PERL` directory in the main ASGS repository is meant for including any
+Perl modules that are not available on CPAN. The number of custom Perl modules
+distributed in this way is limited, but there are some.
+
+For the Perl literate, the `$SCRIPTDIR/PERL` directory is available to the
+Perl environment installed under `asgsh` via the `PERL5LIB` environmental
+variable. This means that scripts writting under the `asgsh` environment can
+directly `use` any module that is distributed with ASGS without any need to
+manipulate the `@INC` directory either via `use lib` or explicitly.
+
+### platforms
+
+ASGS has a well developed method of adding new platforms to support. The
+platforms distributed with ASGS are considered _officially_ supported. New
+platforms are usually added when a major site used operationally gets a new
+HPC machine (e.g., TACC or LSU/LONI). It is a fairly straightforward process
+to _port_ ASGS to new machines, but does benefit from experience.
+
+This directory contains all supported platforms using the new method. There
+are some legacy platforms still maintained in the `platforms.sh` file; but any
+new ones should be added in the `./platforms` directory. In this directory,
+a `README` that describes the process of adding a platform exists.
+
+There is also information on how one may define their own set of platforms
+locally, which is done when installing ASGS for the first time using
+`init-asgs.sh`'s `-p` option.
+
+### ssh-servers
+
+ASGS also has a well developed method for adding new remote machines that are
+meant to be targets for uploading the results of model runs. The `ssh-servers`
+directory contains a description of this process in the `README` file. Unlike the
+`platforms` directory, there is no support for pointing to _local_ remote server
+definitions; but if this is ever requested we will likely be happy to add it.
+
+Please note, it is critical that the `$HOME/.ssh/config` file also contain an
+_alias_ for any machines that are used by ASGS. Using `ssh`'s native capability
+to manage a variety of hosts and their settings (including actual ip or host
+addres and usernames) greatly reduces the code complexity in the scripts that
+deal with getting input data and posting output data.
 
 ### tides
 
-The tides subdirectory contains code and data for dynamically 
-providing nodal factors and equilibrium arguments for simulations
-that include tidal forcing. It also has infrastructure for setting
-tidal boundary conditions. 
+The tides subdirectory contains code and data for dynamically providing nodal
+factors and equilibrium arguments for simulations that include tidal forcing. It
+also has infrastructure for setting tidal boundary conditions.
 
 ## Installation
 
+For a supported platform, it is strongly recommended that the `./init-asgs.sh`
+script be used. Efforts have been made to make this support most common HPC
+installations known for hosting ASGS. We will add support for a platform by
+request provided access to the platform is provided for testing. ASGS also
+provides a way for sites to maintain their own set of supported platforms via
+`init-asgs.sh`'s `-p` option. See the section on the `platforms` directory
+above for more information on that. Efforts have also been made to support
+Ubuntu and Debian based Linux environments, this is typically conidered to
+be _desktop_ or _docker_ mode. It's not perfect, mainly because most known
+users are on the supported platforms. We will address any issues related to
+Ubuntu or Debian relatively quickly.
+
+The rest of this section is retained more for the quality and depth of
+information, even though reference to platforms is rather dated. It is still
+a good overview of the considerations involved in platform support.
+
 The list of requirements for deployment of the ASGS at a new high performance
-computing facility is as follows: 
+computing facility is as follows:
 
 ### Hardware Requirements 
 
@@ -536,6 +582,14 @@ requirements becomes much longer, including GMT, ImageMagick, ghostscript,
 gnuplot and RenciGETools and all their dependencies.
 
 ### Installation Step-by-Step
+
+Note: The following if more for historical and background information. Now
+it is strongly recommended one uses `./init-asgs.sh` to install ASGS. For
+a more modern treatment of the steps involved in installing ASGS, please
+inspect the internal documentation and code present in the main installer
+script called by `./init-asgs.sh`, `cloud/general/asgs-brew.pl`.
+
+***Historical Steps***
 
 * Determine if your platform already meets the requirements listed in the
 previous two sections. If not, the unfulfilled requirements must be resolved. 
@@ -609,6 +663,14 @@ found in the ASGS Operators Guide (in 'doc/ASGSOperatorsGuide.html').
 
 ### Pioneering
 
+Note: This section is also preserved for historical interest, there is
+valuable insights to be gained by reading this section. _Pioneering_ has
+made way to _Porting_, and this can be done pretty efficielty these days
+by someone who is experienced with the ASGS code base. Anyway may recommend
+platform support. However we require machine access, at least for a short
+while to do the work. ASGS also supports privately maintained platform
+support via `./init-asgs.sh`'s `-p` option.
+
 The term 'Pioneering' is used to refer to the process of installing and
 running the ASGS on an HPC system where it has never run before. Because
 the ASGS is not specific to any particular type of HPC system, it is not 
@@ -645,28 +707,44 @@ These differences will be described more fully in each of the sections below.
 
 #### Compilers
 
+Note: ASGS officially supprts 2 compilers: `gfortran` (< 10.0) and the _Intel
+Compiler Suite_. Other sets of compilers may be supported, but with all of the
+platforms where ASGS runs, there seem to be the two options available. Compiler
+support is something that takes work, but is not impossible. If needed, create
+an issue on the Github issue tracker, and the developers will consider it;
+especially if monetary or _in kind_ support is offered. Access to the machine
+environment will definitely be required for a time.
+
 The issue of compilers and compiler versions generally comes up with ADCIRC,
-rather than the ASGS itself. The first step in moving ASGS to a new system is
-to put ADCIRC on that system and compile 'adcprep', 'adcirc', 'padcirc',
+rather than the ASGS itself. The first step in moving ASGS to a new system
+is to put ADCIRC on that system and compile 'adcprep', 'adcirc', 'padcirc',
 'padcswan', 'aswip' and 'hstime'. ADCIRC supports a wide variety of compilers,
 but different HPC platforms have different compilers, and different compilers
 balk at different things. In contrast, the Fortran utilities required by the
-ASGS are generally easy to compile with just about any Fortran compiler. 
+ASGS are generally easy to compile with just about any Fortran compiler.
 
 #### NetCDF
+
+Note: ASGS installs its own NetCDF and HDF5 libraries; this is required to
+properly manage the fundamental requirements ADCIRC (and SWAN) place on these
+libraries. The following information is relevant, but historical.
 
 The NetCDF libraries that are installed on HPC systems varies widely; some
 systems don't have it at all, while others have it installed in a directory
 that you have to have in your PATH to get things to compile and run, while
 others use a "module" system that requires the right modules to be loaded to
-compile and/or run programs with NetCDF. 
+compile and/or run programs with NetCDF.
 
-If the PATH, LD_LIBRARY_PATH, or module state has to be set in a particular way
-to get NetCDF programs to run interactively, these settings will probably have
-to be duplicated in the queue scripts generated by the ASGS, which leads us to the next
-section. 
+If the PATH, LD_LIBRARY_PATH, or module state has to be set in a particular
+way to get NetCDF programs to run interactively, these settings will probably
+have to be duplicated in the queue scripts generated by the ASGS, which leads
+us to the next section.
 
 #### Job Submission 
+
+Note: This detailed section contains historical references, but is relevant
+to how ASGS has traditionally approached handling the variety of batch user
+systems present on large institutional HPC resources.
 
 The main difference between different HPC platforms that is relevant to the
 ASGS is the machine-specific way in which jobs are submitted for execution. 
@@ -773,8 +851,9 @@ had a habit of intermittently rejecting valid compute jobs
 that is, on the login node if running on an HPC machine, or (more likely) on
 the command line, if running on a desktop or laptop
 
-
 #### Results Transmission
+
+XXXXXXXXXXXX
 
 The transmission of results to end users is considered part of the post
 processing in the ASGS. Different ASGS installations will vary widely on the
