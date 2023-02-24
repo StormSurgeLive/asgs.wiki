@@ -147,46 +147,53 @@ generating tides, etc) and the already-generated meteorological forcing files
 (if any) and produces control files for ADCIRC or ADCIRC+SWAN along with
 metadata in the run.properties file.  
 
-Variables used throughout the execution of ASGS related to control file generation
-are:
+Variables used throughout the execution of ASGS related to control file generation,
+used by `asgs_main.sh`, are:
 
     CONTROLTEMPLATE
     CONTROLTEMPLATENOROUGH
     CONTROLPROPERTIES
+
+These variables are usually defined for each mesh used, most often in the
+file, `config/mesh_defaults.sh`. A user defined configuration file almost never
+needs to define these directly.
 
 #### get_atcf.pl
 
 The get_atcf.pl script is used by the ASGS to monitor the RSS feed from the
 National Hurricane Center for new Forecast/Advisories and to download the
 latest advisory the moment it becomes available. It does this by parsing the
-xml file posted on the RSS feed, and when the advisory number has been updated
-by the NHC, get_atcf.pl follows the link to the html file containing the actual
-advisory information. 
+posted RSS XML file, and when the advisory number has been updated by the NHC,
+get_atcf.pl follows the link to the HTML file containing the actual advisory
+information that gets extracted.
 
-After downloading a new Forecast/Advisory from the National Hurricane Center 
-website, the script then downloads the latest hindcast (BEST track) file
-for the same storm from NHC's anonymous ftp site. Both these files are required
-for generating an ADCIRC fort.22 (meteorological forcing) file. 
+After downloading a new Forecast/Advisory from the National Hurricane Center
+website, the script then downloads the latest hindcast (_BEST_ track) file, a
+`.dat` file containing observational records in the ATCF fixed-column format,
+for the same storm from NHC's anonymous ftp site. To be clear, he BEST track
+(`.dat`) is not a forecast. Both these files are required for generating an
+ADCIRC `fort.22` (meteorological forcing) file.
 
-Once a forecast is complete, and the next advisory has not yet been posted, the
-script waits 60 seconds before checking the RSS site again. It will continue
-checking every 60 seconds until the next advisory is posted. 
+Once a  ADCIRC forecast is complete, and the next advisory has not yet been
+posted by the NHC, the script waits 60 seconds before checking the RSS site
+again. It will continue checking every 60 seconds until the next advisory is
+posted by the NHC.
 
 The script is called get_atcf.pl because the so-called BEST track file format
 (that describes the files that the script downloads from the anonymous ftp
 site) was designed by the Automated Tropical Cyclone Forecasting system (ATCF).
 Please see the section below that discusses the ADCIRC parametric vortex models
-below for more details on this format, including a link to the online
-documentation. 
+below for more details on this format, including a link to the online documentation. 
 
 #### nhc_advisory_bot.pl
 
-The nhc_advisory_bot.pl script takes the html file downloaded by get_atcf.pl
-script and parses out all the information required to write an ATCF formatted
-forecast file ("OFCL"). It then generates the ATCF formatted file with the
-forecast parameters; this file could be used directly by one of ADCIRC's
-internal parametric vortex models, but the ASGS subjects it to further
-processing as described below.  
+The `nhc_advisory_bot.pl` script takes the HTML file created by 1get_atcf.pl`
+script and parses  the forecast block for all the information required to write
+an ATCF formatted forecast file ("OFCL"). It then generates the ATCF formatted
+file with the forecast parameters; this file could be used directly by one of
+ADCIRC's internal parametric vortex models, but ASGS uses the official OFCL
+file for an additional step below, to generate the track permutations required
+by the specification in the `$ASGS_CONFIG` file.
 
 #### storm_track_gen.pl
 
@@ -259,6 +266,14 @@ in that they all use a template approach ... a working queue script has
 "blanks" inserted for parameters that will change for different simulation runs
 and then a script is written (often cloned from one of the existing ones) that
 simply fills in the blanks according to the command line arguments. 
+
+### Additional User Defined Files
+
+- `$HOME/ssh/config`
+
+- `$HOME/asgs-global.conf`
+
+- `$HOME/.asgsh_profile`
 
 ### config
 
