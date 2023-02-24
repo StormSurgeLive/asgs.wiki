@@ -150,9 +150,9 @@ metadata in the run.properties file.
 Variables used throughout the execution of ASGS related to control file generation
 are:
 
-  CONTROLTEMPLATE
-  CONTROLTEMPLATENOROUGH
-  CONTROLPROPERTIES
+    CONTROLTEMPLATE
+    CONTROLTEMPLATENOROUGH
+    CONTROLPROPERTIES
 
 #### get_atcf.pl
 
