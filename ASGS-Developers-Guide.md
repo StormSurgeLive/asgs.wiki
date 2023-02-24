@@ -172,7 +172,9 @@ website, the script then downloads the latest hindcast (_BEST_ track) file, a
 `.dat` file containing observational records in the ATCF fixed-column format,
 for the same storm from NHC's anonymous ftp site. To be clear, he BEST track
 (`.dat`) is not a forecast. Both these files are required for generating an
-ADCIRC `fort.22` (meteorological forcing) file.
+ADCIRC `fort.22` (meteorological forcing) file and are used for _hindcasting_
+needs, as the gap between the last hindcast and _now_ is determined by ASGS.
+Forecasts must start only after the last observational data known to ASGS.
 
 Once a  ADCIRC forecast is complete, and the next advisory has not yet been
 posted by the NHC, the script waits 60 seconds before checking the RSS site
