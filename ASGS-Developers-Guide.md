@@ -1,3 +1,5 @@
+# (Major edit is in progress via ASGS #183)
+
 # The ASGS Developers Guide
 
 Jason Fleming <jason.fleming@seahorsecoastal.com>
