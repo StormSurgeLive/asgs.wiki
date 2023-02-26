@@ -540,6 +540,31 @@ The tides subdirectory contains code and data for dynamically providing nodal
 factors and equilibrium arguments for simulations that include tidal forcing. It
 also has infrastructure for setting tidal boundary conditions.
 
+### patches
+
+Where various patch-sets are stored. Currently it contains a number of them for
+ADCIRC; but presumably is where to keep other patch-sets for any other third
+party codes. E.g., for a brief time, this directory contained a patch that was
+required to install Image Magick properly with the ASGS provided Perl environment.
+
+### ASGS Created Directories During Installation 
+
+- `$SCRIPTDIR/opt`
+
+The main root directory where everything that is built from upstream sources is
+placed. This includes `perl`, netCDF, and HDF5. There are built binaries that are
+built and left in place. See the value of `PATH` inside of `asgsh` to see how it
+differes from the login environment.
+
+- `$SCRIPTDIR/opt/models/ADCIRCs`
+
+Where ADCIRC is build and installed. Referenced to by meta data stored in the
+`$SCRIPTDIR/.adcirc-meta` directory.
+
+- `$SCRIPTDIR/.adcirc-meta` 
+
+This directory contains the meta data used by the `list adcirc` command.
+
 ## Installation
 
 For a supported platform, it is strongly recommended that the `./init-asgs.sh`
