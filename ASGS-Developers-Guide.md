@@ -197,6 +197,8 @@ site) was designed by the Automated Tropical Cyclone Forecasting system (ATCF).
 Please see the section below that discusses the ADCIRC parametric vortex models
 below for more details on this format, including a link to the online documentation. 
 
+More information on ATCF may be read at https://ftp.nhc.noaa.gov/atcf/docs/NRL_doc_ATCFdatabase.html
+
 This script is written in Perl.
 
 #### nhc_advisory_bot.pl
@@ -477,6 +479,28 @@ variable. This means that scripts writting under the `asgsh` environment can
 directly `use` any module that is distributed with ASGS without any need to
 manipulate the `@INC` directory either via `use lib` or explicitly.
 
+### `PERL-MODULE` files
+
+The following files manage what Perl modules are installed during the installation
+process started by `init-asgs.sh` and managed by `asgs-brew.pl`:
+
+- `PERL-MODULES`
+
+These modules are installed with out any qualifying options passed to `cpanm`.
+
+- `PERL-MODULES.wget`
+
+These modules are installed by first downloading the `.tgz` file using `wget`
+then installing the tarball directly using `cpanm` (which is a supported way of
+installation).
+
+- `PERL-MODULES.notest`
+
+These modules are installed by `cpanm`, but testing is skipped via `--notest`
+option. This is a last resport and added only after it is clear failing tests
+are unavoidable and of no consequence for these modules. This is also to avoid
+using the `--force` flag.
+
 ### platforms
 
 ASGS has a well developed method of adding new platforms to support. The
@@ -566,6 +590,12 @@ ftp for downloading data. Outgoing connectivity requirements include mail as
 well as the ability to expose results to an opendap server.  
 
 ### Software requirements 
+
+Note: The following is maintained in documentation for historical purposes, but
+all software requirements are handled by the ASGS Shell Environment during
+installation except standard libraries and utilities that are expected to be
+provided for by the system, including: compilers, automake tools (make, etc),
+version control software (git), etc.
 
 * The 2011stable version of the ASGS is compatible with the latest
 stable release version of ADCIRC v50. The latest trunk version of the ASGS
@@ -959,7 +989,6 @@ the most _state of the art_ upload script is `output/opendap_post2.sh`. This
 script works in tandem with the defined servers that are set in the configuration
 file using the `TDS` variable.
 
-XXXXXXXXXXXXX
 ### Meteorological Forcing
 
 The ASGS is capable of using gridded met fields from NCEP's NAM model, or 
@@ -1193,124 +1222,9 @@ period specified by the parameters listed in the NWS_19_fort.22 file.
 
 ## Development Strategy
 
-The ASGS development strategy consists of the maintenance of two separate
-versions at any given time: the stable version and the development version. The
-stable version only receives bug fixes, while the development version receives
-bug fixes as well as new features. 
+A full and up-to-date treatment of the development process, please view the file:
 
-At some point, the development version becomes stable. At that time, a stable
-branch is created from it, and then new features are added to the previosly
-stable code, creating a new development version.
-
-As of this writing (7 May 2012) the latest stable version is on the branch 
-named 2011stable. The ASGS trunk is where new features are developed. 
-
-## Subversion
-
-Subversion is a version control system. That is, it provides a means for many
-software developers to collaborate on a single software project.
-
-A subversion repository is a storehouse of code for a particular project.
-Subversion repositories consist of a trunk, which is the mainline code that
-everyone shares, and any number of branches that are created by and for
-individual users. 
-
-A branch may be created by a developer that has a lot of changes to make over a
-longer period of time. This lone developer can work on a branch without
-affecting the mainline code. Once the changes in the branch are satisfactory,
-the branch can be merged back to the trunk, making the changes available to
-all.
-
-A further advantage of Subversion is that it automates the process of merging
-new features into ASGS. For example, in the past, without Subversion,
-developers modified their local copies of ASGS and wanted to merge the
-modifications into the mainline code. This required hours or days of
-painstakingly examining each change they had made and cutting and pasting the
-changes one by one into the up-to-date version of ASGS. With Subversion, the
-software examines the changes that were made locally and makes corresponding
-changes to the mainline version in an automated way.   
-
-### Policies
-
-Working with subversion requires greater coordination among ASGS developers.
-For example, if two developers change the same line of code in two different
-branches in two different ways, this will create a conflict that will have to
-be resolved manually. 
-
-Furthermore, if one developer makes changes to trunk that prevent the system
-from running, it will be difficult for other developers to continue working if
-they update to the latest code. As a result, ASGS development with Subversion
-will adhere to the following policies:
-
-* Communicate. Jason Fleming is responsible for making sure ASGS development is
-smooth, pain-free and productive---when in doubt, email him
-(jason.fleming@seahorsecoastal.com).
-
-* Make a branch to develop new features, rather than making changes to trunk.
-
-* Don't commit changes to trunk that might cause issues that prevent the system
-from running, at least on your platform. 
-
-### Instructions
-
-Comprehensive documentation for Subversion is available:
-http://svnbook.red-bean.com/.
-
-The ASGS code is hosted at the following Subversion repository location:
-
-  http://www.seahorsecoastal.com/svn/asgs
-
-To check out code from the trunk, please type
-
-  svn checkout http://www.seahorsecoastal.com/svn/asgs/trunk
-
-Here are a few examples of things that we commonly do with svn.
-
-#### Compare Revisions
-
-In order to see the changes between revisions of the repository, type (for
-example)
-
-  svn diff -r 15:16 control_file_gen.pl
-
-#### Package Up Code From Repository
-
-In order to create a tar file that contains just the ASGS code and excludes the
-.svn directories, the first step is to export the code to a new subdirectory.
-For example:
-
-  svn export ./trunk ./asgs_today
-
-Would copy the local files under version control from the trunk subdir to the
-asgs_today subdir, excluding the .svn files. Particular revisions of the svn
-repository can also be extracted, see the svn documentation for details on how
-to do this.
-
-#### Pull Old Version from Repository
-
-One advantage of using svn is that it is easy to go back to an older version of
-the code, if necessary. The first thing to do in this case is usually to look
-at the svn log to see what changes were made, so that you can select the right
-version of the repository to extract. Go to the subdirectory of the code tree
-that you want an older version of and issue the command
-
-  svn log
-
-Look at the log entries, and note the revision that you'd like to extract.
-Let's say you want to retrieve asgs/trunk at revision 65 of the repository (for
-example). Issue the following command:
-
-  svn checkout -r 65 http://www.seahorsecoastal.com/svn/asgs/trunk
-
-#### Make a Branch
-
-To make a branch off trunk to add a new feature and call it the myfeature branch:
-
-  svn copy http://www.seahorsecoastal.com/svn/asgs/trunk http://www.seahorsecoastal.com/svn/asgs/branches/myfeature --message "Creating branch to add myfeature"
-
-Then to start using the newly created branch:
-
-  svn checkout http://www.seahorsecoastal.com/svn/asgs/branches/myfeature
+  https://github.com/StormSurgeLive/asgs/blob/master/CONTRIBUTING
 
 ## Appendix A: This Document
 
