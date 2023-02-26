@@ -397,9 +397,11 @@ all `asgsh` sessions. For example, variables used to manage access to batch
 processing queues:
 
     ACCOUNT
+    RESERVATION
     QUEUENAME
     SERQUEUENAME
     GROUP
+    QOS
 
 ### config
 
