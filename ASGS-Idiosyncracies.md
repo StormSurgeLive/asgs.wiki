@@ -5,7 +5,7 @@ Place to collect "UX" (user experience) things that should be easy to fix, get r
 * list profiles doesn't take into account #790
 * `define` doesn't auto save, inconsistent with other profile changes
 * `rl` must be run in split mode view (via `tmux`) - probably can't do anything about this
-* `tmux` should be installed, but only available outside of `asgsh`
+* ~~`tmux` should be installed, but only available outside of `asgsh`~~ - a bit of a chicken-and-egg problem here, the solution is to document this set up
 * `new profile` command would be helpful
 * `tailf` only supports `syslog` (e.g., `tailf maillog` would be useful, or `tailf all`)
 * `sq` doesn't work on rostam sometimes
