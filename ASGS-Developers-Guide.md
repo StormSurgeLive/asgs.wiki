@@ -616,13 +616,22 @@ parallel with the generation of results.
 ftp for downloading data. Outgoing connectivity requirements include mail as
 well as the ability to expose results to an opendap server.  
 
-### Software requirements 
+### Software Requirements 
 
-Note: The following is maintained in documentation for historical purposes, but
+Note 1: The following is maintained in documentation for historical purposes, but
 all software requirements are handled by the ASGS Shell Environment during
 installation except standard libraries and utilities that are expected to be
 provided for by the system, including: compilers, automake tools (make, etc),
 version control software (git), etc.
+
+Note 2: Computing environments managed by programs like _modules_ (very common
+in the HPC realm) tend to cause some confusion. When ASGS is built, the environment
+one wishes to present inside of the ASGS Shell Environment (`asgsh`) should already
+be present and it should already be your stable, familiar login environment. We
+recommend strongly not to use any programs like _modules_ or load software
+using it inside of ASGS itself. Doing so leads to a lot of instability in the
+operational environment, and thus over the years has been very strongly discouraged.
+If you feel like this is unavoidable, talk to us.
 
 * The 2011stable version of the ASGS is compatible with the latest
 stable release version of ADCIRC v50. The latest trunk version of the ASGS
