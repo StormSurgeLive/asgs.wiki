@@ -20,7 +20,7 @@
     - [Need Help _customizing_ ASGS](ASGS-Getting-Help)
 4. ***Appendix***
     - [Status of Platform Support](ASGS-Platform-Status)
-    - [ASGS Shell Cheatsheet](ASGS-Cheet-Sheet)
+    - [ASGS Shell Cheatsheet](ASGS-Cheat-Sheet)
     - [Tips and Tricks](Operator-Tips-&-Tricks)
     - [Frequently Asked Questions](#FAQ)
 
