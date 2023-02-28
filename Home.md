@@ -51,6 +51,6 @@ environment (and developer experience) to evaluate ASGS' fit for particular appl
 
 It is important to understand that ASGS is an operational environment that currently has a
 single driver, `asgs_main.sh` - this is ultimately what _runs_ ADCIRC in different ways, based
-on a configuratino file. Supporting other models in operational or forecasting modes would need
+on a configuration file. Supporting other models in operational or forecasting modes would need
 a new driver and associated set of tools. But as new drivers and new needs are supported,
 ASGS will continue to improve as a robust and flexible model forecasting environment.
