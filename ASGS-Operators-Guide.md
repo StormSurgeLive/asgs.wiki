@@ -479,7 +479,7 @@ resources required, and the type and timing of system startup.
    HINDCASTLENGTH=45.0      # length of initial hindcast, from cold (days)
    REINITIALIZESWAN=no      # used to bounce the wave solution
 
-Definitions
+***Definitions***
 
 - `INSTANCENAME`
 
@@ -542,7 +542,7 @@ configuration parameters; these parameters are each set to +on+ or +off+.
    WAVES=on             # wave forcing
    VARFLUX=on           # variable river flux forcing
 
-Definitions
+***Definitions***
 
 - `BACKGROUNDMET`
 
@@ -600,7 +600,7 @@ at `PPN`. Sometimes the full capacity of a computer node is under-utilized in
 order to dedicate more memory per process, but this is a rare situation and
 usually part of research or benchmarking activities.
 
-Definitions
+***Definitions***
 
 - `NCPU`
 
@@ -657,7 +657,7 @@ and the mesh/ADCIRC scenerios you are running.
     TIMESTEPSIZE=0.5            # adcirc time step size (seconds)
     SWANDT=1200                 # swan time step size (seconds)
 
-Definitions
+***Definitions***
 
 - `TIMESTEPSIZE`
 
@@ -794,7 +794,7 @@ external data sites.
     #FDIR=/atcf/afst                  # forecast dir on nhc ftp site
     #HDIR=/atcf/btk                   # hindcast dir on nhc ftp site
 
-Definitions
+***Definitions***
 
 - `STORM`
 
@@ -919,7 +919,7 @@ file system.
     #PTFILE=ptFile_oneEighth.txt         # the lat/lons for the OWI background met
     #ALTNAMDIR="/projects/ncfs/data/asgs5463","/projects/ncfs/data/asgs14174"
 
-Definitions
+***Definitions***
 
 - `FORECASTCYCLE`
 
@@ -976,7 +976,7 @@ configured in this section.
     #RIVERSITE=ftp.nssl.noaa.gov
     #RIVERDIR=/projects/ciflow/adcirc_info
 
-Definitions
+***Definitions***
 
 - `RIVERSITE`
 
@@ -1024,7 +1024,7 @@ ASGS, for example.
    INSTALLPATH=$SCRIPTDIR/opt/default                      # where bin/, lib/ include/, perl/, etc are installed
    ADCIRCDIR=$INSTALLPATH/models/some-adcirc-src-dir/work  # ADCIRC executables, handled by the "build adcirc" wizard
 
-Definitions (of things you should not be messing with directly):
+***Definitions*** *(of things you should not be messing with directly)*
 
 - `SCRIPTDIR` The script directory refers to the ASGS installation itself. There is
 no assumed relationship between the directory where the ASGS configuration
@@ -1104,7 +1104,7 @@ on the filesystem path specifed in the 'INPUTDIR' parameter.
     PREPPEDARCHIVE=prepped_ncv6b_${INSTANCENAME}_${NCPU}.tar.gz
     HINDCASTARCHIVE=prepped_ncv6b_hc_${INSTANCENAME}_${NCPU}.tar.gz
 
-Definitions
+***Definitions***
 
 - `GRIDFILE`
 
@@ -1260,7 +1260,7 @@ netcdf format string (e.g., `--fort63netcdf`).
     HOTSTARTFORMAT=netcdf                      # binary or netcdf hotstart files
     MINMAX=reset                               # "continuous" or "reset" for maxele.63 etc files
 
-Definitions
+***Definitions***
 
 `OUTPUTOPTIONS`
 
@@ -1374,7 +1374,7 @@ another couple hours.
     NOTIFYUSER=foo@bar.edu
     ASGSADMIN=foo@bar.edu
 
-Definitions
+***Definitions***
 
 - `EMAILNOTIFY`
 
@@ -1464,7 +1464,7 @@ configuration file.
      WEBUSER=remoteuser
      WEBPATH=/home/remoteuser/public_html/ASGS/outputproducts
 
-Definitions
+***Definitions***
 
 - `INITPOST`
 
@@ -1664,7 +1664,7 @@ that performs the desired tasks.
     ARCHIVEBASE=/projects/ncfs/data
     ARCHIVEDIR=archive
 
-Definitions
+***Definitions***
 
 - `ARCHIVE`
 
@@ -1749,7 +1749,7 @@ override any of parameter setting previously described in the file.
        ;;
     esac
 
-Definitions
+***Definitions***
 
 - `ENSEMBLESIZE`
 
