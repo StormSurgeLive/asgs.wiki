@@ -3,7 +3,7 @@
 ***[Missing the information you need? Let us know!](ASGS-Getting-Help)***
 
 1. ***Getting Started*** 
-    - [Do You Need ASGS?](Who-Uses-ASGS)
+    - [Who You Uses ASGS?](Who-Uses-ASGS)
     - [Installing ASGS](ASGS-Installing)
     - [Building ADCIRC and SWAN](ASGS-Compiling-ADCIRC)
     - [Configuring ASGS](ASGS-Configuration)
