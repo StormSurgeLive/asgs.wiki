@@ -48,3 +48,9 @@ different forecasting modes, geographical locations, computer models, and use ca
 Theoretically, ASGS is positioned to support a wide variety of ocean and meteorological
 models. And while work is required to implement this support, ASGS comes with the software
 environment (and developer experience) to evaluate ASGS' fit for particular applications.
+
+It is important to understand that ASGS is an operational environment that currently has a
+single driver, `asgs_main.sh` - this is ultimately what _runs_ ADCIRC in different ways, based
+on a configuratino file. Supporting other models in operational or forecasting modes would need
+a new driver and associated set of tools. But as new drivers and new needs are supported,
+ASGS will continue to improve as a robust and flexible model forecasting environment.
