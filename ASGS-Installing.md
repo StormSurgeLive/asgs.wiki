@@ -4,9 +4,10 @@ Installation of ASGS consists of three phases: satisfying prerequisites in the h
 
 # Installation on a Supported Platform
 
-The script `init-asgs.sh` starts things off. We recommend this be done in a _work_ or _scratch_ area
-with sufficient disk space sufficient for the kind of ADCIRC simulations you plan on running. For details
-on the installation or process or preparing an unsupported environment, please continue to read.
+The script `init-asgs.sh` starts things off. We recommend this be executed within a `screen` or `tmux` session;
+and in the _work_ or _scratch_ filesystem area with sufficient disk space sufficient for the kind of ADCIRC
+simulations you plan on running. For details on the installation or process or preparing an unsupported environment,
+please continue to read.
 
 # Host Environment
 
