@@ -6,6 +6,6 @@ https://github.com/StormSurgeLive/asgs/issues
 
 https://github.com/StormSurgeLive/asgs/issues
 
-# Need More _Descreet_ Help
+# Need More _Descreet_ Help? Contact Us.
 
 https://stormsurge.live/#contact
