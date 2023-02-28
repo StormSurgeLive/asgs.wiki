@@ -8,4 +8,4 @@ https://github.com/StormSurgeLive/asgs/issues
 
 # Need More _Descreet_ Help? Contact Us.
 
-https://stormsurge.live/#contact
+[Contact Us](https://stormsurge.live/#contact)
