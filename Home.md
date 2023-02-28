@@ -25,10 +25,11 @@
     - [Frequently Asked Questions](#FAQ)
 
 # FAQ
-**Can ASGS only run ADCIRC/ADCIRC+SWAN**
+**Can ASGS only run ADCIRC/ADCIRC+SWAN?**
 
-ASGS supports ADCIRC really, really well. But it's not fundamentally _just_ for running
-ADCIRC.
+ASGS supports ADCIRC really, _really_ well. But it's not fundamentally _just_ for running
+ADCIRC or coupling it with SWAN. ASGS is an environment that facilitates many things, many
+of which we've not even considered. If in doubt, ask!
 
 ASGS was originally created to support running ADCIRC and coupled ADCIRC+SWAN in an
 operational forecasting mode during the Atlantic Hurricane Season. Since then, it has
