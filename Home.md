@@ -1,4 +1,4 @@
-[Missing the information you need? Let us know!](ASGS-Getting-Help)
+***[Missing the information you need? Let us know!](ASGS-Getting-Help)***
 
 # Table of Contents
 
