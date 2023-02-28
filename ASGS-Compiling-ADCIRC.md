@@ -23,32 +23,30 @@ repositories on GitHub. See [^2].
 1. Start the ASGS Shell Environment, usually called *asgsh* with
 the single command:
 
-```
-login> ./asgsh
-```
+    login> ./asgsh
 
 2. issue the command, `build adcirc`; it will present you with a menu of
 choices similar to the following:
 
-```
-asgs (default-asgs-01)> build adcirc
-||ASGS Supported ADCIRC versions||
-|~~~VERSION~~~~~~~~~~~~~~~~~~~~~~~~~~~~~DESCRIPTION
-|1 ) latest-stable                     | Most stable SHA of the upstream development branch (90b399f)       |
-|2 ) latest-upstream                   | Latest upstream development HEAD (bleeding edge)                   |
-|3 ) noaa.stofs.2d.glo.v1.1.0r2        | upstream version tagged, noaa.stofs.2d.glo.v1.1.0r2                |
-|4 ) v53release                        | latest upstream v53                                                |
-|5 ) v53release-adcircpolate           | v53release with experimental adaptive mesh refinement (TACC/ND)    |
-|6 ) v53release-gfortran-10            | v53 with build support for gfortran 10                             |
-|7 ) v53release-testsuite              | v53 with backported utilities for upstream testsuite               |
-|8 ) v55-GLOBAL                        | publicly available ADCIRC v55 (10.5281/zenodo.3911282)             |
-|9 ) v55.01                            | upstream version v55.01                                            |
-|10) v55.01-5bc04d6                    | upstream version v55.01 SHA 5bc04d6                                |
-|11) v55release                        | short lived "v55release"                                           |
-|12) v55release-swan-gfortran-10       | v55release with build support for gfortran >= 10                   |
-|13) custom                            | select this option for custom directory                            |
---
-```
+    ||ASGS Supported ADCIRC versions||
+    |~~~VERSION~~~~~~~~~~~~~~~~~~~~~~~~~~~~~DESCRIPTION
+    |1 ) latest-stable                     | Most stable SHA of the upstream development branch (90b399f)       |
+    |2 ) latest-stable-bkp                 | Most stable SHA of the upstream development branch (90b399f)       |
+    |3 ) latest-upstream                   | Latest upstream development HEAD (bleeding edge)                   |
+    |4 ) noaa.stofs.2d.glo.v1.1.0r2        | upstream version tagged, noaa.stofs.2d.glo.v1.1.0r2                |
+    |5 ) v53release                        | latest upstream v53                                                |
+    |6 ) v53release-adcircpolate           | v53release with experimental adaptive mesh refinement (TACC/ND)    |
+    |7 ) v53release-gfortran-10            | v53 with build support for gfortran 10                             |
+    |8 ) v53release-testsuite              | v53 with backported utilities for upstream testsuite               |
+    |9 ) v55-GLOBAL                        | publicly available ADCIRC v55 (10.5281/zenodo.3911282)             |
+    |10) v55.01                            | upstream version v55.01                                            |
+    |11) v55.01-5bc04d6                    | upstream version v55.01 SHA 5bc04d6                                |
+    |12) v55release                        | short lived "v55release"                                           |
+    |13) v55release-swan-gfortran-10       | v55release with build support for gfortran >= 10                   |
+    |14) custom                            | select this option for custom directory                            |
+    --
+    
+    What supported 'version' of the ADCIRC source do you wish to build (by name or select 1-14)? [latest-stable] 
 
 It is important to note, that the menu items (except the *custom* option) is listed
 by virtue of existing as a directory inside of `$SCRIPTDIR/patches/ADCIRC`. See the
@@ -58,7 +56,6 @@ following section on adding or modifying ADCIRC patches.
 (note: The menu above is subject to change, but is essentially what will be seen.
 Once invoked, a user may specify a menu number or the string under the `VERSION`
 heading.)
-
 
 4. Follow the prompts, and it will build ADCIRC (note: for `custom`,
 the wizard will ask for a path to a local directory containing ADCIRC
@@ -103,6 +100,14 @@ that should be captured in a document.
 
 (TODO: need a document on, *Working with ADCIRC patchsets in ASGS* ...)
 
+## Working with _zipped_ archives of ADCIRC
+
+ADCIRC source code is publicly available on a particular open source software site
+as a _.zip_ file; and ASGS supports the downloading and building of this remote
+_.zip_ as a demonstration of the capability to support remote methods of distribution
+in addition to source code in git repositories or already prepared on a local file
+system.
+
 ## Working with `custom` ADCIRC Source Directories 
 
 The last entry in the menu above indicates that the user has their own ADCIRC
@@ -134,9 +139,7 @@ Since only *netCDF* and *HDF5* are required to be present, the following `init-a
 command will provide a minimal `asgsh` environment that may then be used to manage
 ADCIRC:
 
-```
-login> ./init-asgs.sh -x "--run-steps hdf5,netcdf"
-```
+    login> ./init-asgs.sh -x "--run-steps hdf5,netcdf"
 
 The *installation* time for ASGS will be minimized here since it only has to build
 locally used *netCDF* and *HDF5*. And everything else is skipped (e.g., `perl`, etc).
