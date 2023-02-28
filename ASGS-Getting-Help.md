@@ -6,6 +6,6 @@
 
 * https://github.com/StormSurgeLive/asgs/issues
 
-# Need More _Attentive _Help
+# Need More _Attentive_ Help
 
 * https://stormsurge.live/#contact
