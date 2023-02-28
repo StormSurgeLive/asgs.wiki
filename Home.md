@@ -25,6 +25,13 @@
     - [Frequently Asked Questions](#FAQ)
 
 # FAQ
+
+**What is ASGS?**
+
+The Automated Solution Generation System (ASGS) provides software infrastructure for
+automating coastal ocean modelling for real time decision support, and provides a variety
+of standalone command line tools for pre- and post-processing.
+
 **Can ASGS only run ADCIRC/ADCIRC+SWAN?**
 
 ASGS supports ADCIRC really, _really_ well. But it's not fundamentally _just_ for running
