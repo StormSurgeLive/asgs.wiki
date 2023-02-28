@@ -10,13 +10,13 @@
 2. ***Operational Guides***
     - [Real Time Guidance Operators Guide](ASGS-Operators-Guide)
     - [Hindcasting Guide](Hindcasts.md)
-    - [Get Help _running_ ASGS?](ASGS-Getting-Help)
+    - [Get Help _running_ ASGS](ASGS-Getting-Help)
 3. ***Development Guides***
     - [ASGS Developers Guide](ASGS-Developers-Guide)
     - [Adding a New Mesh](Adding-a-New-Mesh)
     - [Adding Local Assets](Adding-Local-Assets)
     - [Adding/Managing ADCIRC Patch-sets](Adding-and-Modifying-ADCIRC-Patch-Sets)
-    - [Need Help _customizing_ ASGS?](ASGS-Getting-Help)
+    - [Need Help _customizing_ ASGS](ASGS-Getting-Help)
 4. ***Appendix***
     - [Status of Platform Support](ASGS-Platform-Status)
     - [ASGS Shell Cheatsheet](ASGS-Cheet-Sheet)
