@@ -1,5 +1,16 @@
 # ASGS Shell Environment Quick Reference 1.6
 
+This document is best viewed on a wide screen, without the side
+bar listing all the docs in the wiki. This guide may also be cloned
+locally, within `asgsh` using the `fetch docs` command:
+
+    asgs (default)> fetch docs
+    asgs (default)> vim git/asgs.wiki/ASGS-Cheat-Sheet.md
+
+The following tables generally tracks one's needs at the go about
+setting up ASGS for the first time; then subsequently as one uses
+ASGS. Please let us know what's missing and we will gladly add it. 
+
 ## Installation and Updating (commands issued in login shell)
 
 | For this                 | Do this                                                |   Notes                                                                 |
@@ -7,6 +18,7 @@
 | Prepare for Installation | login to Github account; upload an ssh key             | not required, highly recommended for set up and maintenance             |
 | Get ASGS from Github     | `git clone  git@github.com:StormSurgeLive/asgs.git`    | needs ssh keys                                                          |
 | Install ASGS             | `cd /path/to/asgs; ./init-asgs.sh`                     | starts an interactive “wizard”; build takes a while (grab a cup of joe) |
+| Install ASGS + local path| `cd /path/to/asgs; ./init-asgs-sh -p path/to/assets`   | points `init-asgs.sh` to a path containing local assets (platform info, etc)|
 | Update asgsh shell       | `git pull origin master; ./update-asgsh --update-shell`| assumes `pwd` is `asgs/` and the git branch is `master`                 |
 | List available “steps”   | `./update-asgsh --list-steps`                          |                                                                         |
 | Run a specific "step"    | `./update-asgsh --run-stems "stepA, stepB, etc.."`     |                                                                         |
