@@ -1,6 +1,6 @@
-***[Missing the information you need? Let us know!](ASGS-Getting-Help)***
-
 # Table of Contents
+
+***[Missing the information you need? Let us know!](ASGS-Getting-Help)***
 
 1. ***Getting Started*** 
     - [Installing ASGS](ASGS-Installing)
