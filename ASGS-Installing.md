@@ -1,6 +1,12 @@
-# Executive Summary
+# Introduction
 
 Installation of ASGS consists of three phases: satisfying prerequisites in the host environment, running ASGS Brew to download and build all the components, and configuration of subsystem permissions and artifacts including ssh and email notification.
+
+# Installation on a Supported Platform
+
+The script `init-asgs.sh` starts things off. We recommend this be done in a _work_ or _scratch_ area
+with sufficient disk space sufficient for the kind of ADCIRC simulations you plan on running. For details
+on the installation or process or preparing an unsupported environment, please continue to read.
 
 # Host Environment
 
