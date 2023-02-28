@@ -6,7 +6,7 @@
     - [Installing ASGS](ASGS-Installing)
     - [Building ADCIRC and SWAN](ASGS-Compiling-ADCIRC)
     - [Configuring ASGS](ASGS-Configuration)
-    - [Get Help _installing_ ASGS_](ASGS-Getting-Help)
+    - [Get Help _installing_ ASGS](ASGS-Getting-Help)
 2. ***Operational Guides***
     - [Real Time Guidance Operators Guide](ASGS-Operators-Guide)
     - [Hindcasting Guide](Hindcasts.md)
