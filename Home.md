@@ -25,8 +25,7 @@
     - [Frequently Asked Questions](#FAQ)
 
 # FAQ
-
-* Can ASGS only run ADCIRC/ADCIRC+SWAN
+**Can ASGS only run ADCIRC/ADCIRC+SWAN**
 
 ASGS supports ADCIRC really, really well. But it's not fundamentally _just_ for running
 ADCIRC.
@@ -36,7 +35,7 @@ operational forecasting mode during the Atlantic Hurricane Season. Since then, i
 evolved into a general purpose operational environment that has the potential to support
 different forecasting modes, geographical locations, computer models, and use cases.
 
-* Can ASGS support the XYZ Model?
+**Can ASGS support the XYZ Model?**
 
 Theoretically, ASGS is positioned to support a wide variety of ocean and meteorological
 models. And while work is required to implement this support, ASGS comes with the software
