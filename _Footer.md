@@ -1,1 +1,1 @@
-[Table of Contents](Home.md)
+[Table of Contents](Home) | [Need Help?](ASGS-Getting-Help)
