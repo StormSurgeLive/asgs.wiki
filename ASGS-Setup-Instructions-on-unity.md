@@ -20,7 +20,7 @@
 8. Copy /work/pi_iginis_uri_edu/joshua_port_uri_edu/unity to [your asgs folder]/platforms. 
 9. Copy /work/pi_iginis_uri_edu/joshua_port_uri_edu/qscript.template.jwp to your asgs folder.
 10. Run the following command to load some necessary modules for the ASGS install: "module load mpich-intel icc/2022.2.3 flex netcdf/2022.2.1_intel"
-11. Navigate to the main asgs folder. Run init-asgs.sh and go through the setup instructions.
+11. Navigate to the main asgs folder. Run "./init-asgs.sh -p [path of your platforms folder (where you copied the unity folder earlier)]" and go through the setup instructions.
     - The defaults should be correct for the most part: unity, intel, skip git checkout.
     - init-asgs.sh could take up to a couple of hours to finish. Be patient.
 12. Run asgsh (still within the main asgs folder) to enter the ASGS Shell.
@@ -49,3 +49,6 @@
     - If you’d ever like to run a different ASGS build, you can do that by running “load adcirc [build name]” before you attempt to run.
 27. To detach the process from the console, type “CTRL+A CTRL+D”. To reattach, run “screen -r”.
     - If multiple detached processes exist at once, you can run “screen -ls” to specify the one to reattach.
+
+# Miscellaneous Tips:
+- This discussion may help for troubleshooting: https://github.com/StormSurgeLive/asgs/discussions/1064
