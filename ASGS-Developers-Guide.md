@@ -1,5 +1,3 @@
-# (Major edit is in progress via ASGS #183)
-
 # The ASGS Developers Guide
 
 Jason Fleming <jason.fleming@seahorsecoastal.com>
@@ -992,6 +990,8 @@ The configuration variables that are used in this step of ASGS' post processing 
     ARCHIVE
     ARCHIVEBASE
     ARCHIVEDIR
+
+[See](https://github.com/StormSurgeLive/asgs/wiki/ASGS-Operators-Guide#archiving) more about these variables in the [Operators Guide](https://github.com/StormSurgeLive/asgs/wiki/ASGS-Operators-Guide#archiving).
 
 As with other variables in this section, these are commonly set per platform; but also
 commonly are set in `$ASGS_CONFIG` for clarity or portability reason.
