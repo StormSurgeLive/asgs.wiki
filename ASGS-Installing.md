@@ -117,6 +117,45 @@ Run command above, y/N? [N]
 ```
 If there are issues in the installation, it is not necessary to go through the interactive `init-asgs.sh` again. The perl command line above is available in the ~/bin/update-asgsh script and can be re-executed with `~/bin/update-asgsh " "`.
 
+## Batch Install using `./init-asgs.sh`
+
+The following is an example of skipping the interactive steps and installing with all the defaults selected, which is recommended
+and safe to do on supported platforms that can be detected using `bin/guess platform`:
+
+```
+./init-asgs.sh -b
+```
+
+And if you wish to run specific functions of `asgs-brew` from the top,
+
+```
+./init-asgs.sh -b -x "--run-steps stepA,stepB"
+```
+
+## Updating ASGS Shell
+
+After installing ASGS using `init-asgs.sh`, a wrapper script around the `asgs-brew` command that was used to perform the original installation.
+
+This wrapper is called, `update-asgsh`. It will accept any command flags that are accepted by `asgs-brew`.
+
+For example, the following steps are commonly used to update ASGS. Usually, no recompiling is needed:
+
+```
+$ git pull origin master           # get latest code
+$ ./update-asgsh "--update-shell"  # run update
+$ ./asgsh                          # get back into asgsh
+```
+
+## Rebuilding ASGS
+
+```
+$ ./update-asgsh "--clean"         # uninstalls all steps
+$ ./update-asgsh " "               # yes that's a blank space between quotes
+$ ./asgsh
+```
+
+View the _ASGS Cheatsheet_ for more examples of using `./update-asgsh`.
+
 ## Troubleshooting ASGS Brew
 
 * Netcdf4 build failed due to missing compression library; this was resolved by apt install zlib1g-dev
