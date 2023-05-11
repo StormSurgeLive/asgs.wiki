@@ -1373,6 +1373,7 @@ another couple hours.
     JOB_FAILED_LIST="foo@bar.edu foo2@bar.com"
     NOTIFYUSER=foo@bar.edu
     ASGSADMIN=foo@bar.edu
+    ASGSADMIN_ID=foo
 
 ***Definitions***
 
@@ -1438,7 +1439,15 @@ even if `EMAILNOTIFY` is set to `no`.
 The ASGS administrator parameter contains one email address, that of the ASGS
 Operator. This address receives an email if the ASGS experiences a fatal error;
 the content of the email is the ASGS log file up to the time that the fatal
-error occurred.
+error occurred. This value is used as both an email address in places and as
+a unique identifier. `opendap_post2.sh` uses it as a unique identifier in the
+subject line of the notification emails, but this can lead to problems with
+the emails being accepted by some services. This is why we provided `ASGSADMIN_ID`.
+
+- `ASGSADMIN_ID`
+
+This variable can be set to replace `ASGSADMIN` as the unique identifier in the
+subject line of the emails sent by `opendap_post2.sh`.
 
 ## Post Processing and Publication
 
