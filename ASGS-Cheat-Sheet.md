@@ -56,5 +56,5 @@ ASGS. Please let us know what's missing and we will gladly add it.
 | cd to scriptdir          | `asgs (PROFILE-NAME)> goto scriptdir`                  | `sd` is an alias                                                        |
 | tail ASGS system log     | `asgs (PROFILE-NAME)> tailf syslog`                    | in another terminal                                                     |
 | Save Profile             | `asgs (PROFILE-NAME)> save profile PROFILE-NAME`       |                                                                         |
-| Verify Set Up            | `asgs (default)> verify                                |                                                                         |
-| Verify Email             | `asgs (default)> verify email test@email.tld           | inspects ~/asgs-global.conf, if correct attempts to email the address   |
+| Verify Set Up            | `asgs (default)> verify`                               |                                                                         |
+| Verify Email             | `asgs (default)> verify email test@email.tld`          | inspects ~/asgs-global.conf, if correct attempts to email the address   |
