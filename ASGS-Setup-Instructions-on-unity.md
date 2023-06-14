@@ -10,7 +10,7 @@
    - Note that this repository also houses the ASGS wiki (https://github.com/StormSurgeLive/asgs/wiki). It has some useful information about ASGS and its configuration. 
    - There are also a number of detailed READMEs mixed in with the code in the ASGS repository. Don’t forget to check these out!
    - You may need to do some git setup if you haven’t used it on hatteras yet. Git should prompt you if so. Just follow the instructions.
-5. Connect to a compute node via the “srun -c 1 -p uri-cpu --pty bash” command.
+5. Connect to a compute node via the “srun -t 1-0:0 -c 1 -p uri-cpu --pty bash” command.
    - If it turns out you’re running out of memory during the install, add the “--mem” flag to the srun call (e.g. “srun --mem=2G...” to allocate 2 GB).
 6. Make your own copy of Dave Ullman's fork of ADCIRC v54.01, which lives at /work/pi_iginis_uri_edu/adcirc-cg.
 7. Copy /work/pi_iginis_uri_edu/joshua_port_uri_edu/cmplrflags/cmplrflags.mk to [your adcirc-cg folder]/work. 
@@ -19,7 +19,9 @@
    - If you're still not in the clear, try running "export MACHINE=x86_64" and "export OS=linux-gnu" before trying to instantiate ASGS. I did this at some point while trying to resolve errors, but I'm not sure it was necessary or not.
 8. Copy /work/pi_iginis_uri_edu/joshua_port_uri_edu/unity to [your asgs folder]/platforms. 
 9. Copy /work/pi_iginis_uri_edu/joshua_port_uri_edu/qscript.template.jwp to your asgs folder.
-10. Run the following command to load some necessary modules for the ASGS install: "module load mpich-intel icc/2022.2.3 flex netcdf/2022.2.1_intel"
+10. Run the following command to load some necessary modules for the ASGS install: "module load mpich-intel/4.0 icc/2022.0.1 flex/2.6.4 netcdf/2022.2.1_intel"
+    - If this command fails, run “module avail” to see what your options are. Module names will likely change over time as versions change.
+    - If you get stuck, reach out to Kevin to ask which modules you should use.
 11. Navigate to the main asgs folder. Run "./init-asgs.sh -p [path of your platforms folder (where you copied the unity folder earlier)]" and go through the setup instructions.
     - The defaults should be correct for the most part: unity, intel, skip git checkout.
     - init-asgs.sh could take up to a couple of hours to finish. Be patient.
@@ -42,7 +44,7 @@
 21. To confirm things are working as intended, run “verify”. If you encounter any errors, attempt to repair your configuration by leaning on this guide, the wiki, other ASGS users you’re in contact with, the issues list on the ASGS GitHub page (https://github.com/StormSurgeLive/asgs/issues) – maybe it’s a bug!, etc. and then retry the verify command.
 22. Congratulations, you should now be all configured! There are just a few steps you should take before running. First, run “exit” to leave ASGSH and then “exit” again to leave interactive mode.
 23. Run “screen”. This is necessary before you can detach the ASGS process from your console window so that you can close down your console without closing ASGS.
-24. Run “srun -c 1 -p uri-cpu --pty bash”.
+24. Run “srun -c 1 -p uri-cpu --constraint=avx512 --pty bash”.
 25. Run asgsh.
 26. Load the list of recommended modules from before: "module load uri intel/2021b HDF5/1.12.1-iimpi-2021b netCDF-C++4/4.3.1-iimpi-2021b netCDF-Fortran/4.5.3-iimpi-2021b" or, if applicable, whatever you had to update that list to.
 27. Run "ulimit -s unlimited" to remove limits on stack size. Without this, ADCIRC runs will fail on unity.
