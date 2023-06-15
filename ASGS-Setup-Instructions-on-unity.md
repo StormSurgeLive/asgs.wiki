@@ -45,7 +45,7 @@
 22. Congratulations, you should now be all configured! There are just a few steps you should take before running. First, run “exit” to leave ASGSH and then “exit” again to leave interactive mode.
 23. Run “screen”. This is necessary before you can detach the ASGS process from your console window so that you can close down your console without closing ASGS.
 24. Run “srun -t 7-0:0 -c 1 -p uri-cpu --constraint=avx512 --pty bash”.
-   - Feel free to request more or less time based on how long you need to continuously run ASGS by updating the bit after the -t flag.
+    - Feel free to request more or less time based on how long you need to continuously run ASGS by updating the bit after the -t flag.
 25. Run asgsh.
 26. Load the list of recommended modules from before: "module load uri intel/2021b HDF5/1.12.1-iimpi-2021b netCDF-C++4/4.3.1-iimpi-2021b netCDF-Fortran/4.5.3-iimpi-2021b" or, if applicable, whatever you had to update that list to.
 27. Run "ulimit -s unlimited" to remove limits on stack size. Without this, ADCIRC runs will fail on unity.
