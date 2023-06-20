@@ -30,7 +30,7 @@
     - Follow the instructions to build Dave Ullman's custom version ADCIRC v54.01. You will just need the path of your adcirc-cg folder.
 14. Once the build finishes, run “load adcirc [build name from the last step]” at the prompt
     - If you don’t remember the build name, run “list adcirc”
-15. Now that ASGS has built ADCIRC successfully and an ADCIRC instance therefore exists in the list, we're actually going to manually build ADCIRC for that instance ourselves. Ideally we would build through ASGS with the following list of modules, and you can certainly give this a shot, but I ran into errors when trying to do this myself. So, I have no choice but to recommend a more roundabout approach that will hopefully be more reliable. To start the process, load the following list of modules recommended by Kevin Bryan (bryank@uri.edu): "module load uri intel/2021b HDF5/1.12.1-iimpi-2021b netCDF-C++4/4.3.1-iimpi-2021b netCDF-Fortran/4.5.3-iimpi-2021b"
+15. Now that ASGS has built ADCIRC successfully and an ADCIRC instance therefore exists in the list, we're actually going to manually build ADCIRC for that instance ourselves. Ideally we would build through ASGS with the following list of modules, and you can certainly give this a shot, but I ran into errors when trying to do this myself. So, I have no choice but to recommend a more roundabout approach that will hopefully be more reliable. To start the process, load the following list of modules recommended by Kevin Bryan (bryank@uri.edu): "module load uri/main intel/2021b HDF5/1.12.1-iimpi-2021b netCDF-C++4/4.3.1-iimpi-2021b netCDF-Fortran/4.5.3-iimpi-2021b"
     - If this command fails, run “module avail” to see what your options are. Module names will likely change over time as versions change.
     - If you get stuck, reach out to Kevin to ask which modules you should use.
 16. Make every executable file in adcirc-cg/work using "make clean NETCDF=enable NETCDF4=enable compiler=intel [name of executable file]".
@@ -47,7 +47,7 @@
 24. Run “srun -t 7-0:0 -c 1 -p uri-cpu --constraint=avx512 --pty bash”.
     - Feel free to request more or less time based on how long you need to continuously run ASGS by updating the bit after the -t flag.
 25. Run asgsh.
-26. Load the list of recommended modules from before: "module load uri intel/2021b HDF5/1.12.1-iimpi-2021b netCDF-C++4/4.3.1-iimpi-2021b netCDF-Fortran/4.5.3-iimpi-2021b" or, if applicable, whatever you had to update that list to.
+26. Load the list of recommended modules from before: "module load uri/main intel/2021b HDF5/1.12.1-iimpi-2021b netCDF-C++4/4.3.1-iimpi-2021b netCDF-Fortran/4.5.3-iimpi-2021b" or, if applicable, whatever you had to update that list to.
 27. Run "ulimit -s unlimited" to remove limits on stack size. Without this, ADCIRC runs will fail on unity.
 26. Type “run” at the prompt to kick off ASGS.
     - If you’d ever like to run a different ASGS build, you can do that by running “load adcirc [build name]” before you attempt to run.
