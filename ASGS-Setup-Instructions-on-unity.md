@@ -23,7 +23,7 @@
 10. Run the following command to load some necessary modules for the ASGS install: "module load mpich-intel/4.0 icc/oneapi/2022.0.2 flex/2.6.4 netcdf/2022.2.1_intel"
     - As of July 2023, the mpich-intel/4.0 module gives a warning that it's broken. However, the install still seems to work as normal.
     - If this command fails, run “module avail” to see what your options are. Module names will likely change over time as versions change.
-    - If you get stuck, reach out to Kevin to ask which modules you should use.
+    - If you get stuck, reach out to Kevin Bryan (bryank@uri.edu) to ask which modules you should use.
 11. Navigate to the main asgs folder. Run "./init-asgs.sh" and go through the setup instructions.
     - The defaults should be correct for the most part: unity, intel, skip git checkout.
     - init-asgs.sh could take up to a couple of hours to finish. Be patient.
@@ -32,7 +32,7 @@
     - If you hit errors when building ADCIRC via ASGS, try running "module avail netcdf" to see which NetCDF modules currently exist on unity. If the available Intel NetCDF module's version is different than what's in the cmplrflags.mk file you copied earlier, you'll need to update the "2022.2.1_intel" to whatever the current module version is.
     - If this doesn't do the trick, try running "export MACHINE=x86_64" and "export OS=linux-gnu" before trying to build ADCIRC. I did this at some point while trying to resolve errors, but I'm not sure it was necessary or not.
     - If you still can't get the custom version to build, you can work around this by building an official ADCIRC release via "build adcirc" (e.g. v55.01) and building the custom version manually. To manually build ADCIRC: 
-        1. Load the following list of modules recommended by Kevin Bryan (bryank@uri.edu): "module load uri/main intel/2021b HDF5/1.12.1-iimpi-2021b netCDF-C++4/4.3.1-iimpi-2021b netCDF-Fortran/4.5.3-iimpi-2021b". 
+        1. Load Kevin's list of recommended modules: "module load uri/main intel/2021b HDF5/1.12.1-iimpi-2021b netCDF-C++4/4.3.1-iimpi-2021b netCDF-Fortran/4.5.3-iimpi-2021b". 
             - If this command fails, run “module avail” to see what your options are. Module names will likely change over time as versions change. 
             - If you get stuck, reach out to Kevin to ask which modules you should use.
         2. Make every executable file in adcirc-cg/work using "make clean NETCDF=enable NETCDF4=enable compiler=intel [name of executable file]".
@@ -40,7 +40,7 @@
     - If the build still won't work, you can make a copy /home/joshua_port_uri_edu/adcirc-cg and try to run with that.
 14. Once the build finishes, run “load adcirc [build name from the last step]” at the prompt
     - If you don’t remember the build name, run “list adcirc”
-15. Copy /work/pi_iginis_uri_edu/joshua_port_uri_edu/config_files/asgs_config_jwp.sh to your asgs directory. You will likely need to make changes to this file, but it is difficult to give complete guidance on this piece given the amount of configuration options. So, I recommend you lean on the wiki and config files stored on GitHub (https://github.com/StormSurgeLive/asgs-configs/) for reference. Also refer to the ASGS Setup Instructions on hatteras wiki page, as it contains some tips on some key parameters in this file. Reach out to Josh if you need more details; as of 7/2023 he has some more documentation that hasn't yet made it to GitHub. 
+15. Copy /work/pi_iginis_uri_edu/joshua_port_uri_edu/config_files/asgs_config_jwp.sh to your asgs directory. You will likely need to make changes to this file, but it is difficult to give complete guidance on this piece given the amount of configuration options. So, I recommend you lean on the wiki and config files stored on GitHub (https://github.com/StormSurgeLive/asgs-configs/) for reference. Also refer to the ASGS Setup Instructions on hatteras wiki page, as it contains some tips on some key parameters in this file.
     - Be sure to set ADCIRCDIR=[path of your adcirc-cg/work folder] in your config file if you manually built ADCIRC.
 16. Enter “define config [name of your configuration file]” at the prompt
     - You may want to make multiple config files for different kinds of runs. Use this command to switch between them.
