@@ -1,4 +1,4 @@
-### NOTE: These installation instructions are specific to unity and were compiled in March 2023. Specifics will vary server to server and may change over time as well. If you find anything that is incomplete or out of date, please update this guide! 
+### NOTE: These installation instructions are specific to unity. Specifics will vary server to server and may change over time as well. If you find anything that is incomplete or out of date, please update this guide! 
 ### NOTE ALSO: unity currently does not have a THREDDS server, so that piece of the setup is not covered in this guide. Refer to the ASGS Setup Instructions on hatteras for more details on this piece, as well as some miscellaneous tips that will also be useful here.
 
 # Setup Instructions:
