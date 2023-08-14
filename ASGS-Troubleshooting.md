@@ -4,6 +4,8 @@ Below we have debugging and troubleshooting steps below, topics will be added as
 
 # Suggested Debugging of an ASGS Installation _Step_
 
+(Based on comments provided directly in #1119).
+
 Given,
 ```
 prompt> ./init-asgs.sh -b -x "--list-steps"
@@ -47,4 +49,12 @@ Also, look at the created `./update-asgs` script - it contains the full `asgs-br
 
 ```
 ./update-asgs "flags passed to asgs-brew.pl command ..."
+```
+
+An extreme command to immediately get to the shell, with nothing built but the environment set up would be:
+
+```
+prompt> ./init-asgs.sh -b -x "--update-shell"
+...
+prompt> ./asgsh
 ```
