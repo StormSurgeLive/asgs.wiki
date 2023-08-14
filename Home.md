@@ -19,6 +19,7 @@
     - [Adding/Managing ADCIRC Patch-sets](Adding-and-Modifying-ADCIRC-Patch-Sets)
     - [Need Help _customizing_ ASGS](ASGS-Getting-Help)
 4. ***Appendix***
+    - [Troubleshooting](ASGS-Troubleshooting)
     - [Status of Platform Support](ASGS-Platform-Status)
     - [ASGS Shell Cheatsheet](ASGS-Cheat-Sheet)
     - [Tips and Tricks](Operator-Tips-&-Tricks)
