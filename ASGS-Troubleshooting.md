@@ -4,7 +4,7 @@ Below we have debugging and troubleshooting steps below, topics will be added as
 
 # Suggested Debugging of an ASGS Installation _Step_
 
-(Based on comments provided directly in [#1119](https://github.com/StormSurgeLive/asgs/issues/1119)).
+Based on comments provided directly in [#1119](https://github.com/StormSurgeLive/asgs/issues/1119).
 
 Given,
 ```
