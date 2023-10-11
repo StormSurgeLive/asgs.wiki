@@ -1,3 +1,5 @@
+# THIS DOCUMENT IS A DRAFT
+
 # Introduction
 
 ASGS is becoming increasingly used by folks who just want to run ADCIRC in
@@ -53,6 +55,7 @@ forms.  These forms include, downloaded from the _Github_ site, downloaded as
 `.zip` file or already existing in a local directory.
 
 Detailed coverage of building ADCIRC may seen by [clicking here](https://github.com/StormSurgeLive/asgs/wiki/ASGS-Compiling-ADCIRC). 
+
 In this guide, the minimal installation of ADCIRC that is being discussed is
 referred to as _ASGS lite_. This is an informal reference, and may change
 in the future. The point is that a full build of ASGS is not needed if all
