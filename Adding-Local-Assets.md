@@ -11,24 +11,37 @@ Users may add locally maintained resources, that includes:
 The basic idea is there is a single local directory maintained somehow that
 mirrors the directory structure of the upstream ASGS repository. This directory
 is tracked internally via the environmental variable, `ASGS_LOCAL_DIR`. This
-environmental variable is set when first building `asgs` via the `-p` option.
+environmental variable is set when first building `asgs` via the `-L` option.
 See details in the next section.
 
 # Initializing Local Support
+
+## New ASGS Installations
 
 Starting local asset support begins with there being a already in place before
 ASGS is initially built. The general proceedure is to just run `init-asgs.sh` with
 a flag that tells it where the local assets are to be found:
 
-1. run `init-asgs.sh` with the `-p` option, NOTE: if any local platforms are
+1. run `init-asgs.sh` with the `-L` option, NOTE: if any local platforms are
 defined locally, they will show up in the list:
 
-  `./init-asgs.sh -p path/to/local-asset-dir`
+  `./init-asgs.sh -L path/to/local-asset-dir`
 
 2. follow wizard to install ASGS as documented elsewhere in this wiki
 
 3. once installed, observe that the `./update-asgs` wrapper contains the environmental
-variable defined from the `-p` option passed, `ASGS_LOCAL_DIR`.
+variable defined from the `-L` option passed, `ASGS_LOCAL_DIR`.
+
+## Existing ASGS Installations
+
+The following command will update all that is needed in order to add local asset
+support to an existing ASGS installation:
+
+  `./init-asgs.sh -b -L path/to/local-assets-dir -x "--run-steps update-shell"`
+
+This is necessary because, crucually the `./update-asgs` helper script must be updated
+to reflect the location of the local assets directory. Otherwise, this connection
+would not persist after `./update-asgs` is run to do normal updating.
 
 # Adding Local Assets
 
@@ -63,11 +76,17 @@ The rest of the information for adding a new mesh is nearly identical the docume
 for [adding a new mesh](https://github.com/StormSurgeLive/asgs/wiki/Adding-a-New-Mesh).
 
 When trying to add local mesh support to an ASGS installation that already exists,
-`init-asgs.sh -p path/to/local-assets-dir -x --update-shell` can be used to re-run
+`./init-asgs.sh -b -L path/to/local-assets-dir -x "--update-shell"` can be used to re-run
 the wizard and to regenerate `./update-asgs` with the proper `ASGS_LOCAL_DIR` set
 without disrupting the local installation.
 
 ## Local ADCIRC Patch Sets
 
-This capability is possible, but in flux. For up to date information, please visit
-for [adding or modifying ADCIRC patches](https://github.com/StormSurgeLive/asgs/wiki/ASGS-Compiling-ADCIRC).
+This capability is now available in ASGS. It requires supporting a directory structure
+of ADCIRC patches that reflects the structure provided by ASGS.
+
+Assuming one has in place, `build adcirc` will find the locally retained versions of
+ADCIRC for listing and use with the `build adcirc` command.
+
+See the section above on *Initializing Local Asset Support* to see how to such a resource
+to a new or existing ASGS installation. 
