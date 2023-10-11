@@ -14,7 +14,7 @@ is tracked internally via the environmental variable, `ASGS_LOCAL_DIR`. This
 environmental variable is set when first building `asgs` via the `-L` option.
 See details in the next section.
 
-# Initializing Local Support
+# <a id="initialize"></a> Initializing Local Support
 
 ## New ASGS Installations
 
@@ -88,5 +88,5 @@ of ADCIRC patches that reflects the structure provided by ASGS.
 Assuming one has in place, `build adcirc` will find the locally retained versions of
 ADCIRC for listing and use with the `build adcirc` command.
 
-See the section above on *Initializing Local Asset Support* to see how to such a resource
+See the section above on [Initializing Local Asset Support](#initialize) to see how to such a resource
 to a new or existing ASGS installation. 
