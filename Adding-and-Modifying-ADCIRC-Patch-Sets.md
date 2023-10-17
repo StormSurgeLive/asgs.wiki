@@ -124,7 +124,7 @@ directory
 11. run `git log` and see the commits from the patches already supported in the
 starting patch set; run also `git branch` to see that you are in a new branch
 named after the ADCIRC profile name you specified during `build adcirc`'s wizard
-**12.** <a name=set-url></a>since this code was probably `git clone`'d from the upstream ADCIRC repo, be
+<b>12.</b> <a name=set-url></a>since this code was probably `git clone`'d from the upstream ADCIRC repo, be
 sure to change the URL that is associated with the `origin` _remote_
 ```
   git remote set-url origin git@.... # specify the new "origin" here
