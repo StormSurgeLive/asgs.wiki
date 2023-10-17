@@ -124,7 +124,7 @@ directory
 11. run `git log` and see the commits from the patches already supported in the
 starting patch set; run also `git branch` to see that you are in a new branch
 named after the ADCIRC profile name you specified during `build adcirc`'s wizard
-12. since this code was probably `git clone`'d from the upstream ADCIRC repo, be
+12. <a name=set-url></a>since this code was probably `git clone`'d from the upstream ADCIRC repo, be
 sure to change the URL that is associated with the `origin` _remote_
 ```
   git remote set-url origin git@.... # specify the new "origin" here
@@ -142,22 +142,26 @@ generated and stored for testing using the following command:
 ```
   git diff > $SCRIPTDIR/patches/ADCIRC/patchset-dir/NN-issue-XYZ.patch
 ``` 
-Note: this might not exactly work for you; please ask for help when making this
-taking this step
+Note: this might work exactly for your situtation; please ask for help when making
+this taking this step because it'd out of scope to cover patch generation via
+`git` here.
 
 # Maintaining or Updating an ADCIRC Patch Set
 
-Usually, it is preferred to have 1 patch per file. Let's assume there is
-only one patch, and it's for `work/cmplrflags.mk`, which is currently the
-typical case.
+Usually, it is preferred to have 1 patch per logical change. Let's assume
+there is only one patch, and it's for `work/cmplrflags.mk`, which is currently
+the typical case. However, it is no problem to have more than 1 patch as long
+as they are ordered properly and are logically divided by file or change unit.
 
-The methodology is straightforward here, as well. The recommend approach is:
+The goal is to get a local version of the ADCIRC repo that has all the current
+patches applied (as commits) and in your own branch.
 
 1. while in `asgsh`, run `build adcirc`
 2. select the patch set to be updated
 3. run through the wizard, through the current patch application process
 4. select NO when prompted to build ADCIRC
 5. `cd` into the directory with the source, most likely `$SCRIPTDIR/opt/models/adcircs/adcirc-cg-patchset-dir`
+6. change the "origin" to the one you want, (see [step 12](#set-url) above)
 6. make the necessary modifications
 7. recreate the patch file using the `git diff` command described in the section
 above 
