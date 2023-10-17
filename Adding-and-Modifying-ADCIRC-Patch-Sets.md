@@ -95,7 +95,7 @@ This implies a couple of things; namely:
 4. `git` can be very helpful for creating, maintaining, and troubleshooting patch sets
 
 <a name=new-patch-set></a>
-#Creating a New ADCIRC Patch Set
+# Creating a New ADCIRC Patch Set
 
 Creating a new patch set is pretty straightforward when using `git`. Assuming
 a locally cloned ADCIRC source directory from the official *upstream* repo,
@@ -148,7 +148,7 @@ this taking this step because it'd out of scope to cover patch generation via
 `git` here.
 
 <a name=existing-patch-set></a>
-#Maintaining or Updating an ADCIRC Patch Set
+# Maintaining or Updating an ADCIRC Patch Set
 
 Usually, it is preferred to have 1 patch per logical change. Let's assume
 there is only one patch, and it's for `work/cmplrflags.mk`, which is currently
