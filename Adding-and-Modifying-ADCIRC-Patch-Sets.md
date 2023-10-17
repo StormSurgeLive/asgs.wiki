@@ -94,7 +94,8 @@ This implies a couple of things; namely:
 3. we are operating entirely under the ASGS Shell Environment (`asgsh`)
 4. `git` can be very helpful for creating, maintaining, and troubleshooting patch sets
 
-#<a name=new-patch-set></a> Creating a New ADCIRC Patch Set
+<a name=new-patch-set></a>
+#Creating a New ADCIRC Patch Set
 
 Creating a new patch set is pretty straightforward when using `git`. Assuming
 a locally cloned ADCIRC source directory from the official *upstream* repo,
@@ -146,7 +147,8 @@ Note: this might work exactly for your situtation; please ask for help when maki
 this taking this step because it'd out of scope to cover patch generation via
 `git` here.
 
-#<a name=existing-patch-set></a> Maintaining or Updating an ADCIRC Patch Set
+<a name=existing-patch-set></a>
+#Maintaining or Updating an ADCIRC Patch Set
 
 Usually, it is preferred to have 1 patch per logical change. Let's assume
 there is only one patch, and it's for `work/cmplrflags.mk`, which is currently
@@ -202,4 +204,4 @@ build. Use the `asgs-build.sh` file for building, this contains the build
 commands that `build adcirc` uses ultimately
 
 The best position to troubleshooting a broken patch starts with the ones outlined
-above for [create a new patchset](#new-patch-set)  or (updating an existing patch set)[#existing-patch-set].
+above for [create a new patchset](#new-patch-set)  or [updating an existing patch set](#existing-patch-set).
