@@ -205,3 +205,9 @@ commands that `build adcirc` uses ultimately
 
 The best position to troubleshooting a broken patch starts with the ones outlined
 above for [create a new patchset](#new-patch-set)  or [updating an existing patch set](#existing-patch-set).
+
+Once you set up your development environment in this way, it is best to focus on just
+making the code compile and ensure it is correct. Once this is the case, push the dev
+branch up to your [git remote](#set-remote) of choice. Once it is up there and known
+to be working, ask for help to produce the patch set for testing within the `build adcirc`
+wizard.
