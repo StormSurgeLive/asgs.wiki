@@ -156,26 +156,20 @@ as they are ordered properly and are logically divided by file or change unit.
 The goal is to get a local version of the ADCIRC repo that has all the current
 patches applied (as commits) and in your own branch.
 
+As a result of the following methodology, there will be an additional patch created
+on top of the current patch set.
+
 1. while in `asgsh`, run `build adcirc`
 2. select the patch set to be updated
 3. run through the wizard, through the current patch application process
 4. select NO when prompted to build ADCIRC
 5. `cd` into the directory with the source, most likely `$SCRIPTDIR/opt/models/adcircs/adcirc-cg-patchset-dir`
 6. change the "origin" to the one you want, (see [step 12](#set-url) above)
-6. make the necessary modifications
-7. recreate the patch file using the `git diff` command described in the section
-above 
-
-If you wish to keep the current patches, then an extra step myst be take
-after *step 5*:
-
-5.b. `git commit` current changes; after that only the changes made after the
-current patch set has been applied, will be output with the `git diff`. Be sure
-not to over-write the existing patch and to increment the number prepending
-the file name so that it gets applied in the same order.
-
-Also, if this is for an officially supported patch; do not forget to `git add`
-the new patch file.
+7. make the necessary modifications, testing, etc - **be sure to treat this as a real development
+branch on your own _remote_**; in the meantime do not worry about the logistics of generating a
+patch. Focus on implementing your changes as you would normally.
+8. for testing builds, take advantage of the `./asgs-build.sh` script that is in this directory
+9. when done and ready to make the patch; as for help, `git` has many options to do this.
 
 # Maintaining Local or Private ADCIRC Patch Sets
 
@@ -184,9 +178,11 @@ or another.
 
 Currently the best way to have local patch sets show up in the
 `build adcirc` menu is simply to copy the patch set directories into
-`$SCRIPTDIR/patches/ADCIRC`. This is unelegant, but effective. Making this
-process easier in the future depends on receiving feedback from different
-sites using ASGS in this way with suggestions for improving this workflow.
+`$SCRIPTDIR/patches/ADCIRC`. This is unelegant, but effective for immediate use.
+
+For longer term use of local patch sets, please [see the page on managing local
+resources](https://github.com/StormSurgeLive/asgs/wiki/Adding-Local-Assets#local-adcirc-patch-sets)
+supported by ASGS.
 
 # Appendix I - Supported ADCIRC Code Sources
 
