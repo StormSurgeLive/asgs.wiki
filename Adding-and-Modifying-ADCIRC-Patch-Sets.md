@@ -208,6 +208,6 @@ above for [create a new patchset](#new-patch-set)  or [updating an existing patc
 
 Once you set up your development environment in this way, it is best to focus on just
 making the code compile and ensure it is correct. Once this is the case, push the dev
-branch up to your [git remote](#set-remote) of choice. Once it is up there and known
+branch up to your `git` _remote_ [see above](#set-url) of choice. Once it is up there and known
 to be working, ask for help to produce the patch set for testing within the `build adcirc`
 wizard.
