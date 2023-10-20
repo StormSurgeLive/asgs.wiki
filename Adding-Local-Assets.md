@@ -76,10 +76,10 @@ For information on adding a new platform, view the file `./platforms/README`.
 
 ## Locally Defined SSH Server
 
-Adding private or locally defined SSH servers to use for sending output
-files doesn't require `ASGS_LOCAL_DIR` to be defined at this time because
-it is not supported yet.  For information on adding a new SSH server, view
-the file `./ssh-servers/README`.
+ASGS supports defining your own local set of remote servers.
+
+Adding private or locally defined SSH servers is as easy as following the structure
+in `$SCRIPTDIR/ssh-servers` inside of your `$ASGS_LOCAL_DIR/ssh-servers`.
 
 There is an Issue #1019 to add support for this in `ASGS_LOCAL_DIR`.
 
