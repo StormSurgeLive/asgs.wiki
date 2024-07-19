@@ -58,3 +58,17 @@ prompt> ./init-asgs.sh -b -x "--update-shell"
 ...
 prompt> ./asgsh
 ```
+
+# Detecting Model Failure
+
+Counting the number of missing values to see if all values are missing:
+```
+ncap2 -O -C -v -s "print(zeta(0:0:1,0:1813442:1).number_miss(),\"%d\");" fort.63.nc foo.nc
+```
+Counting the number of datasets in the file: 
+```
+ncks --trd -M ${1} | grep -E -i "^Root record dimension 0:" | cut -f 10- -d ' ' ;
+```
+
+
+
