@@ -117,6 +117,6 @@ sample output from the above:
 Compute the min, max, average, and standard deviation of water level over the full domain, for one dataset, excluding the -99999.0 _FillValue:
 ```bash
 for snap in $(seq 0 $(($ndset - 1))) ; do 
-   ncap2 -O -v -s "data[node]=0.0;data.set_miss(-99999.0);where((y >= 20.0 && y <= 30.1) && (x >= -95.0 && x <= -65.1)) data=zeta($snap:$snap:1,0:$(($np - 1)):1); elsewhere data=zeta@_FillValue; print(data.min(),\"%f \");print(data.max(),\"%f \");print(data.avg(),\"%f \");print((data-data.avg()).rmssdn(),\"%f \");print(data.number_miss(),\"%d\n\");" fort.63.nc foo.nc
+   ncap2 -O -v -s "data[node]=0.0;data.set_miss(-99999.0);data=zeta($snap:$snap:1,0:$(($np - 1)):1);print(data.min(),\"%f \");print(data.max(),\"%f \");print(data.avg(),\"%f \");print((data-data.avg()).rmssdn(),\"%f \");print(data.number_miss(),\"%d\n\");" fort.63.nc foo.nc
 done
 ```
