@@ -87,6 +87,8 @@ declare -a num_missing
 for snap in $(seq 0 $(($ndset - 1))) ; do 
    num_missing+=( $(ncap2 -O -C -v -s "print(zeta($snap:$snap:1,0:$(($np - 1)):1).number_miss(),\"%d\");" fort.63.nc diagnostics.nc) )
 done
-
-
-
+```
+Determine the max water level within a lat/lon bounding box for one dataset, automatically excluding dry values:
+```bash 
+ncap2 -O -v -s "bbox_msk[node]=0.0;where((y >= 20.0 && y <= 30.1) && (x >= -95.0 && x <= -65.1)) bbox_msk=zeta(0:0:1,0:$(($np - 1)):1); elsewhere bbox_msk=zeta@_FillValue; zeta_msk_max=bbox_msk.max(); print(zeta_msk_max,\"%f\"); " fort.63.nc foo.nc
+```
