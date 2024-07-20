@@ -61,14 +61,25 @@ prompt> ./asgsh
 
 # Detecting Model Failure
 
-Counting the number of missing values to see if all values are missing:
+Using [NCO](https://nco.sourceforge.net/nco.html#Shared-features) (netCDF Operators), specifically [ncap2](https://nco.sourceforge.net/nco.html#ncap2-netCDF-Arithmetic-Processor) (netCDF arithmetic processor) and [ncks](https://nco.sourceforge.net/nco.html#ncks-netCDF-Kitchen-Sink) (netCDF kitchen sink) as a concise method of creating diagnostics. 
+
+Determine the number of nodes
 ```
-ncap2 -O -C -v -s "print(zeta(0:0:1,0:1813442:1).number_miss(),\"%d\");" fort.63.nc foo.nc
+np=$(ncks --trd -m -M fort.63.nc | grep -E -i ": node, size =" | cut -f 7 -d ' ' | tr -d "," | uniq)
 ```
 Counting the number of datasets in the file: 
 ```
-ncks --trd -M ${1} | grep -E -i "^Root record dimension 0:" | cut -f 10- -d ' ' ;
+ndset=$(ncks --trd -M fort.63.nc | grep -E -i "^Root record dimension 0:" | cut -f 10- -d ' ')
 ```
+Counting the number of missing values in the first dataset to see if all values are missing:
+```
+ncap2 -A -C -v -s "print(zeta(0:0:1,0:$(($np - 1)):1).number_miss(),\"%d\");" fort.63.nc diagnostics.nc
+```
+Count the number of missing values in each dataset in a file:
+```
+for snap in $(seq 0 $(($ndset - 1))) ; do ncap2 -O -C -v -s "print(zeta($snap:$snap:1,0:$(($np - 1)):1).number_miss(),\"%d\");" fort.63.nc diagnostics.nc ; done
+```
+
 
 
 
