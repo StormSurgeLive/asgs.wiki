@@ -92,7 +92,25 @@ Determine the max water level within a lat/lon bounding box for one dataset:
 ```bash 
 ncap2 -O -v -s "bbox_msk[node]=0.0;where((y >= 20.0 && y <= 30.1) && (x >= -95.0 && x <= -65.1)) bbox_msk=zeta(0:0:1,0:$(($np - 1)):1); elsewhere bbox_msk=zeta@_FillValue; zeta_msk_max=bbox_msk.max(); print(zeta_msk_max,\"%f\"); " fort.63.nc foo.nc
 ```
-Compute the min, max, average, and standard deviation of water level, excluding the -99999.0 _FillValue:
+Compute the min, max, average, and standard deviation of water level within a lat/lon bounding box, for one dataset, excluding the -99999.0 _FillValue:
 ```bash
 ncap2 -O -v -s "bbox_msk[node]=0.0;bbox_msk.set_miss(-99999.0);where((y >= 20.0 && y <= 30.1) && (x >= -95.0 && x <= -65.1)) bbox_msk=zeta(0:0:1,0:$(($np - 1)):1); elsewhere bbox_msk=zeta@_FillValue; print(bbox_msk.max());print(bbox_msk.min());print(bbox_msk.avg());bbox_msk_stdev=(bbox_msk-bbox_msk.avg()).rmssdn();print(bbox_msk_stdev);print(bbox_msk.number_miss());" fort.63.nc foo.nc
+```
+Compute the min, max, average, and standard deviation of water level within a lat/lon bounding box, for one dataset, excluding the -99999.0 _FillValue:
+```bash
+for snap in $(seq 0 $(($ndset - 1))) ; do 
+   ncap2 -O -v -s "bbox_msk[node]=0.0;bbox_msk.set_miss(-99999.0);where((y >= 20.0 && y <= 30.1) && (x >= -95.0 && x <= -65.1)) bbox_msk=zeta($snap:$snap:1,0:$(($np - 1)):1); elsewhere bbox_msk=zeta@_FillValue; print(bbox_msk.min(),\"%f \");print(bbox_msk.max(),\"%f \");print(bbox_msk.avg(),\"%f \");print((bbox_msk-bbox_msk.avg()).rmssdn(),\"%f \");print(bbox_msk.number_miss(),\"%d\n\");" fort.63.nc foo.nc
+done
+```
+sample output from the above:
+```
+-0.968176 1.927551 0.473537 0.137439 912724
+-0.968176 1.927551 0.503579 0.136248 907240
+-0.968176 1.927551 0.528694 0.134726 901804
+-0.968176 1.927551 0.548272 0.132958 897026
+-0.968176 1.927551 0.561440 0.131201 893015
+-0.968176 1.927551 0.568402 0.130402 889561
+-0.968176 1.927551 0.569775 0.130022 887166
+-0.968176 1.927551 0.565483 0.129697 885613
+...
 ```
