@@ -68,18 +68,25 @@ Determine the number of nodes
 np=$(ncks --trd -m -M fort.63.nc | grep -E -i ": node, size =" | cut -f 7 -d ' ' | tr -d "," | uniq)
 ```
 Counting the number of datasets in the file: 
-```
+```bash
 ndset=$(ncks --trd -M fort.63.nc | grep -E -i "^Root record dimension 0:" | cut -f 10- -d ' ')
 ```
 Counting the number of missing values in the first dataset to see if all values are missing:
-```
-ncap2 -A -C -v -s "print(zeta(0:0:1,0:$(($np - 1)):1).number_miss(),\"%d\");" fort.63.nc diagnostics.nc
+```bash
+num_missing=$(ncap2 -A -C -v -s "print(zeta(0:0:1,0:$(($np - 1)):1).number_miss(),\"%d\");" fort.63.nc diagnostics.nc)
 ```
 Count the number of missing values in each dataset in a file:
+```bash
+for snap in $(seq 0 $(($ndset - 1))) ; do 
+   ncap2 -O -C -v -s "print(zeta($snap:$snap:1,0:$(($np - 1)):1).number_miss(),\"%d\");" fort.63.nc diagnostics.nc
+done
 ```
-for snap in $(seq 0 $(($ndset - 1))) ; do ncap2 -O -C -v -s "print(zeta($snap:$snap:1,0:$(($np - 1)):1).number_miss(),\"%d\");" fort.63.nc diagnostics.nc ; done
-```
-
+Count the number of missing values in each dataset in a file and store the number of missing values in an array:
+```bash
+declare -a num_missing
+for snap in $(seq 0 $(($ndset - 1))) ; do 
+   num_missing+=( $(ncap2 -O -C -v -s "print(zeta($snap:$snap:1,0:$(($np - 1)):1).number_miss(),\"%d\");" fort.63.nc diagnostics.nc) )
+done
 
 
 
