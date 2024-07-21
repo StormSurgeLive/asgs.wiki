@@ -64,8 +64,12 @@ prompt> ./asgsh
 Using [NCO](https://nco.sourceforge.net/nco.html#Shared-features) (netCDF Operators), specifically [ncap2](https://nco.sourceforge.net/nco.html#ncap2-netCDF-Arithmetic-Processor) (netCDF arithmetic processor) and [ncks](https://nco.sourceforge.net/nco.html#ncks-netCDF-Kitchen-Sink) (netCDF kitchen sink) as a concise method of creating diagnostics. 
 
 Determine the number of nodes
-```
+```bash
 np=$(ncks --trd -m -M fort.63.nc | grep -E -i ": node, size =" | cut -f 7 -d ' ' | tr -d "," | uniq)
+```
+Count the number of nodes that would be considered dry on cold start based on topobathy depth:
+```bash
+ncap2 -O -v -s "land_msk[node]=0.0;land_msk.set_miss(-99999.0);where(depth < 0.0) land_msk=-99999.0; elsewhere land_msk=depth; print(land_msk.number_miss(),\"%d\n\");" fort.63.nc foo.nc
 ```
 Counting the number of datasets in the file: 
 ```bash
