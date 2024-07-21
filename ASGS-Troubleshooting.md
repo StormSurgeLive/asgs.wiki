@@ -73,7 +73,7 @@ ndset=$(ncks --trd -M fort.63.nc | grep -E -i "^Root record dimension 0:" | cut 
 ```
 Counting the number of missing values in the first dataset to see if all values are missing:
 ```bash
-num_missing=$(ncap2 -A -C -v -s "print(zeta(0:0:1,0:$(($np - 1)):1).number_miss(),\"%d\");" fort.63.nc diagnostics.nc)
+num_missing=$(ncap2 -O -C -v -s "print(zeta(0:0:1,0:$(($np - 1)):1).number_miss(),\"%d\");" fort.63.nc diagnostics.nc)
 ```
 Count the number of missing values in each dataset in a file:
 ```bash
