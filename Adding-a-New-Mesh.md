@@ -144,6 +144,72 @@ jargon to name the common cases.
 
 Note, any variable may be redefined in each of these sections, including `INPUTDIR`, `CONTROLTEMPLATE`, etc.
 
+## Controlling Download and File Sources
+
+ASGS supports defining remote URIs fromw which the specified files may be downloaded.
+
+| Variable               | Value                                                              | Comment                                                                          |
+|------------------------|--------------------------------------------------------------------|----------------------------------------------------------------------------------|
+| `INPUTDIR`             | *$ASGS_LOCAL_DIR/input/meshes/STOFSatl-parameterPackage-default*   | differs from initialization                                                      |
+| `INITINPUT`           | *get-lfs.sh*                                                        | optional script that can be run if it exists in `$INPUTDIR`                      |
+| `MESHEXT`              | *xz*                                                               | supports 3 different compressinos: `xz` (default), `gz`, `null` (no compression) |
+| `MESHURL`              | *ssh://lsu_tds//data/archive/meshes/STOFSatl/parameterPackage-default* | supported schemes: `https://`, `http://`, `scp://` `ssh://`                  |
+| `NODALATTRIBUTESURL`   | *$MESHURL*                                                         |                                                                                  |
+| `OFFSETURL`            | *$MESHURL*                                                         |                                                                                  |
+| `LOADTIDEURL`          | *$MESHURL*                                                         |                                                                                  |
+
+For example, these are described in hypothetical entry below:
+
+```
+case $GRIDNAME in
+      #   
+   "STOFSatl")
+      #   
+      nodes=6056968
+      elements=11969815
+      INPUTDIR=$ASGS_LOCAL_DIR/input/meshes/STOFSatl
+      INITINPUT=asgs-lfs.sh
+      GRIDFILE=STOFSatl.14  # mesh (fort.14) file
+      MESHPROPERTIES=${GRIDFILE}.nc.properties
+      # wind at 10m fort.15 template
+      ELEVSTATIONS=STOFSatl_stations.txt
+      VELSTATIONS=$ELEVSTATIONS
+      METSTATIONS=$ELEVSTATIONS
+      RIVERINIT=null
+      RIVERFLUX=null              # this mesh has no rivers ...RIVERFLUX=null
+      HINDCASTRIVERFLUX=null
+      # interaction between mesh and models:
+      TIMESTEPSIZE=2.0            # adcirc time step size (seconds)
+      SWANDT=1800                 # swan timestep / coupling interval (seconds)
+      #zNorth="112.8516 40.3289  ! China-Argentina"  #only needed for negative ICS, like -ICS22 (rotated)    
+      selfAttractionEarthLoadTide=STOFSatl.24
+      # intersection between mesh, models, hpc platform, and number of compute cores:
+      HINDCASTWALLTIME="36:00:00" # hindcast wall clock time
+      ADCPREPWALLTIME="02:00:00"  # adcprep wall clock time, including partmesh
+      NOWCASTWALLTIME="24:00:00"  # longest nowcast wall clock time
+      FORECASTWALLTIME="24:00:00" # forecast wall clock time
+      # unit offset url https://asgs-static-assets.sfo2.digitaloceanspaces.com/offsets/unit_offset_hsofs.dat.xz
+      UNITOFFSETFILE=null
+      case $parameterPackage in
+        "hardcoded")
+           CONTROLTEMPLATENOROUGH=STOFSatl.nowindreduction.15.template
+           CONTROLTEMPLATE=STOFSatl_fort.15.template
+           CONTROLPROPERTIES=${CONTROLTEMPLATE}.properties
+           NAFILE=STOFSatl.13
+           NAPROPERTIES=${NAFILE}.properties
+           ;;  
+        "default")
+           #INITINPUT=get-lfs.sh
+           MESHEXT=xz
+           MESHURL=ssh://lsu_tds//data/archive/meshes/STOFSatl/parameterPackage-default
+           NODALATTRIBUTESURL=$MESHURL
+           OFFSETURL=$MESHURL
+           LOADTIDEURL=$MESHURL
+           INPUTDIR=$ASGS_LOCAL_DIR/input/meshes/STOFSatl-parameterPackage-default      # differs from initialization
+           CONTROLTEMPLATE=STOFSatl-default-fort.15.template
+```
+
+
 ## Make an Upstream Request
 
 If you wish for a mesh to be added, create a new [issue](https://github.com/StormSurgeLive/asgs/issues); and provide the following information:
