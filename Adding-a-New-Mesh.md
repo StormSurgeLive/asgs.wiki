@@ -1,4 +1,4 @@
-#Introduction
+# Introduction
 
 Adding support for a new mesh is not really hard, but over there years varying levels of support
 have been introduced.
@@ -148,15 +148,15 @@ Note, any variable may be redefined in each of these sections, including `INPUTD
 
 ASGS supports defining remote URIs fromw which the specified files may be downloaded.
 
-| Variable               | Value                                                              | Comment                                                                          |
-|------------------------|--------------------------------------------------------------------|----------------------------------------------------------------------------------|
-| `INPUTDIR`             | *$ASGS_LOCAL_DIR/input/meshes/STOFSatl-parameterPackage-default*   | differs from initialization                                                      |
-| `INITINPUT`           | *get-lfs.sh*                                                        | optional script that can be run if it exists in `$INPUTDIR`                      |
-| `MESHEXT`              | *xz*                                                               | supports 3 different compressinos: `xz` (default), `gz`, `null` (no compression) |
-| `MESHURL`              | *ssh://lsu_tds//data/archive/meshes/STOFSatl/parameterPackage-default* | supported schemes: `https://`, `http://`, `scp://` `ssh://`                  |
-| `NODALATTRIBUTESURL`   | *$MESHURL*                                                         |                                                                                  |
-| `OFFSETURL`            | *$MESHURL*                                                         |                                                                                  |
-| `LOADTIDEURL`          | *$MESHURL*                                                         |                                                                                  |
+| Variable               | Value                                                              | Comment                                                                               |
+|------------------------|--------------------------------------------------------------------|---------------------------------------------------------------------------------------|
+| `INPUTDIR`             | *$ASGS_LOCAL_DIR/input/meshes/STOFSatl-parameterPackage-default*   | differs from initialization                                                           |
+| `MESHEXT`              | *xz*                                                               | supports 3 different compressinos: `xz` (default), `gz`, `null` (no compression)      |
+| `MESHURL`              | *ssh://lsu_tds//data/archive/meshes/STOFSatl/parameterPackage-default* | supported schemes: `https://`, `http://`, `scp://` `ssh://`                       |
+| `NODALATTRIBUTESURL`   | *$MESHURL*                                                         |                                                                                       |
+| `OFFSETURL`            | *$MESHURL*                                                         |                                                                                       |
+| `LOADTIDEURL`          | *$MESHURL*                                                         |                                                                                       |
+| `INITINPUT`           | *get-lfs.sh*                                                        | optional script that can be run if it exists in `$INPUTDIR`; advanced; use with care! |
 
 For example, these are described in hypothetical entry below:
 
