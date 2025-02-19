@@ -150,9 +150,9 @@ ASGS supports defining remote URIs fromw which the specified files may be downlo
 
 | Variable               | Value                                                              | Comment                                                                               |
 |------------------------|--------------------------------------------------------------------|---------------------------------------------------------------------------------------|
-| `INPUTDIR`             | *$ASGS_LOCAL_DIR/input/meshes/STOFSatl-parameterPackage-default*   | differs from initialization                                                           |
+| `INPUTDIR`             | *$ASGS_LOCAL_DIR/input/meshes/atl-parameterPackage-default*   | differs from initialization                                                           |
 | `MESHEXT`              | *xz*                                                               | supports 3 different compressinos: `xz` (default), `gz`, `null` (no compression)      |
-| `MESHURL`              | *ssh://tds//data/archive/meshes/STOFSatl/parameterPackage-default* | supported schemes: `https://`, `http://`, `scp://` `ssh://`                       |
+| `MESHURL`              | *ssh://tds//data/archive/meshes/atl/parameterPackage-default* | supported schemes: `https://`, `http://`, `scp://` `ssh://`                       |
 | `NODALATTRIBUTESURL`   | *$MESHURL*                                                         |                                                                                       |
 | `OFFSETURL`            | *$MESHURL*                                                         |                                                                                       |
 | `LOADTIDEURL`          | *$MESHURL*                                                         |                                                                                       |
@@ -163,16 +163,16 @@ For example, these are described in hypothetical entry below:
 ```
 case $GRIDNAME in
       #   
-   "STOFSatl")
+   "atl")
       #   
       nodes=6056968
       elements=11969815
-      INPUTDIR=$ASGS_LOCAL_DIR/input/meshes/STOFSatl
+      INPUTDIR=$ASGS_LOCAL_DIR/input/meshes/atl
       INITINPUT=asgs-lfs.sh
-      GRIDFILE=STOFSatl.14  # mesh (fort.14) file
+      GRIDFILE=atl.14  # mesh (fort.14) file
       MESHPROPERTIES=${GRIDFILE}.nc.properties
       # wind at 10m fort.15 template
-      ELEVSTATIONS=STOFSatl_stations.txt
+      ELEVSTATIONS=atl_stations.txt
       VELSTATIONS=$ELEVSTATIONS
       METSTATIONS=$ELEVSTATIONS
       RIVERINIT=null
@@ -182,7 +182,7 @@ case $GRIDNAME in
       TIMESTEPSIZE=2.0            # adcirc time step size (seconds)
       SWANDT=1800                 # swan timestep / coupling interval (seconds)
       #zNorth="112.8516 40.3289  ! China-Argentina"  #only needed for negative ICS, like -ICS22 (rotated)    
-      selfAttractionEarthLoadTide=STOFSatl.24
+      selfAttractionEarthLoadTide=atl.24
       # intersection between mesh, models, hpc platform, and number of compute cores:
       HINDCASTWALLTIME="36:00:00" # hindcast wall clock time
       ADCPREPWALLTIME="02:00:00"  # adcprep wall clock time, including partmesh
@@ -192,21 +192,21 @@ case $GRIDNAME in
       UNITOFFSETFILE=null
       case $parameterPackage in
         "hardcoded")
-           CONTROLTEMPLATENOROUGH=STOFSatl.nowindreduction.15.template
-           CONTROLTEMPLATE=STOFSatl_fort.15.template
+           CONTROLTEMPLATENOROUGH=atl.nowindreduction.15.template
+           CONTROLTEMPLATE=atl_fort.15.template
            CONTROLPROPERTIES=${CONTROLTEMPLATE}.properties
-           NAFILE=STOFSatl.13
+           NAFILE=atl.13
            NAPROPERTIES=${NAFILE}.properties
            ;;  
         "default")
            #INITINPUT=get-lfs.sh
            MESHEXT=xz
-           MESHURL=ssh://tds//data/archive/meshes/STOFSatl/parameterPackage-default
+           MESHURL=ssh://tds//data/archive/meshes/atl/parameterPackage-default
            NODALATTRIBUTESURL=$MESHURL
            OFFSETURL=$MESHURL
            LOADTIDEURL=$MESHURL
-           INPUTDIR=$ASGS_LOCAL_DIR/input/meshes/STOFSatl-parameterPackage-default      # differs from initialization
-           CONTROLTEMPLATE=STOFSatl-default-fort.15.template
+           INPUTDIR=$ASGS_LOCAL_DIR/input/meshes/atl-parameterPackage-default      # differs from initialization
+           CONTROLTEMPLATE=atl-default-fort.15.template
 ```
 
 
