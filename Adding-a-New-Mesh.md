@@ -152,7 +152,7 @@ ASGS supports defining remote URIs fromw which the specified files may be downlo
 |------------------------|--------------------------------------------------------------------|---------------------------------------------------------------------------------------|
 | `INPUTDIR`             | *$ASGS_LOCAL_DIR/input/meshes/STOFSatl-parameterPackage-default*   | differs from initialization                                                           |
 | `MESHEXT`              | *xz*                                                               | supports 3 different compressinos: `xz` (default), `gz`, `null` (no compression)      |
-| `MESHURL`              | *ssh://lsu_tds//data/archive/meshes/STOFSatl/parameterPackage-default* | supported schemes: `https://`, `http://`, `scp://` `ssh://`                       |
+| `MESHURL`              | *ssh://tds//data/archive/meshes/STOFSatl/parameterPackage-default* | supported schemes: `https://`, `http://`, `scp://` `ssh://`                       |
 | `NODALATTRIBUTESURL`   | *$MESHURL*                                                         |                                                                                       |
 | `OFFSETURL`            | *$MESHURL*                                                         |                                                                                       |
 | `LOADTIDEURL`          | *$MESHURL*                                                         |                                                                                       |
@@ -201,7 +201,7 @@ case $GRIDNAME in
         "default")
            #INITINPUT=get-lfs.sh
            MESHEXT=xz
-           MESHURL=ssh://lsu_tds//data/archive/meshes/STOFSatl/parameterPackage-default
+           MESHURL=ssh://tds//data/archive/meshes/STOFSatl/parameterPackage-default
            NODALATTRIBUTESURL=$MESHURL
            OFFSETURL=$MESHURL
            LOADTIDEURL=$MESHURL
