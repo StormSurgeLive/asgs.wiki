@@ -168,7 +168,7 @@ case $GRIDNAME in
       nodes=6056968
       elements=11969815
       INPUTDIR=$ASGS_LOCAL_DIR/input/meshes/atl
-      INITINPUT=asgs-lfs.sh
+      INITINPUT=asgs-lfs.sh # name of file, not path; it is always run inside of $INPUTDIR, `if [ -x "$INPUTDIR/$INITINPUT" ]` is true
       GRIDFILE=atl.14  # mesh (fort.14) file
       MESHPROPERTIES=${GRIDFILE}.nc.properties
       # wind at 10m fort.15 template
