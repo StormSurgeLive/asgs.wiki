@@ -156,7 +156,7 @@ ASGS supports defining remote URIs fromw which the specified files may be downlo
 | `NODALATTRIBUTESURL`   | *$MESHURL*                                                         |                                                                                       |
 | `OFFSETURL`            | *$MESHURL*                                                         |                                                                                       |
 | `LOADTIDEURL`          | *$MESHURL*                                                         |                                                                                       |
-| `INITINPUT`           | *get-lfs.sh*                                                        | optional script that can be run if it exists in `$INPUTDIR`; advanced; use with care! |
+| `INITINPUT`           | *get-lfs.sh*                                                        | optional script that can be run if it exists in `$INPUTDIR`; it is just a name, not a path; it is assumed to exist inside of `$INPUTDIR` and run from within there. This is for advanced users; use with care. Ask for help if you are unsure. |
 
 For example, these are described in hypothetical entry below:
 
