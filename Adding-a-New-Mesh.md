@@ -209,7 +209,7 @@ case $GRIDNAME in
            CONTROLTEMPLATE=atl-default-fort.15.template
 ```
 
-**Example `$INITINPUT` Script**
+###Example `$INITINPUT` Script**
 
 This script must implement checking itself, since it is generic. In the example below, `$INITINPUT` is set up to be always run. It is always run in `$INPUTDIR`, and checks for each required file individually. If the file doesn't exist, it `scp`s it from the remote location to thw current working directory, which will always be `$INPUTDIR`.
 
