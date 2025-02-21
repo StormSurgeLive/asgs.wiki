@@ -209,6 +209,27 @@ case $GRIDNAME in
            CONTROLTEMPLATE=atl-default-fort.15.template
 ```
 
+**Example `$INITINPUT` Script**
+
+This script must implement checking itself, since it is generic. In the example below, `$INITINPUT` is set up to be always run. It is always run in `$INPUTDIR`, and checks for each required file individually. If the file doesn't exist, it `scp`s it from the remote location to thw current working directory, which will always be `$INPUTDIR`.
+
+```
+#!/bin/sh
+
+# fetches additional large files from a last know good source
+
+if [ ! -e ./atl.13 ]; then
+  scp tds:/data/archive/meshes/atl/atl.13 atl.13
+fi
+
+if [ ! -e ./atl.14 ]; then
+  scp tds:/data/archive/meshes/atl/atl.14 atl.14
+fi
+
+if [ ! -e ./atl.24 ]; then
+  scp tds:/data/archive/meshes/atl/atl.24 atl.24
+fi
+```
 
 ## Make an Upstream Request
 
