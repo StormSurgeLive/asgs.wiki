@@ -3,8 +3,13 @@
 ### Job Inventory
 
 The following command uses the `sq` command from the ASGS Shell and the Operator's list of statefiles to link a particular job to the ASGS instance that spawned it:
-```
+```bash
 for job in "$(sq)" ; do dir=$(echo "$job" | grep -oP 'asgs\d+') ; statefile=$(grep $dir $SCRATCH/*.state | sed "s?$SCRATCH/??g" | awk 'BEGIN { FS=":" } { print $1 }') ; echo "$job $statefile" ; done
+```
+### Number of Datasets in File
+
+```bash
+ncdump -h fort.63.nc | grep currently
 ```
 
 ## S3 Storage
