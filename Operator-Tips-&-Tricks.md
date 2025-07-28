@@ -1,3 +1,12 @@
+## One Liners
+
+### Job Inventory
+
+The following command uses the `sq` command from the ASGS Shell and the Operator's list of statefiles to link a particular job to the ASGS instance that spawned it:
+```
+for job in "$(sq)" ; do dir=$(echo "$job" | grep -oP 'asgs\d+') ; statefile=$(grep $dir $SCRATCH/*.state | sed "s?$SCRATCH/??g" | awk 'BEGIN { FS=":" } { print $1 }') ; echo "$job $statefile" ; done
+```
+
 ## S3 Storage
 
 Automated file transfers often use `scp` but `s3cmd` is increasingly used due to the prevalence of cloud storage with an S3 compatible interface (originally developed by Amazon for their cloud services but now an industry standard protocol in its own right). The DigtalOcean Spaces storage that we use for ASGS is also S3 compatible, hence this document. 
