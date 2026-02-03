@@ -20,6 +20,8 @@ Version differences between v56.0.4 and v56.1.0 (addition of CLE15
 
 ### Holland
 
+### LC12
+
 # Code
 
 vortexModel = "Holland" ! Holland or CLE15
@@ -44,6 +46,9 @@ From the new `fort.15` namelist `nws08Control` :
 
 Existing documentation on adcirc.org, the ADCIRC Wiki, and the ADCIRC ReadTheDocs site do not contain any documentation of the new symmetric vortex model implementation. 
 
-Key reference: Chavas, et al (2015)  [A Model for the Complete Radial Structure of the Tropical Cyclone Wind Field. Part I: Comparison with Observed Structure](https://journals.ametsoc.org/view/journals/atsc/72/9/jas-d-15-0014.1.xml) [DOI](https://doi.org/10.1175/JAS-D-15-0014.1) [PDF](https://journals.ametsoc.org/downloadpdf/view/journals/atsc/72/9/jas-d-15-0014.1.pdf)
+Chavas, et al (2015)  [A Model for the Complete Radial Structure of the Tropical Cyclone Wind Field. Part I: Comparison with Observed Structure](https://journals.ametsoc.org/view/journals/atsc/72/9/jas-d-15-0014.1.xml) [DOI](https://doi.org/10.1175/JAS-D-15-0014.1) [PDF](https://journals.ametsoc.org/downloadpdf/view/journals/atsc/72/9/jas-d-15-0014.1.pdf)
+
+
+Lin and Chavas (2012) [On hurricane parametric wind and applications in storm surge modeling](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2011JD017126) [PDF](https://agupubs.onlinelibrary.wiley.com/doi/epdf/10.1029/2011JD017126)
 
 
