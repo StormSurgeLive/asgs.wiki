@@ -24,6 +24,23 @@ Version differences between v56.0.4 and v56.1.0 (addition of CLE15
 
 # Code
 
+# Examples
+
+From the ADCIRC Test Suite:
+
+[CLE15 Vortex Model](https://github.com/adcirc/adcirc-testsuite/tree/main/adcirc/adcirc_irene_cle15)
+
+[CLE Vortex Model with LC12 Background Wind](https://github.com/adcirc/adcirc-testsuite/tree/main/adcirc/adcirc_irene_cle15_lc12)
+
+[Holland Vortex Model with LC12 Background Wind](https://github.com/adcirc/adcirc-testsuite/tree/main/adcirc/adcirc_irene_holland_lc12)
+
+[Original ADCIRC Holland Vortex Mode](https://github.com/adcirc/adcirc-testsuite/tree/main/adcirc/adcirc_irene_holland_legacy)
+
+[New ADCIRC Holland Vortex Model](https://github.com/adcirc/adcirc-testsuite/tree/main/adcirc/adcirc_irene_holland_new)
+
+## Data Sources
+
+[HURDAT2](https://www.nhc.noaa.gov/data/#hurdat)
 
 # Parameter Definitions
 
