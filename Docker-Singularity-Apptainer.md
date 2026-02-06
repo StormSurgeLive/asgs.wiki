@@ -38,7 +38,7 @@ I don't understand the `--user $(id -u)` option as well as I'd like, but I gathe
 
 #### Apptainer
 
-### Troubleshooting
+# Troubleshooting
 
 **From Jason:** I tried to rebuild an image from Dockerfile.dev but the build failed with messages like the following:
 ```
