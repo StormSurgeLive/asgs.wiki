@@ -36,6 +36,12 @@ I don't understand the `--user $(id -u)` option as well as I'd like, but I gathe
 
 #### Singularity
 
+[Example Singularity recipe file](https://github.com/lsuhpchelp/singularity/blob/adcirc/recipes/adcirc/adcirc.def)
+
+* is based on Rocky Linux 8.5 and includes Intel oneAPI 2021.4 inside
+* produces all binaries including utilities
+* installs all binaries into /usr/local/bin
+
 #### Apptainer
 
 # Troubleshooting
