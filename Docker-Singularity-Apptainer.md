@@ -21,7 +21,22 @@ https://hub.docker.com/r/asgsdockerhub/2019stable
 
 ### ADCIRC
 
+#### Docker
 
+Here is an example of running a test case using the ADCIRC Docker container from Docker Hub. I used the following commands:
+```
+docker pull adcircorg/adcirc
+git clone https://github.com/adcirc/adcirc-testsuite.git
+cd adcirc-testsuite/adcirc/adcirc_shinnecock_inlet
+docker container run --user $(id -u) --rm --mount type=bind,src=.,target=/home/adcirc adcircorg/adcirc:latest adcirc 
+```
+The only detail not shown in those commands is that I also modified the `fort.15` file for the test case so that it generates NetCDF-4 output, since it doesn't by default. Then, I was able to read that output directly with QGIS as a simple showcase of ADCIRC + Docker.
+
+I don't understand the `--user $(id -u)` option as well as I'd like, but I gather that it's necessary because the ADCIRC container switches to a non-root user (as I understand is good practice) which has an ID of 1001, and that doesn't match the user ID on my system. So when I tried to run without that option, the container didn't have permission to create files, which of course caused an error. One obvious solution to this permissions issue is to just change permissions on the test case directory so that any user can write to it, but the `--user` option seemed to be a bit cleaner. I don't know if this is the best approach though, so I'll have to look into it more.
+
+#### Singularity
+
+#### Apptainer
 
 ### Troubleshooting
 
