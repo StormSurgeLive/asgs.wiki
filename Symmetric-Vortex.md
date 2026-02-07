@@ -18,6 +18,12 @@ Version differences between v56.0.4 and v56.1.0 (addition of CLE15
 
 ### CLE15 
 
+Source code for [New wind forcing option (CLE15 wind model) for hurricane surge simulation with ADCIRC](https://www.designsafe-ci.org/data/browser/public/designsafe.storage.published/PRJ-3467) in PRJ-3467 on DesignSafe. [https://doi.org/10.17603/ds2-xd0r-bk81](https://doi.org/10.17603/ds2-xd0r-bk81) 
+
+**Description:** The complete hurricane surface wind profile model, CLE15, is added into the ADCIRC model as a new wind forcing option. To use the new wind forcing model in ADCIRC, the user should replace the file `/ADCIRC_PATH/src/wind.F` with `wind_princeton.F` and rename it as `wind.F`. The `NWS` option in file `fort.22` should be set as `8`. The dynamic Holland model for `NWS=8` is replaced by the CLE15 wind model in file `wind_princeton.F`. For all the changes related to the CLE15 model, please search the `wind_princeton.F` file with "BY SHUAI START" and "BY SHUAI END".
+
+**Reference:** Wang. S., Lin. N., and Gori. A. (2022): "Investigation of tropical cyclone wind models with application to storm tide simulations". Journal of Geophysical Research: Atmospheres.
+
 ### Holland
 
 ### LC12
@@ -70,5 +76,3 @@ Chavas, et al (2015)  [A Model for the Complete Radial Structure of the Tropical
 ## LC12 Background Wind Model
 
 Lin and Chavas (2012) [On hurricane parametric wind and applications in storm surge modeling](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2011JD017126) [PDF](https://agupubs.onlinelibrary.wiley.com/doi/epdf/10.1029/2011JD017126)
-
-
