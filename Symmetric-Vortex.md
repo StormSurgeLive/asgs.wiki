@@ -67,7 +67,7 @@ From the new `fort.15` namelist `nws08Control` :
 
 # Resources
 
-Existing documentation on adcirc.org, the ADCIRC Wiki, and the ADCIRC ReadTheDocs site do not contain any documentation of the new symmetric vortex model implementation. 
+Existing documentation on [adcirc.org](https://adcirc.org), the [ADCIRC Wiki](https://wiki.adcirc.org/Main_Page), and the [ADCIRC ReadTheDocs](https://adcirc.github.io/adcirc) site do not contain any documentation of the new symmetric vortex model implementation. 
 
 ## CLE Vortex Model
 
