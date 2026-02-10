@@ -46,7 +46,13 @@ From the ADCIRC Test Suite:
 
 ## Data Sources
 
-[HURDAT2](https://www.nhc.noaa.gov/data/#hurdat)
+* [HURDAT2](https://www.nhc.noaa.gov/data/#hurdat) main page
+* HURDAT2 format documentation [(PDF)](https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atl-1851-2021.pd)
+
+Andrew 1992 Peak Intensity:
+```
+19920823, 2100, L, HU, 25.4N,  76.6W, 140,  923, -999, -999, -999, -999, -999, -999, -999, -999, -999, -999, -999, -999, -999
+```
 
 # Parameter Definitions
 
