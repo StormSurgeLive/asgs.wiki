@@ -49,7 +49,7 @@ From the ADCIRC Test Suite:
 * [HURDAT2](https://www.nhc.noaa.gov/data/#hurdat) main page
 * HURDAT2 format documentation [(PDF)](https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atl-1851-2021.pd)
 
-Andrew 1992 Peak Intensity:
+Andrew 1992 First Landfall:
 ```
 19920823, 2100, L, HU, 25.4N,  76.6W, 140,  923, -999, -999, -999, -999, -999, -999, -999, -999, -999, -999, -999, -999, -999
 ```
