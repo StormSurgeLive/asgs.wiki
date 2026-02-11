@@ -39,7 +39,7 @@ $$
 \gamma = 2C_d/w_{cool}
 $$
 
-where $M_o$ is the angular momentum at radius $r$, $C_d$ is the surface drag coefficient $w_{cool}$ is the free-tropospheric air subsidence rate, and $r_0$ is the radius of diminishing winds (i.e., at $r=r_0$, $V=0$). Angular momentum is calculated as $M = rV+(1/2)*fr^2$
+where $M_o$ is the angular momentum at radius $r$, $C_d$ is the surface drag coefficient $w_{cool}$ is the free-tropospheric air subsidence rate, and $r_0$ is the radius of diminishing winds (i.e., at $r=r_0$, $V=0$). Angular momentum is calculated as $M = rV+(1/2)fr^2$
 
 To find the complete wind profile, a radius $r_a$ is found where the angular momentum of the inner model and outer model as well as their derivatives match. Rather than solve for the angular momentum, this subroutine instead  solves for V iteratively in both the inner and outer models with given $(r_m, V_m)$ and estimates of $r_0$ until 
 $M_o(r_m,V_m,r_0,r_a) = M_i(r_m,V_m,r_0,r_a) = M_a$
