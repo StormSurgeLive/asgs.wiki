@@ -6,7 +6,7 @@
 2. via commandline or terminal once Docker is installed,
 3. For WSL2, best practices include
    1. Install Windows Terminal and make it the default (instead of Command Prompt, `cmd`)
-   2. Before ASGS can be set up in Ubuntu (under WSL2), the packages listed in the ASGS Install Wiki should be installed with `sudo`
+   2. Before ASGS can be set up in Ubuntu (under WSL2), the packages listed in the [ASGS Installing](https://github.com/StormSurgeLive/asgs/wiki/ASGS-Installing) Wiki should be installed with `sudo`
    4. Install Visual Studio Code for Windows and the Remote WSL Extension within Visual Studio Code
    5. Install Docker Desktop with support for WSL2
   
