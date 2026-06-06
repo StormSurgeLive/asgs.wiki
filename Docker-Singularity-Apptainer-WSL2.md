@@ -6,12 +6,9 @@
 2. via commandline or terminal once Docker is installed,
 3. For WSL2, best practices include
    1. Install Windows Terminal and make it the default (instead of Command Prompt, `cmd`)
-   2. Before ASGS can be installed in Ubuntu (under WSL2), the `build-essential` package must be installed with `sudo apt-get install build-essential`
-   3. The `gfortran` compiler should be installed with `sudo apt-get install gfortran`
-   4. In order to compile netcdf, the `m4` and `zlib1g-dev` packages must be installed with `sudo apt-get install m4 zlib1g-dev`
+   2. Before ASGS can be set up in Ubuntu (under WSL2), the packages listed in the ASGS Install Wiki should be installed with `sudo`
    4. Install Visual Studio Code for Windows and the Remote WSL Extension within Visual Studio Code
-
-
+   5. Install Docker Desktop with support for WSL2
   
 ### ASGS
 
