@@ -32,6 +32,7 @@ apt-get install -y gfortran wget curl vim screen htop tmux git sudo
 apt-get install -y zip
 apt-get install -y cmake  # needed for wgrib2
 apt-get install -y m4     # needed for netcdf
+apt-get install -y flex   # needed for nco
 ```
 The exact package list varies from one linux distribution to another. Many of the issues that may be encountered in ASGS Brew are the result of unresolved dependencies on the host environment.
 
