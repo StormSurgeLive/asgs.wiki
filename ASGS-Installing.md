@@ -22,7 +22,7 @@ export SCRATCH=/srv/scratch
 ```
 ## Bare Operating System
 
-The best way to see the host OS requirements is to look at the packages installed by the Dockerfiles in `cloud/Dockerfiles`, including `Dockerfile.xenial` for example. Here is a list of Ubuntu 18.04 packages installed in that container to support ASGS installation: 
+The best way to see the host OS requirements is to look at the packages installed by the Dockerfiles in `cloud/Dockerfiles`, including `Dockerfile.xenial` for example. Here is a list of Ubuntu 18.04 packages installed in that container to support ASGS installation (you may need to prepend `sudo` to these commands): 
 
 ```
 apt-get update
@@ -30,6 +30,7 @@ apt-get install -y build-essential checkinstall
 apt-get install -y zlib1g-dev libssl-dev libexpat1-dev
 apt-get install -y gfortran wget curl vim screen htop tmux git sudo
 apt-get install -y zip
+apt-get install -y cmake  # needed for wgrib2
 ```
 The exact package list varies from one linux distribution to another. Many of the issues that may be encountered in ASGS Brew are the result of unresolved dependencies on the host environment.
 
