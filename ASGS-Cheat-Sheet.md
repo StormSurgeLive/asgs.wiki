@@ -1,60 +1,64 @@
-# ASGS Shell Environment Quick Reference 1.6
+# ASGS Shell Quick Reference
 
-This document is best viewed on a wide screen, without the side
-bar listing all the docs in the wiki. This guide may also be cloned
-locally, within `asgsh` using the `fetch docs` command:
+### Install and update from your login shell
 
-    asgs (default)> fetch docs
-    asgs (default)> vim git/asgs.wiki/ASGS-Cheat-Sheet.md
+Run the install and update commands from the ASGS checkout.
 
-The following tables generally tracks one's needs at the go about
-setting up ASGS for the first time; then subsequently as one uses
-ASGS. Please let us know what's missing and we will gladly add it. 
+| Task | Command | Notes |
+|---|---|---|
+| Clone ASGS | `git clone https://github.com/StormSurgeLive/asgs.git` | Public HTTPS clone works without an SSH key. |
+| Install ASGS | `./init-asgs.sh` | Starts the installation wizard. |
+| Install with local assets | `./init-asgs.sh -L /path/to/assets` | The directory must already exist. See [Adding Local Assets](https://github.com/StormSurgeLive/asgs/wiki/Adding-Local-Assets). |
+| Update the shell on `master` | `git pull --ff-only origin master` then `./update-asgs --update-shell` | If your generated wrapper is older, rerun `./init-asgs.sh` to refresh it. |
+| List installation steps | `./update-asgs --list-steps` | Use the displayed names with `--run-steps`. |
+| Run selected steps | `./update-asgs --run-steps hdf5,netcdf4` | Pass flags as separate arguments. Step names are comma-separated. |
+| Clean selected steps | `./update-asgs --run-steps hdf5,netcdf4 --clean` | Runs the cleanup actions defined for those steps. |
+| Open ASGS Shell | `./asgsh` or `./asgsh -p PROFILE` | `-p` loads a saved profile at startup. |
 
-## Installation and Updating (commands issued in login shell)
+### Set up a profile inside `asgsh`
 
-| For this                 | Do this                                                |   Notes                                                                     |
-| ------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------------|
-| Prepare for Installation | login to Github account; upload an ssh key             | not required, highly recommended for set up and maintenance                 |
-| Get ASGS from Github     | `git clone  git@github.com:StormSurgeLive/asgs.git`    | needs ssh keys                                                              |
-| Install ASGS             | `cd /path/to/asgs; ./init-asgs.sh`                     | starts an interactive “wizard”; build takes a while (grab a cup of joe)     |
-| Install ASGS + local path| `cd /path/to/asgs; ./init-asgs-sh -p path/to/assets`   | points `init-asgs.sh` to a path containing local assets (platform info, etc)|
-| Update asgsh shell       | `git pull origin master; ./update-asgsh --update-shell`| assumes `pwd` is `asgs/` and the git branch is `master`                     |
-| List available “steps”   | `./update-asgsh "--list-steps"`                        | quoting flags are needed for all flags passed to asgs-brew.pl               |
-| Run a specific "step"    | `./update-asgsh "--run-steps stepA,stepB,etc.."`       | multiple steps are comma-delimited without spaces                           |
-| Uninstall Everything     | `./update-asgsh "--clean"`                             |                                                                             |
-| Clean specific "steps"   | `./update-asgsh "--run-steps stepA,stepB --clean"`     | runs "--clean" for steps specified by "--run-steps"                         |
+| Task | Command |
+|---|---|
+| Check the ASGS installation | `verify` |
+| Build, list, or select ADCIRC | `build adcirc`, `list adcirc`, `load adcirc BUILD` |
+| Test the selected ADCIRC build | `verify adcirc` |
+| List or load profiles | `list profiles`, `load profile PROFILE` |
+| Create a starting configuration | `init config` |
+| Use an existing configuration | `rebuild profile /path/to/config.sh` |
+| Set or edit the current configuration | `define config /path/to/config.sh`, `edit config` |
+| Save, clone, or reload a profile | `save profile PROFILE`, `clone profile`, `rl` |
+| Browse the mesh registry | `list meshes` |
+| Get a local copy of the wiki | `fetch docs`, then `docsd` |
+| See shell commands, list targets, and aliases | `help`, `list options`, `alias -p` |
 
-## ASGS Interactive Shell Environment 
+### Check a configuration with `asgs-lint`
 
-| For this                 | Do this                                                |   Notes                                                                 |
-| ------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- |
-| Start ASGS Shell         | `asgsh`                                                | `[-h] [-x][-d] [ -p PROFILE-NAME]`                                      |
-| Install ADCIRC           | `asgs (default)> build adcirc`                         | requires access to ADCIRC GitHub repo                                   |
-| Verify environment       | `asgs (default)> verify`                               | run after install or updates                                            |
-| List Profiles            | `asgs (default)> list profiles`                        |                                                                         |
-| Load Profile             | `asgs (default)> load profile PROFILE-NAME`            |                                                                         |
-| List ADCIRCs             | `asgs (default)> list adcirc`                          |                                                                         |
-| Load ADCIRC              | `asgs (default)> load adcirc`                          | sets envar ADCIRCDIR                                                    |
-| Define Config            | `asgs (default)> define config to/asgs-config-file`    |                                                                         |
-| Save Profile             | `asgs (default)> save profile PROFILE-NAME`            |                                                                         |
-| Clone Profile            | `asgs (default)> clone profile`                        |                                                                         |
-| Rebuild Profile          | `asgs (default)> rebuild profile`                      | prompts for path to existing config file                                |
-| See aliases (not in help)| `asgs (default)> alias -p`                             |                                                                         |
+Run `fetch asgs-lint` inside `asgsh` to install or update it. The linter checks configuration and platform settings statically, without executing the shell files. Run it after editing a configuration and before starting ASGS. Errors produce a nonzero exit status.
 
-## Realtime Operator Workflows & Tricks
+| Task | Command |
+|---|---|
+| Check the loaded profile’s configuration | `asgs-lint` |
+| Check a specific configuration file | `asgs-lint --config /path/to/config.sh` |
+| See how the linter interprets forcing, scenarios, and compute settings | `asgs-lint --explain` |
+| List checks and recognized variables | `asgs-lint --list rules`, `asgs-lint --list vars` |
+| List variables that belong in the environment or profile | `asgs-lint --list disallowed` |
 
-| For this                 | Do this                                                |   Notes                                                                 |
-| ------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- |
-| Download common git repo | `asgs (default) fetch <repo-name>`                     | e.g.,`fetch docs` will put the wiki repo into `$SCRIPTDIR/git/asgs.wiki`|
-| Load Profile             | `asgs (default)> load profile PROFILE-NAME`            |                                                                         |
-| Import Profile           | `asgs (default)> rebuild profile path/to/myconfig.sh   | <tab> completion for finding files is supported in this command         |
-| Check Config for Errors  | `asgs (PROFILE-NAME) asgs-lint`                        | you must load a profile first, command is silent if no errors are found |
-| Edit Config              | `asgs (PROFILE-NAME)> edit config`                     |                                                                         |
-| Run ASGS                 | `asgs (PROFILE-NAME)> run`                             |                                                                         |
-| cd to scratch            | `asgs (PROFILE-NAME)> goto scratchdir`                 | `s` is an alias                                                         |
-| cd to scriptdir          | `asgs (PROFILE-NAME)> goto scriptdir`                  | `sd` is an alias                                                        |
-| tail ASGS system log     | `asgs (PROFILE-NAME)> tailf syslog`                    | in another terminal                                                     |
-| Save Profile             | `asgs (PROFILE-NAME)> save profile PROFILE-NAME`       |                                                                         |
-| Verify Set Up            | `asgs (default)> verify`                               |                                                                         |
-| Verify Email             | `asgs (default)> verify email test@email.tld`          | inspects ~/asgs-global.conf, if correct attempts to email the address   |
+[asgs-lint documentation](https://github.com/StormSurgeLive/asgs-lint)
+
+### Run and monitor ASGS
+
+Run `fetch asgs-mon` inside `asgsh` to install or update the monitor. In one terminal pane, load your profile with `load profile PROFILE` and run `run`. In a second `asgsh` pane, load the **same profile** and run `asgs-mon`. The monitor tracks the instance by its configuration and picks up the new process when ASGS restarts under that profile.
+
+| Task | Command |
+|---|---|
+| Start ASGS | `run` |
+| Start the monitor without email | `asgs-mon --no-notify` |
+| Run one monitoring pass without email | `asgs-mon --once --no-notify` |
+| Read the latest saved monitor status | `asgs-mon --status` |
+| Check monitor setup | `asgs-mon --validate` |
+| List monitor checks or run one by name | `asgs-mon --list`, `asgs-mon --check CHECK` |
+| Follow the ASGS system log | `tailf syslog` |
+| Open the run, scratch, or script directory | `goto rundir`, `goto scratchdir`, `goto scriptdir` |
+| Check email setup or send a test | `verify email`, `verify email operator@example.org` |
+
+[asgs-mon documentation](https://github.com/StormSurgeLive/asgs-mon)
